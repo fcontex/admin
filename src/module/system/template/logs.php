@@ -33,7 +33,7 @@ function logs(mode, args)
 
 </script>
 </head>
-<body>
+<body class="page_list">
 
 <?php
 $keyw = $A->strGet('keyw');
@@ -55,9 +55,7 @@ $items = $Q->page($pager);
 $canViewIP = $U->hasRights('system.logs.ip');
 ?>
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-<tr>
-		<th>
+<div class="table_tools tools_bar">
         	<input type="hidden" name="mode" value="log" />
             <!--<select><option value="">批量操作</option>
             	<option value="fc.logs.delete">删除</option>
@@ -77,10 +75,7 @@ $canViewIP = $U->hasRights('system.logs.ip');
             <input name="starttime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($starttime, ENT_QUOTES, 'UTF-8'); ?>" />-<input name="stoptime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($stoptime, ENT_QUOTES, 'UTF-8'); ?>" />
             <input type="submit" value="筛选" class="button" />
 			<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
-		</th>
-		<td align="right" class="simple"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+</div>
 </form>
 <div class="table_scroll">
 <table id="table_list" class="table_list" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -130,30 +125,19 @@ $canViewIP = $U->hasRights('system.logs.ip');
     <?php
 	}
 	?>
-    <tr id="list_caption">
-		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
-		<th width="5%">#</th>
-		<th width="26%" style="text-align:left;">事件</th>
-		<th width="18%">用户</th>
-		<th width="14%">IP</th>
-		<th width="16%">地点</th>
-		<th width="17%">时间</th>
-	</tr>
 </table>
 </div>
 
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-<tr>
-		<th>
+<div class="table_tools tools_bar">
+	<div class="tools_left">
             <select><option value="">批量操作</option>
             	<option value="fc.logs.delete">删除</option>
             </select>
 			<input type="button" value="应用" class="button" onclick="logs($(this).parent().find('select').val());" />
 			<input type="button" value="全部清理" class="button" onclick="logs('fc.logs.delete', '*');" />
-		</th>
-		<td align="right"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+	</div>
+	<div class="tools_right"><?php echo $pager->turnner; ?></div>
+</div>
 
 </body>
 </html>

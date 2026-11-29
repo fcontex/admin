@@ -192,7 +192,7 @@ $(function()
 					input.val(tags+dot+tag);
 				}
 				</script>
-				<a href="#" onclick="$('#tags_selector').slideUp(200);return false;" class="close">&nbsp;</a>
+				<a href="#" onclick="$('#tags_selector').slideUp(200);return false;" class="close" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
 				<div>
 				<?php
 				$n = 0;

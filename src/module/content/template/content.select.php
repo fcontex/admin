@@ -46,7 +46,7 @@ function content(mode, args)
 }
 </script>
 </head>
-<body>
+<body class="page_list">
 
 <?php
 $cate = isset($_GET['cate']) ? intval($A->strGet('cate')) : intval(isset($_COOKIE['cate'])?$_COOKIE['cate']:0);
@@ -78,9 +78,7 @@ $Q->order('ct_inserttime', 'desc');
 $items = $Q->page($pager);
 ?>
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-	<tr>
-		<th>
+<div class="table_tools tools_bar">
 		<select class="bnt"><option value="">批量操作</option>
             <option value="fc.content.delete">删除</option>
             <option value="fc.content.check_0">草稿</option>
@@ -114,10 +112,7 @@ $items = $Q->page($pager);
         <input type="text" class="text" name="keyw" id="search_key" size="20" value="<?php echo htmlspecialchars($keyw, ENT_QUOTES, 'UTF-8'); ?>" />
         <input type="submit" value="筛选" class="button" />
 		<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>&cate=&stat=&keyw=&page=1');" />
-		</th>
-		<td align="right" class="simple"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+</div>
 </form>
 
 <div class="table_scroll">
@@ -166,20 +161,11 @@ $items = $Q->page($pager);
 	<?php
 	}
 	?>
-    <tr id="list_caption">
-		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
-		<th width="6%">#</th>
-		<th>标题</th>
-		<th width="21%">所属分类</th>
-		<th width="21%">作者</th>
-		<th width="17%">最后更新</th>
-	</tr>
 </table>
 </div>
 
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-	<tr>
-		<th>
+<div class="table_tools tools_bar">
+	<div class="tools_left">
 			<select class="bnt"><option value="">批量操作</option>
 				<option value="fc.content.delete">删除</option>
 				<option value="fc.content.check_0">草稿</option>
@@ -188,10 +174,9 @@ $items = $Q->page($pager);
 				<option value="fc.content.fixed_0">取消置顶</option>
 			</select>
 			<input type="button" value="应用" class="button" onclick="content($(this).parent().find('.bnt').val());" />
-		</th>
-		<td align="right"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+	</div>
+	<div class="tools_right"><?php echo $pager->turnner; ?></div>
+</div>
 
 </body>
 </html>

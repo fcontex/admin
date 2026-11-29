@@ -45,7 +45,7 @@
 			 * icon  : 图标类型 TIP/ERR
 			 * width : 自定义宽度
 			 * height: 自定义高度
-			 * ctrl	 ：最小化，最大化，关闭按钮是否启用[1, 1, 1]顺序传参
+			 * ctrl	 ：刷新，最小化，最大化，关闭按钮是否启用[1, 1, 1, 1]顺序传参
 			 *
 			 * 事件：
 			 * create : 创建
@@ -94,7 +94,7 @@
 				width : options.width || dialogs.width,
 				//默认高度按视口 80% 取，不低于 560、不高于 880
 				height: options.height || Math.min(Math.max(Math.round($(window).height() * 0.8), 560), 880),
-				ctrl  : options.ctrl || [1, 1, 1]
+				ctrl  : options.ctrl || [1, 1, 1, 1]
 			};
 			
 			//检查是否已创建
@@ -117,9 +117,10 @@
 			{
 				cache.content = '<div class="dialog_loading" style="height:'+(cache.height-42)+'px;"></div><iframe onload="$(\'#'+cache.layerid+' .dialog_loading\').hide();" id="'+cache.frameid+'" width="100%" height="100%" scrolling="auto" frameborder="0" src="'+cache.url+'"></iframe>';
 				cache.control = '<div class="ctrl">';
-				cache.control += cache.ctrl[0] ? '<span class="min" title="最小化" role="button" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
-				cache.control += cache.ctrl[1] ? '<span class="max" title="最大化" role="button" aria-label="最大化"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>' : '';
-				cache.control += cache.ctrl[2] ? '<span class="close" title="关闭" role="button" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
+				cache.control += cache.ctrl[0] ? '<span class="refresh" title="刷新" role="button" aria-label="刷新"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.46-3.54" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.9 2.7v2.4h-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '';
+				cache.control += cache.ctrl[1] ? '<span class="min" title="最小化" role="button" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
+				cache.control += cache.ctrl[2] ? '<span class="max" title="最大化" role="button" aria-label="最大化"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>' : '';
+				cache.control += cache.ctrl[3] ? '<span class="close" title="关闭" role="button" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
 				cache.control += '</div>';
 				//宽高改为open可传参数||默认
 				//cache.width = dialogs.width;
@@ -226,8 +227,17 @@
 			layer.content.find('.cover').bind('click', function(){layer.focus();return false;});
 			layer.content.find('.min').bind('click', function(){layer.min();return false;});
 			layer.content.find('.max').bind('click', function(){layer.max();return false;});
+			layer.content.find('.refresh').bind('click', function()
+			{
+				var btn = $(this), frame = layer.content.find('iframe');
+				if (btn.hasClass('spin') || !frame.length) return false;
+				btn.addClass('spin');
+				frame.one('load', function(){btn.removeClass('spin');});
+				frame[0].contentWindow.location.reload();
+				return false;
+			});
 			layer.content.find('.close').bind('click', function(){layer.close();return false;});
-			if (cache.url && cache.ctrl[1])
+			if (cache.url && cache.ctrl[2])
 			{
 				layer.content.find('.title').bind('dblclick', function(){layer.max();return false;}).disableSelection();
 			}
@@ -723,7 +733,7 @@
 				width: param.width || 550,
 				height: 450,
 				model: true,
-				ctrl: [0, 0, 1],
+				ctrl: [0, 0, 0, 1],
 				close: closeCallback
 			});
 			

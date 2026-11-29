@@ -29,7 +29,8 @@
 .tags_select ul li.c input.text{}
 .tags_select ul li.a{border:1px solid var(--danger);}
 #tags_selector {position:absolute; z-index:999; margin-top:2px; background:var(--surface-2); padding:1px; border:2px solid var(--line-strong);}
-#tags_selector .close {position:absolute; right:-4px; top:-4px; background-color:var(--line-strong); background-image:url(dialogs_tools.png); background-repeat:no-repeat; background-position:-44px 0; width:20px; height:20px; overflow:hidden;}
+#tags_selector .close {position:absolute; right:-4px; top:-4px; background-color:var(--line-strong); color:#fff; width:20px; height:20px; overflow:hidden;}
+#tags_selector .close svg {display:block; width:10px; height:10px; margin:5px auto;}
 #tags_selector div {width:520px; height:182px; padding:8px; overflow-y:scroll;}
 #tags_selector div a {display:block; float:left; border:1px dashed var(--line-strong); background:var(--surface-3); padding:2px 6px; margin:0 12px 8px 0;}
 

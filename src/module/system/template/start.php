@@ -213,7 +213,7 @@ function loginLayer()
 		width: mobile ? 340 : 620,
 		height: mobile ? 380 : 280,
 		model: true,
-		ctrl : [0, 0, 0],
+		ctrl : [0, 0, 0, 0],
 		create : function(layer){window.top.loginLayerObj = layer;}
 	});
 }
@@ -245,7 +245,7 @@ function fetchCode()
 		width: mobile ? 340 : 550,
 		height: mobile ? 380 : 240,
 		model: true,
-		ctrl : [0, 0, 1],
+		ctrl : [0, 0, 0, 1],
 		create : function(layer){window.top.fetchCodeLayer = layer;}
 	});
 }
@@ -262,7 +262,7 @@ function startLayer()
 		width: 520,
 		height : 500,
 		model: true,
-		ctrl : [0, 0, 1]
+		ctrl : [0, 0, 0, 1]
 	});
 }
 
@@ -309,7 +309,7 @@ function editUser(uid)
 			ticon : '',
 			url: '<?php echo $R->getPageUrl('member/fc.user.update/'); ?>'+uid,
 			model: true,
-			ctrl : [0,0,1]
+			ctrl : [0,0,0,1]
 		}
 	);
 }

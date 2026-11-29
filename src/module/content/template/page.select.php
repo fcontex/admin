@@ -34,7 +34,7 @@ function content(mode, args)
 
 </script>
 </head>
-<body>
+<body class="page_list">
 
 <div class="table_scroll">
 <table id="table_list" class="table_list" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -74,13 +74,6 @@ function content(mode, args)
 	<?php
 	}
 	?>
-    <tr id="list_caption">
-		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
-		<th width="6%">#</th>
-		<th>标题</th>
-		<th width="21%">所属分类</th>
-		<th width="17%">最后更新</th>
-	</tr>
 </table>
 </div>
 

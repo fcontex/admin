@@ -34,7 +34,7 @@ function group (mode, args)
 
 </script>
 </head>
-<body>
+<body class="page_list">
 
 <div class="table_scroll">
 <table id="table_list" class="table_list" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -71,12 +71,6 @@ function group (mode, args)
 	<?php
 	}
 	?>
-    <tr id="list_caption">
-		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
-		<th width="6%">#</th>
-		<th width="32%">用户组</th>
-		<th width="41%">描述</th>
-	</tr>
 </table>
 </div>
 

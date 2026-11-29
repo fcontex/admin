@@ -50,7 +50,7 @@ function newUploadCallback(param)
 
 </script>
 </head>
-<body>
+<body class="page_list">
 
 <?php
 $type	   = $A->strGet('type');
@@ -79,9 +79,7 @@ $typeFile  = isset($suffixGroups['file']) ? $suffixGroups['file'] : '';
 $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
 ?>
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-<tr>
-		<th>
+<div class="table_tools tools_bar">
         	<input type="hidden" name="mode" value="file" />
             <select id="bnt"><option value="">批量操作</option>
             	<option value="fc.file.delete">删除</option>
@@ -98,10 +96,7 @@ $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
             <input name="starttime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($starttime, ENT_QUOTES, 'UTF-8'); ?>" />-<input name="stoptime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($stoptime, ENT_QUOTES, 'UTF-8'); ?>" />
             <input type="submit" value="筛选" class="button" />
 			<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
-		</th>
-		<td align="right" class="simple"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+</div>
 </form>
 <div class="table_scroll">
 <table id="table_list" class="table_list" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -158,31 +153,19 @@ $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
     <?php
 	}
 	?>
-    <tr id="list_caption">
-		<th width="2%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
-		<th width="4%">#</th>
-		<th width="13%">&nbsp;</th>
-		<th width="22%" style="text-align:left;">文件</th>
-		<th width="10%">大小</th>
-		<th width="19%">链接</th>
-		<th width="8%">下载</th>
-		<th width="22%">日期</th>
-	</tr>
 </table>
 </div>
 
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-	<tr>
-		<th>
+<div class="table_tools tools_bar">
+	<div class="tools_left">
             <select><option value="">批量操作</option>
             	<option value="fc.file.delete">删除</option>
             </select>
 			<input type="button" value="应用" class="button" onclick="attacheds($(this).parent().find('select').val());" />
 			<input type="button" value="上传新文件" class="button" onclick="$$.filesUploadLayer.open({url:'<?php echo $R->getPageUrl('system/fc.files.upload'); ?>',callback:'newUploadCallback',opener:window,close:newUploadCallback,label:'',type:'all'});" />
-		</th>
-		<td align="right"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+	</div>
+	<div class="tools_right"><?php echo $pager->turnner; ?></div>
+</div>
 
 </body>
 </html>

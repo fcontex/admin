@@ -34,7 +34,7 @@ function user(mode, args)
 
 </script>
 </head>
-<body>
+<body class="page_list">
 
 <?php
 $by   = trim($A->strGet('by'));
@@ -52,9 +52,7 @@ $items = $Q->page($pager);
 $n = 0;
 ?>
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-    <tr>
-		<th>
+<div class="table_tools tools_bar">
             <select class="bnt"><option value="">批量操作</option>
            	  <option value="fc.user.delete">删除</option>
             </select> <input type="button" value="应用" class="button" onclick="user($(this).parent().find('.bnt').val());" />
@@ -66,10 +64,7 @@ $n = 0;
             <input type="text" class="text" name="key" id="search_key" size="20" value="<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>" />
             <input type="submit" value="筛选" class="button" />
 			<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
-        </th>
-		<td align="right" class="simple"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+</div>
 </form>
 <div class="table_scroll">
 <table id="table_list" class="table_list" width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -128,28 +123,17 @@ $n = 0;
 	<?php
 	}
 	?>
-    <tr id="list_caption">
-		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
-		<th width="6%">#</th>
-		<th width="16%">用户名</th>
-		<th width="16%">用户组</th>
-		<th width="20%">姓名</th>
-		<th width="21%">邮箱</th>
-		<th width="17%">电话</th>
-	</tr>
 </table>
 </div>
 
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-    <tr>
-		<th>
+<div class="table_tools tools_bar">
+	<div class="tools_left">
             <select class="bnt"><option value="">批量操作</option>
            	  <option value="fc.user.delete">删除</option>
             </select> <input type="button" value="应用" class="button" onclick="user($(this).parent().find('select').val());" />
-        </th>
-		<td align="right"><?php echo $pager->turnner; ?></td>
-	</tr>
-</table>
+	</div>
+	<div class="tools_right"><?php echo $pager->turnner; ?></div>
+</div>
 
 </body>
 </html>
