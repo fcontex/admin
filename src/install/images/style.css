@@ -26,8 +26,8 @@
 	#step_1{line-height:1.6em;}
 	#step_2{}
 	#step_2 dl{display:block; margin:10px 0 0 0;}
-	#step_2 dl dt{display:block; width:100px; height:30px; font-weight:bold; color:#666; float:left;}
-	#step_2 dl dd{display:block; width:480px; height:30px; float:left; padding-left:30px;}
+	#step_2 dl dt{display:block; width:150px; height:30px; font-weight:bold; color:#666; float:left;}
+	#step_2 dl dd{display:block; width:430px; height:30px; float:left; padding-left:10px;}
 	
 	.backimgMask{position:absolute; z-index:-1; top:0; left:0; width:100%; height:100%; background:url(raster.png);}
 	#backimg

@@ -15,6 +15,20 @@
 	//当前是否为无悬停能力的触屏（宽屏平板同样成立）
 	$$.isTouch = function(){ return !!(window.matchMedia && window.matchMedia('(hover: none)').matches); };
 	
+	//界面语言取值：文案由页面通过 $L->js() 注入 window.FC_LANG，未注入时返回键名
+	$$.lang = function(key, vars)
+	{
+		var text = (window.FC_LANG && window.FC_LANG[key] !== undefined) ? window.FC_LANG[key] : key;
+		if (vars)
+		{
+			for (var k in vars)
+			{
+				text = text.replace('{' + k + '}', vars[k]);
+			}
+		}
+		return text;
+	};
+	
 	if (top.$$)
 	{
 		$$.dialogs = top.$$.dialogs;
@@ -117,10 +131,10 @@
 			{
 				cache.content = '<div class="dialog_loading" style="height:'+(cache.height-42)+'px;"></div><iframe onload="$(\'#'+cache.layerid+' .dialog_loading\').hide();" id="'+cache.frameid+'" width="100%" height="100%" scrolling="auto" frameborder="0" src="'+cache.url+'"></iframe>';
 				cache.control = '<div class="ctrl">';
-				cache.control += cache.ctrl[0] ? '<span class="refresh" title="刷新" role="button" aria-label="刷新"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.46-3.54" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.9 2.7v2.4h-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '';
-				cache.control += cache.ctrl[1] ? '<span class="min" title="最小化" role="button" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
-				cache.control += cache.ctrl[2] ? '<span class="max" title="最大化" role="button" aria-label="最大化"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>' : '';
-				cache.control += cache.ctrl[3] ? '<span class="close" title="关闭" role="button" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
+				cache.control += cache.ctrl[0] ? '<span class="refresh" title="'+$$.lang('system.js.refresh')+'" role="button" aria-label="'+$$.lang('system.js.refresh')+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.46-3.54" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.9 2.7v2.4h-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '';
+				cache.control += cache.ctrl[1] ? '<span class="min" title="'+$$.lang('system.js.min')+'" role="button" aria-label="'+$$.lang('system.js.min')+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
+				cache.control += cache.ctrl[2] ? '<span class="max" title="'+$$.lang('system.js.max')+'" role="button" aria-label="'+$$.lang('system.js.max')+'"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>' : '';
+				cache.control += cache.ctrl[3] ? '<span class="close" title="'+$$.lang('system.js.close')+'" role="button" aria-label="'+$$.lang('system.js.close')+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>' : '';
 				cache.control += '</div>';
 				//宽高改为open可传参数||默认
 				//cache.width = dialogs.width;
@@ -134,13 +148,13 @@
 			}
 			else
 			{
-				cache.content = '<div class="html"><span class="'+cache.icon+'"></span><p>'+cache.text+'</p><div><input class="button ok" type="button" value="确认" />';
+				cache.content = '<div class="html"><span class="'+cache.icon+'"></span><p>'+cache.text+'</p><div><input class="button ok" type="button" value="'+$$.lang('system.js.ok')+'" />';
 				if (typeof options.cancle == 'function')
 				{
-					cache.content += '<input class="button cancle" type="button" value="取消" />';
+					cache.content += '<input class="button cancle" type="button" value="'+$$.lang('system.js.cancel')+'" />';
 				}
 				cache.content +='</div></div>';
-				cache.control = '<div class="ctrl"><span class="close" title="关闭" role="button" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>';
+				cache.control = '<div class="ctrl"><span class="close" title="'+$$.lang('system.js.close')+'" role="button" aria-label="'+$$.lang('system.js.close')+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>';
 				cache.width = options.width || 340;
 				cache.height = options.height || 170;
 			}
@@ -482,7 +496,7 @@
 				if(typeof args.ok == 'function') args.ok(layer);
 				layer.close();
 			},
-			title:args.title||'系统提示',
+			title:args.title||$$.lang('system.js.tip'),
 			model:true
 		});
 	};
@@ -504,7 +518,7 @@
 				if(typeof args.cancle == 'function') args.cancle(layer);
 				layer.close();
 			},
-			title:args.title||'系统提示',
+			title:args.title||$$.lang('system.js.tip'),
 			model:true
 		});
 	};
@@ -571,7 +585,7 @@
 	{
 		loading = loading === false ? false : true;
 		
-		if (loading) $$.loading('执行中...');
+		if (loading) $$.loading($$.lang('system.js.loading'));
 		
 		$.ajax
 		({
@@ -582,17 +596,17 @@
 			beforeSend : function(xhr){xhr.setRequestHeader('X-CSRF-Token', $$.csrfToken());},
 			success : function(data, textStatus)
 			{
-				var a = data ? data.split('|') : ['无效的服务器响应。'];
+				var a = data ? data.split('|') : [$$.lang('system.js.bad_response')];
 				switch (a[0])
 				{
 				case 'YES':
-					if (loading) $$.loading({text:'执行成功。', icon:false, hide:3});
+					if (loading) $$.loading({text:$$.lang('system.js.success'), icon:false, hide:3});
 					if(typeof(callback) == 'function') callback(a[1]);
 					break;
 				case 'WAR':
 				case 'ERR':
 					if (loading) $$.loading({hide:0});
-					if (a[1]) $$.alert({text:a[1], ok:function(){if (a[2]) $('#'+a[2]).focus();}, icon:a[0], title:'错误提示'});
+					if (a[1]) $$.alert({text:a[1], ok:function(){if (a[2]) $('#'+a[2]).focus();}, icon:a[0], title:$$.lang('system.js.error')});
 					break;
 				default:
 					if (loading) $$.loading({hide:0});
@@ -614,7 +628,7 @@
 	{
 		loading = loading === false ? false : true;
 		
-		if (loading) $$.loading('执行中...');
+		if (loading) $$.loading($$.lang('system.js.loading'));
 		
 		$.ajax
 		({
@@ -624,17 +638,17 @@
 			beforeSend : function(xhr){xhr.setRequestHeader('X-CSRF-Token', $$.csrfToken());},
 			success : function(data, textStatus)
 			{
-				var a = data ? data.split('|') : ['无效的服务器响应。'];
+				var a = data ? data.split('|') : [$$.lang('system.js.bad_response')];
 				switch (a[0])
 				{
 				case 'YES':
-					if (loading) $$.loading({text:'执行成功。', icon:false, hide:3});
+					if (loading) $$.loading({text:$$.lang('system.js.success'), icon:false, hide:3});
 					if(typeof(callback) == 'function') callback(a[1]);
 					break;
 				case 'ERR':
 				case 'WAR':
 					if (loading) $$.loading({hide:0});
-					if (a[1]) $$.alert({text:a[1], ok:function(){if (a[2]) $('#'+a[2]).focus();}, icon:a[0], title:'错误提示'});
+					if (a[1]) $$.alert({text:a[1], ok:function(){if (a[2]) $('#'+a[2]).focus();}, icon:a[0], title:$$.lang('system.js.error')});
 					break;
 				default:
 					if (loading) $$.loading({hide:0});
@@ -723,12 +737,12 @@
 			var callback = param.callback || '';
 			var type = param.type || 'image';
 			var dir  = param.dir || 'content';
-			var label = typeof param.label=='string' ? param.label : '使用';
+			var label = typeof param.label=='string' ? param.label : $$.lang('system.js.use');
 			var closeCallback = typeof param.close=='function' ? param.close : null;
 			$$.dialogs.open
 			({
 				name: param.name || 'filesUploadLayer',
-				title: param.title || '添加文件',
+				title: param.title || $$.lang('system.js.add_file'),
 				url: param.url+'&callback='+callback+'&type='+type+'&dir='+dir+'&label='+label,
 				width: param.width || 550,
 				height: 450,
@@ -806,10 +820,10 @@
 			html += '<button class="ql-blockquote" type="button"></button>'
 				+ '<button class="ql-code-block" type="button"></button>'
 				+ '<button class="ql-image" type="button"></button>'
-				+ '<button class="fc-attachment" title="插入附件" aria-label="插入附件" type="button"><svg viewBox="0 0 18 18"><path class="ql-stroke" d="M10 2H6.5A1.5 1.5 0 0 0 5 3.5v11A1.5 1.5 0 0 0 6.5 16h6a1.5 1.5 0 0 0 1.5-1.5V6l-4-4z"/><path class="ql-stroke" d="M10 2v4h4"/></svg></button>';
+				+ '<button class="fc-attachment" title="'+$$.lang('system.js.insert_attachment')+'" aria-label="'+$$.lang('system.js.insert_attachment')+'" type="button"><svg viewBox="0 0 18 18"><path class="ql-stroke" d="M10 2H6.5A1.5 1.5 0 0 0 5 3.5v11A1.5 1.5 0 0 0 6.5 16h6a1.5 1.5 0 0 0 1.5-1.5V6l-4-4z"/><path class="ql-stroke" d="M10 2v4h4"/></svg></button>';
 		}
 		html += '<button class="ql-clean" type="button"></button></span>'
-			+ '<span class="ql-formats"><button class="fc-src" title="HTML 源码" aria-label="HTML 源码" type="button"><svg viewBox="0 0 18 18"><path class="ql-stroke" d="M7 6.5L3.5 10 7 13.5M11 6.5L14.5 10 11 13.5"/></svg></button></span>';
+			+ '<span class="ql-formats"><button class="fc-src" title="'+$$.lang('system.js.html_source')+'" aria-label="'+$$.lang('system.js.html_source')+'" type="button"><svg viewBox="0 0 18 18"><path class="ql-stroke" d="M7 6.5L3.5 10 7 13.5M11 6.5L14.5 10 11 13.5"/></svg></button></span>';
 		bar.html(html);
 
 		wrap.append(bar).append(box);
@@ -826,7 +840,7 @@
 		var srcOn = false;
 
 		//工具栏悬停提示（Quill 默认不提供 title）
-		var tips = {'bold':'加粗','italic':'斜体','underline':'下划线','strike':'删除线','list':'列表','indent':'缩进','blockquote':'引用','code-block':'代码块','link':'链接','image':'插入图片','clean':'清除格式','header':'标题','align':'对齐','color':'文字颜色','background':'背景颜色'};
+		var tips = {'bold':$$.lang('system.js.bold'),'italic':$$.lang('system.js.italic'),'underline':$$.lang('system.js.underline'),'strike':$$.lang('system.js.strike'),'list':$$.lang('system.js.list'),'indent':$$.lang('system.js.indent'),'blockquote':$$.lang('system.js.blockquote'),'code-block':$$.lang('system.js.code_block'),'link':$$.lang('system.js.link'),'image':$$.lang('system.js.image'),'clean':$$.lang('system.js.clean'),'header':$$.lang('system.js.header'),'align':$$.lang('system.js.align'),'color':$$.lang('system.js.color'),'background':$$.lang('system.js.background')};
 		var tipKey = function(cls)
 		{
 			cls = cls.split(/\s+/);

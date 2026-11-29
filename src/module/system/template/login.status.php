@@ -9,7 +9,7 @@ if ($U->hasRights('system.login'))
 else
 {
 ?>
-<img src="<?php echo $U->getFace(); ?>" /><span class="name">游客</span>
+<img src="<?php echo $U->getFace(); ?>" /><span class="name"><?php echo $L->get('system.shell.guest'); ?></span>
 <?php
 }
 ?>

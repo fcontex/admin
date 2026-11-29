@@ -35,12 +35,13 @@ foreach (explode(',', $suffix) as $v)
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>本地计算机上的文件 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('system.files.local_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system'); ?>
 <style type="text/css">
 .files_upload_zone input[type="file"] {
     display: none;
@@ -112,7 +113,7 @@ $(function()
 		var files = e.target.files;
 		if (files.length === 0) return;
 		
-		_continue.html('文件上传中...');
+		_continue.html($$.lang('system.files.uploading'));
 		$('.files_upload_box').animate({height:'30px'}, 300);
 		
 		var uploadedCount = 0;
@@ -129,7 +130,7 @@ $(function()
 				
 				// 所有文件处理完成
 				if (uploadedCount + errorCount === files.length) {
-					_continue.html('上传完成：成功'+uploadedCount+'个，失败'+errorCount+'个。&nbsp;&nbsp;点击继续上传');
+					_continue.html($$.lang('system.files.upload_done', {ok:uploadedCount, fail:errorCount}));
 				}
 			});
 		}
@@ -139,7 +140,7 @@ $(function()
 	function uploadFile(file, callback) {
 		// 检查文件大小
 		if (file.size > maxFileSize) {
-			var errorMsg = '文件大小超过限制：' + file.name;
+			var errorMsg = $$.lang('system.files.size_exceed', {name:file.name});
 			addFileItem(errorMsg, false);
 			callback(false);
 			return;
@@ -178,7 +179,7 @@ $(function()
 				
 				if (response[0] != '{') {
 					$$.alert({text:response.replace('ERR|', '')});
-					addFileItem('上传失败：' + file.name, false);
+					addFileItem($$.lang('system.files.upload_fail', {name:file.name}), false);
 					callback(false);
 					return;
 				}
@@ -201,11 +202,11 @@ $(function()
 						callback(false);
 					}
 				} catch (e) {
-					addFileItem('上传失败：' + file.name, false);
+					addFileItem($$.lang('system.files.upload_fail', {name:file.name}), false);
 					callback(false);
 				}
 			} else {
-				addFileItem('上传失败：' + file.name, false);
+				addFileItem($$.lang('system.files.upload_fail', {name:file.name}), false);
 				callback(false);
 			}
 		});
@@ -213,7 +214,7 @@ $(function()
 		// 处理上传错误
 		xhr.addEventListener('error', function() {
 			progressBar.remove();
-			addFileItem('上传失败：' + file.name, false);
+			addFileItem($$.lang('system.files.upload_fail', {name:file.name}), false);
 			callback(false);
 		});
 		
@@ -246,18 +247,18 @@ $(function()
 <body style="padding:0;">
 <div class="tabs">
 	<div></div>
-	<a href="<?php echo $R->getPageUrl('system/fc.files.upload'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>" class="C">本地</a>
-	<a href="<?php echo $R->getPageUrl('system/fc.files.server'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>">已上传</a>
+	<a href="<?php echo $R->getPageUrl('system/fc.files.upload'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>" class="C"><?php echo $L->get('system.files.local'); ?></a>
+	<a href="<?php echo $R->getPageUrl('system/fc.files.server'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>"><?php echo $L->get('system.files.server'); ?></a>
 	<!--<a href="<?php echo $R->getPageUrl('system/fc.files.url'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>">网络</a>-->
 </div>
 <div class="files_upload_main">
-    <h1>本地计算机上的文件</h1>
+    <h1><?php echo $L->get('system.files.local_title'); ?></h1>
     <div class="files_upload_box">
     	<div class="files_upload_zone">
         	<p>
-            	最多可选择20个文件同时上传<br />
-            	单个文件大小限制：<?php echo $A->system['uploadSize']; ?>MB。<br />
-				允许文件类型：<?php echo str_replace(',', ', ', $suffix); ?>
+            	<?php echo $L->get('system.files.max_files'); ?><br />
+            	<?php echo $L->get('system.files.size_limit', array('size'=>$A->system['uploadSize'])); ?><br />
+				<?php echo $L->get('system.files.allow_types', array('types'=>str_replace(',', ', ', $suffix))); ?>
             </p>
     		<input type="file" name="fileInput" id="fileInput" multiple="multiple" />
         </div>

@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>分组编辑 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('member.group.update_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system','member'); ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>jquery.ui.min.js"></script>
 <script type="text/javascript">
 function group(mode, args)
@@ -21,7 +22,7 @@ function group(mode, args)
 			});
 			break;
 		default:
-			$$.alert({text:'无效参数 [ '+mode+' ]。'});
+			$$.alert({text:$$.lang('member.common.invalid', {arg:mode})});
 			break;
 	}
 	
@@ -39,7 +40,7 @@ function group(mode, args)
 	?>
 	<tr>
 		<th>&nbsp;</th>
-		<td>无效参数[ <?php echo $args; ?> ]。</td>
+		<td><?php echo $L->get('member.common.invalid', array('arg'=>$args)); ?></td>
 	</tr>
 	<?php
 	}
@@ -49,15 +50,15 @@ function group(mode, args)
 		{
 	?>
 	<tr>
-		<th>分组名称</th>
-		<td><input class="text" type="text" name="gr_name" id="gr_name" value="<?php echo $rst['gr_name']; ?>" /> <span><cite>*</cite> 必填</span></td>
+		<th><?php echo $L->get('member.group.name'); ?></th>
+		<td><input class="text" type="text" name="gr_name" id="gr_name" value="<?php echo $rst['gr_name']; ?>" /> <span><cite>*</cite> <?php echo $L->get('member.common.required'); ?></span></td>
 	</tr>
 	<tr>
-		<th>分组描述</th>
+		<th><?php echo $L->get('member.group.desc'); ?></th>
 		<td><textarea name="gr_desc" id="gr_desc" cols="45" rows="5"><?php echo $rst['gr_desc']; ?></textarea></td>
 	</tr>
 	<tr>
-		<th>分组权限</th>
+		<th><?php echo $L->get('member.group.rights'); ?></th>
 		<td>
 			<?php
 			$modules = $A->loadConfig('system.modules');
@@ -71,7 +72,7 @@ function group(mode, args)
 			?>
 			<table id="rights_<?php echo $name; ?>" class="rights" border="0" cellspacing="0" cellpadding="0">
 				<tr>
-					<th colspan="3"><span><a href="javascript:void(0);" onclick="var items = $('#rights_<?php echo $name; ?>').find(':checkbox'); items.prop('checked', !items.prop('checked'));" onmouseover="$('#rights_<?php echo $name; ?>').addClass('H');" onmouseout="$('#rights_<?php echo $name; ?>').removeClass('H');">全选</a></span><?php echo $module['name']; ?></th>
+					<th colspan="3"><span><a href="javascript:void(0);" onclick="var items = $('#rights_<?php echo $name; ?>').find(':checkbox'); items.prop('checked', !items.prop('checked'));" onmouseover="$('#rights_<?php echo $name; ?>').addClass('H');" onmouseout="$('#rights_<?php echo $name; ?>').removeClass('H');"><?php echo $L->get('member.common.select_all'); ?></a></span><?php echo $L->moduleName($name, $module['name']); ?></th>
 				</tr>
 				<?php
 				$grouprights = explode(',', $rst['gr_rights']);
@@ -86,15 +87,15 @@ function group(mode, args)
 				?>
 				<tr>
 					<?php if (isset($rightsItems[$i])) { $rights = $rightsItems[$i]; ?>
-					<td width="120"><input class="checkbox" type="checkbox" name="gr_rights[]" id="<?php echo $rights['key']; ?>" value="<?php echo ($r = $rights['key']); ?>"<?php if (in_array($r, $grouprights)) echo ' checked="checked"'; ?> /><label for="<?php echo $rights['key']; ?>"><?php echo $rights['value']; ?></label></td>
+					<td width="120"><input class="checkbox" type="checkbox" name="gr_rights[]" id="<?php echo $rights['key']; ?>" value="<?php echo ($r = $rights['key']); ?>"<?php if (in_array($r, $grouprights)) echo ' checked="checked"'; ?> /><label for="<?php echo $rights['key']; ?>"><?php echo $L->rightLabel($name, $rights['key'], $rights['value']); ?></label></td>
 					<?php } else { echo '<td width="120">&nbsp;</td>'; } ?>
 					
 					<?php if (isset($rightsItems[$i+1])) { $rights = $rightsItems[$i+1]; ?>
-					<td width="120"><input class="checkbox" type="checkbox" name="gr_rights[]" id="<?php echo $rights['key']; ?>" value="<?php echo ($r = $rights['key']); ?>"<?php if (in_array($r, $grouprights)) echo ' checked="checked"'; ?> /><label for="<?php echo $rights['key']; ?>"><?php echo $rights['value']; ?></label></td>
+					<td width="120"><input class="checkbox" type="checkbox" name="gr_rights[]" id="<?php echo $rights['key']; ?>" value="<?php echo ($r = $rights['key']); ?>"<?php if (in_array($r, $grouprights)) echo ' checked="checked"'; ?> /><label for="<?php echo $rights['key']; ?>"><?php echo $L->rightLabel($name, $rights['key'], $rights['value']); ?></label></td>
 					<?php } else { echo '<td width="120">&nbsp;</td>'; } ?>
 					
 					<?php if (isset($rightsItems[$i+2])) { $rights = $rightsItems[$i+2]; ?>
-					<td><input class="checkbox" type="checkbox" name="gr_rights[]" id="<?php echo $rights['key']; ?>" value="<?php echo ($r = $rights['key']); ?>"<?php if (in_array($r, $grouprights)) echo ' checked="checked"'; ?> /><label for="<?php echo $rights['key']; ?>"><?php echo $rights['value']; ?></label></td>
+					<td><input class="checkbox" type="checkbox" name="gr_rights[]" id="<?php echo $rights['key']; ?>" value="<?php echo ($r = $rights['key']); ?>"<?php if (in_array($r, $grouprights)) echo ' checked="checked"'; ?> /><label for="<?php echo $rights['key']; ?>"><?php echo $L->rightLabel($name, $rights['key'], $rights['value']); ?></label></td>
 					<?php } else { echo '<td>&nbsp;</td>'; } ?>
 				</tr>
 				<?php
@@ -106,7 +107,7 @@ function group(mode, args)
 			?>
 		</td>
 	</tr>
-	<tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="确认修改" /><input type="button" class="button cancle" value="放弃修改" onclick="$$.redirect('<?php echo $R->getPageUrl('member/fc.group.select'); ?>');" /></td></tr>
+	<tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="<?php echo $L->get('member.common.submit_update'); ?>" /><input type="button" class="button cancle" value="<?php echo $L->get('member.common.cancel_update'); ?>" onclick="$$.redirect('<?php echo $R->getPageUrl('member/fc.group.select'); ?>');" /></td></tr>
 	<?php
 		}
 	}

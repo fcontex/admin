@@ -20,7 +20,7 @@ final class template
 	public function parse($file)
 	{
 		//全局公共对象
-		global $A, $U, $D, $T, $R;
+		global $A, $U, $D, $T, $R, $L;
 
 		//站点配置信息
 		$SITE = $A->site;

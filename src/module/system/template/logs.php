@@ -2,10 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>操作日志</title>
+<title><?php echo $L->get('system.logs.title'); ?></title>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN ?>style.css?v=<?php echo ASSET_VERSION; ?>" />
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system'); ?>
 <script type="text/javascript" src="<?php echo URL_TOOLS; ?>datepicker/WdatePicker.js"></script>
 <script type="text/javascript">
 function logs(mode, args)
@@ -16,16 +17,16 @@ function logs(mode, args)
 			args = args || $$.selectval('#table_list :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('system.logs.confirm_select')});
 				return false;
 			}
-			$$.confirm({text:'确定删除[ #'+args+' ]？', ok:function()
+			$$.confirm({text:$$.lang('system.logs.confirm_delete', {ids:args}), ok:function()
 			{
 				$$.post('<?php echo $R->getCtrlUrl(); ?>?mode=' + mode, {args:args}, function(){$$.redirect();});
 			}});
 			break;
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('system.logs.confirm_action')});
 	}
 	
 	return false;
@@ -62,7 +63,7 @@ $canViewIP = $U->hasRights('system.logs.ip');
             </select>
             <input type="button" value="应用" class="button" onclick="logs($(this).parent().find('select').val());" />-->
 			<input type="text" class="text" name="keyw" id="search_key" size="10" value="<?php echo htmlspecialchars($keyw, ENT_QUOTES, 'UTF-8'); ?>" />
-            <select name="user"><option value="">用户</option>
+            <select name="user"><option value=""><?php echo $L->get('system.logs.user'); ?></option>
             	<?php
                 foreach (DB::table('user')->field(array('us_id', 'us_username'))->rows() as $rstu)
 				{
@@ -73,8 +74,8 @@ $canViewIP = $U->hasRights('system.logs.ip');
 				?>
             </select>
             <input name="starttime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($starttime, ENT_QUOTES, 'UTF-8'); ?>" />-<input name="stoptime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($stoptime, ENT_QUOTES, 'UTF-8'); ?>" />
-            <input type="submit" value="筛选" class="button" />
-			<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
+            <input type="submit" value="<?php echo $L->get('system.logs.filter'); ?>" class="button" />
+			<input type="button" value="<?php echo $L->get('system.logs.reset'); ?>" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
 </div>
 </form>
 <div class="table_scroll">
@@ -82,10 +83,10 @@ $canViewIP = $U->hasRights('system.logs.ip');
 	<tr id="list_caption">
 		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
 		<th width="5%">#</th>
-		<th width="26%">事件</th>
-		<th width="18%">用户</th>
-		<th colspan="2">IP</th>
-		<th width="17%">时间</th>
+		<th width="26%"><?php echo $L->get('system.logs.event'); ?></th>
+		<th width="18%"><?php echo $L->get('system.logs.user'); ?></th>
+		<th colspan="2"><?php echo $L->get('system.logs.ip'); ?></th>
+		<th width="17%"><?php echo $L->get('system.logs.time'); ?></th>
 	</tr>
 	<?php
 	$hasRow = FALSE;
@@ -100,7 +101,7 @@ $canViewIP = $U->hasRights('system.logs.ip');
 		<td><?php echo $rst['lg_id']; ?></td>
 		<td>
 			<?php echo $rst['lg_event']; ?>
-			<div class="operate"><a href="#" class="delete" onclick="logs('fc.logs.delete', <?php echo $rst['lg_id']; ?>); return false;">删除</a></div>        </td>
+			<div class="operate"><a href="#" class="delete" onclick="logs('fc.logs.delete', <?php echo $rst['lg_id']; ?>); return false;"><?php echo $L->get('system.logs.delete'); ?></a></div>        </td>
 		<td><?php
 		$logUserName = $rstu['us_name'] != '' ? $rstu['us_name'] : $rstu['us_username'];
 		echo $logUserName != '' ? $logUserName : '-';
@@ -120,7 +121,7 @@ $canViewIP = $U->hasRights('system.logs.ip');
 	{
 	?>
    <tr>
-		<td colspan="7" align="center">暂无记录。</td>
+		<td colspan="7" align="center"><?php echo $L->get('system.logs.empty'); ?></td>
 	</tr>
     <?php
 	}
@@ -130,11 +131,11 @@ $canViewIP = $U->hasRights('system.logs.ip');
 
 <div class="table_tools tools_bar">
 	<div class="tools_left">
-            <select><option value="">批量操作</option>
-            	<option value="fc.logs.delete">删除</option>
+            <select><option value=""><?php echo $L->get('system.logs.batch'); ?></option>
+            	<option value="fc.logs.delete"><?php echo $L->get('system.logs.delete'); ?></option>
             </select>
-			<input type="button" value="应用" class="button" onclick="logs($(this).parent().find('select').val());" />
-			<input type="button" value="全部清理" class="button" onclick="logs('fc.logs.delete', '*');" />
+			<input type="button" value="<?php echo $L->get('system.logs.apply'); ?>" class="button" onclick="logs($(this).parent().find('select').val());" />
+			<input type="button" value="<?php echo $L->get('system.logs.clear_all'); ?>" class="button" onclick="logs('fc.logs.delete', '*');" />
 	</div>
 	<div class="tools_right"><?php echo $pager->turnner; ?></div>
 </div>

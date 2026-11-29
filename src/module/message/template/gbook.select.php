@@ -2,13 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>查看留言 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('message.gbook.select_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_MODULE; ?>template/images/style.css?v=<?php echo filemtime(PATH_MODULE.'template/images/style.css'); ?>" />
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system','message'); ?>
 <script type="text/javascript" src="<?php echo URL_TOOLS; ?>datepicker/WdatePicker.js"></script>
 <script type="text/javascript">
 function gbook(mode, args)
@@ -19,10 +20,10 @@ function gbook(mode, args)
 			/*args = args || $$.selectval('#table_list :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('message.common.select')});
 				return false;
 			}*/
-			$$.confirm({text:'确定删除[ #'+args+' ]？', ok:function()
+			$$.confirm({text:$$.lang('message.common.delete_confirm', {ids:args}), ok:function()
 			{
 				$$.post('<?php echo $ctrlurl = $R->getCtrlUrl(); ?>?mode=' + mode, {args:args}, function(){$$.redirect();});
 			}});
@@ -33,13 +34,13 @@ function gbook(mode, args)
 			args = args || $$.selectval('#table_list :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('message.common.select')});
 				return false;
 			}
 			$$.post('<?php echo $ctrlurl; ?>?mode=' + mode, {args:args, check:check}, function(){$$.redirect();});
 			break;*/
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('message.common.action')});
 	}
 	
 	return false;
@@ -76,8 +77,8 @@ $items = $Q->page($pager);
 			<input type="button" value="应用" class="button" onclick="gbook($(this).parent().find('.bnt').val());" />-->
             <input type="text" class="text" name="keyw" id="search_key" size="20" value="<?php echo htmlspecialchars($keyw, ENT_QUOTES, 'UTF-8'); ?>" />
             <input name="starttime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($starttime, ENT_QUOTES, 'UTF-8'); ?>" />-<input name="stoptime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($stoptime, ENT_QUOTES, 'UTF-8'); ?>" />
-            <input type="submit" value="筛选" class="button" />
-			<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
+            <input type="submit" value="<?php echo $L->get('message.common.filter'); ?>" class="button" />
+			<input type="button" value="<?php echo $L->get('message.common.reset'); ?>" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
 		</th>
 		<td align="right" class="simple"><?php echo $pager->turnner; ?></td>
 	</tr>
@@ -96,20 +97,20 @@ foreach ($items as $rstP)
 		<span class="C"><?php echo $rstP['gb_name']; ?></span>
 		<span class="D"><?php echo $A->strLeft($A->trim($rstP['gb_content'],TRUE), 68, '...'); ?></span>
 		<span class="E status">
-		<?php if (!$rstP['gb_check']) echo ' <cite class="status_f">屏蔽</cite>'; ?>
+		<?php if (!$rstP['gb_check']) echo ' <cite class="status_f"> '.$L->get('message.field.blocked').'</cite>'; ?>
 		<a href="javascript:void(0);" onclick="$('#gbook_<?php echo $rstP['gb_id']; ?> dd').toggle();$(this).toggleClass('d');" class="ud">&nbsp;</a> &nbsp; 
-		<a class="update" href="<?php echo $R->getPageUrl('message/fc.gbook.update/'.$rstP['gb_id']); ?>">查看</a> &nbsp; 
+		<a class="update" href="<?php echo $R->getPageUrl('message/fc.gbook.update/'.$rstP['gb_id']); ?>"><?php echo $L->get('message.common.view'); ?></a> &nbsp; 
 		<?php
 		if ($children)
 		{
 		?>
-		<a class="delete" href="javascript:void(0);" style="opacity:.5; color:var(--text-3);">删除</a>
+		<a class="delete" href="javascript:void(0);" style="opacity:.5; color:var(--text-3);"><?php echo $L->get('message.common.delete'); ?></a>
 		<?php
 		}
 		else
 		{
 		?>
-		<a class="delete" href="javascript:void(0);" onclick="gbook('fc.gbook.delete', <?php echo $rstP['gb_id']; ?>);">删除</a>
+		<a class="delete" href="javascript:void(0);" onclick="gbook('fc.gbook.delete', <?php echo $rstP['gb_id']; ?>);"><?php echo $L->get('message.common.delete'); ?></a>
 		<?php
 		}
 		?>
@@ -125,9 +126,9 @@ foreach ($items as $rstP)
 		<span class="C"><?php echo $rst['gb_name']; ?></span>
 		<span class="D"><?php echo $A->strLeft(strip_tags($rst['gb_content']), 68, '...'); ?></span>
 		<span class="E status">
-			<?php if (!$rst['gb_check']) echo ' <cite class="status_f">屏蔽</cite>'; ?>
-			<a class="update" href="<?php echo $R->getPageUrl('message/fc.gbook.update/'.$rst['gb_id']); ?>">查看</a> &nbsp; 
-			<a class="delete" href="javascript:void(0);" onclick="gbook('fc.gbook.delete', <?php echo $rst['gb_id']; ?>);">删除</a>
+			<?php if (!$rst['gb_check']) echo ' <cite class="status_f"> '.$L->get('message.field.blocked').'</cite>'; ?>
+			<a class="update" href="<?php echo $R->getPageUrl('message/fc.gbook.update/'.$rst['gb_id']); ?>"><?php echo $L->get('message.common.view'); ?></a> &nbsp; 
+			<a class="delete" href="javascript:void(0);" onclick="gbook('fc.gbook.delete', <?php echo $rst['gb_id']; ?>);"><?php echo $L->get('message.common.delete'); ?></a>
 		</span>
 	</dd>
 	<?php
@@ -141,7 +142,7 @@ if ($n == 0)
 {
 ?>
 	<dl class="comment">
-		<dt><span>暂无记录。</span></dt>
+		<dt><span><?php echo $L->get('message.common.empty'); ?></span></dt>
 	</dl>
 <?php
 }

@@ -60,9 +60,15 @@ class email
 		// 邮件主题 
 		$this->M->Subject = $subject; 
 		// 邮件内容  
+		$locale = 'zh-cn';
+		if (class_exists('FCApplication'))
+		{
+			$L = FCApplication::loadLibrary('language');
+			if (is_object($L)) $locale = $L->locale();
+		}
 		$this->M->Body = ' 
 		<html><head> 
-		<meta http-equiv="Content-Language" content="zh-cn"> 
+		<meta http-equiv="Content-Language" content="'.$locale.'"> 
 		<meta http-equiv="Content-Type" content="text/html; charset='.CHARSET.'"></head> 
 		<body> 
 			'.$body.'

@@ -47,7 +47,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = trim($A->strPost('args'));
 		if ($args == '' || !is_dir(PATH_THEMES.$args))
 		{
-			echo 'ERR|主题设置失败。';
+			echo 'ERR|'.$L->get('content.err.theme_failed');
 		}
 		else
 		{
@@ -64,7 +64,7 @@ switch ($mode = $A->strGet('mode'))
 		$cg_title = trim($A->strPost('cg_title'));
 		if ( $cg_title == '' )
 		{
-			echo 'ERR|请输入栏目名称。|cg_title';
+			echo 'ERR|'.$L->get('content.err.category_name').'|cg_title';
 		}
 		else
 		{
@@ -94,11 +94,11 @@ switch ($mode = $A->strGet('mode'))
 		$cg_title = trim($A->strPost('cg_title'));
 		if (!is_numeric($args))
 		{
-			echo 'ERR|错误的参数[ '.$args.' ]。';
+			echo 'ERR|'.$L->get('content.err.bad_param', array('arg'=>$args));
 		}
 		elseif ( $cg_title == '' )
 		{
-			echo 'ERR|请输入栏目名称。|cg_title';
+			echo 'ERR|'.$L->get('content.err.category_name').'|cg_title';
 		}
 		else
 		{
@@ -125,7 +125,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('content.err.unselected');
 		}
 		else
 		{
@@ -152,7 +152,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('content.err.unselected');
 		}
 		else
 		{
@@ -186,15 +186,15 @@ switch ($mode = $A->strGet('mode'))
 		$ct_inserttime		= intval(strtotime($A->strPost('ct_inserttime')));
 		if ($ct_title == '')
 		{
-			echo 'ERR|请输入标题。|ct_title';
+			echo 'ERR|'.$L->get('content.err.title').'|ct_title';
 		}
 		/*elseif ( $ct_cid == '0' )
 		{
-			echo 'ERR|请选择栏目。|ct_cid';
+			echo 'ERR|'.$L->get('content.err.select_category').'|ct_cid';
 		}
 		elseif ($ct_content == '')
 		{
-			echo 'ERR|请输入内容。|ct_content';
+			echo 'ERR|'.$L->get('content.err.body').'|ct_content';
 		}*/
 		else
 		{
@@ -257,7 +257,7 @@ switch ($mode = $A->strGet('mode'))
 			}
 			catch (Exception $e)
 			{
-				echo 'ERR|保存失败，请重试。';
+				echo 'ERR|'.$L->get('content.err.save_failed');
 				break;
 			}
 			
@@ -288,19 +288,19 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!is_numeric($args))
 		{
-			echo 'ERR|错误的参数[ '.$args.' ]。';
+			echo 'ERR|'.$L->get('content.err.bad_param', array('arg'=>$args));
 		}
 		elseif ($ct_title == '')
 		{
-			echo 'ERR|请输入标题。|ct_title';
+			echo 'ERR|'.$L->get('content.err.title').'|ct_title';
 		}
 		/*elseif ( $ct_cid == '0' )
 		{
-			echo 'ERR|请选择栏目。|ct_cid';
+			echo 'ERR|'.$L->get('content.err.select_category').'|ct_cid';
 		}
 		elseif ($ct_content == '')
 		{
-			echo 'ERR|请输入内容。|ct_content';
+			echo 'ERR|'.$L->get('content.err.body').'|ct_content';
 		}*/
 		else
 		{
@@ -358,7 +358,7 @@ switch ($mode = $A->strGet('mode'))
 			}
 			catch (Exception $e)
 			{
-				echo 'ERR|保存失败，请重试。';
+				echo 'ERR|'.$L->get('content.err.save_failed');
 				break;
 			}
 			
@@ -374,7 +374,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('content.err.unselected');
 		}
 		else
 		{
@@ -396,7 +396,7 @@ switch ($mode = $A->strGet('mode'))
 		elseif ($save == 'fc.content.refresh') $updatearr['ct_updatetime'] = time();
 		else
 		{
-			exit('ERR|请选择操作。');	
+			exit('ERR|'.$L->get('content.err.action'));	
 		}
 		foreach (explode(',', $args) as $id)
 		{
@@ -411,7 +411,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('content.err.unselected');
 		}
 		else
 		{
@@ -428,7 +428,7 @@ switch ($mode = $A->strGet('mode'))
 		$ids = $A->strPost('tg_id');
 		if (!is_array($ids))
 		{
-			echo 'ERR|没有标签被修改。';
+			echo 'ERR|'.$L->get('content.err.no_tag_modified');
 		}
 		else 
 		{
@@ -453,7 +453,7 @@ switch ($mode = $A->strGet('mode'))
 		$title = trim($A->strPost('nv_title'));
 		if ($title == '')
 		{
-			exit('ERR|请填写标题。|nv_title');
+			exit('ERR|'.$L->get('content.err.nav_title').'|nv_title');
 		}
 		$type = $A->strPost('nv_type');
 		$target = $A->strPost('nv_target') ? 1 : 0;
@@ -463,7 +463,7 @@ switch ($mode = $A->strGet('mode'))
 		{
 			//自定义链接
 			$url = trim($A->strPost('nv_url'));
-			if ($url == '') exit('ERR|请填写链接地址。|nv_url');
+			if ($url == '') exit('ERR|'.$L->get('content.err.nav_url').'|nv_url');
 			$insertarr['nv_url'] = $url;	
 		}
 		elseif ($type == 2)
@@ -479,7 +479,7 @@ switch ($mode = $A->strGet('mode'))
 			$insertarr['nv_url'] = $R->getPageUrl('content/page-'.intval($page));
 		}
 		else
-		exit('ERR|没有链接选择类型。');
+		exit('ERR|'.$L->get('content.err.nav_type'));
 		
 		//查询最大排序值
 		$rst = DB::table('navigate')->fieldRaw('max(nv_order) as num')->row();
@@ -519,7 +519,7 @@ switch ($mode = $A->strGet('mode'))
 		$nv_url	  = $A->strPost('nv_url');
 		if (!is_array($ids))
 		{
-			exit('ERR|没有选中记录。');
+			exit('ERR|'.$L->get('content.err.nav_unselected'));
 		}
 		foreach ($ids as $key => $id)
 		{
@@ -542,7 +542,7 @@ switch ($mode = $A->strGet('mode'))
 		break;
 		
 	default:
-		echo 'ERR|无效请求。';
+		echo 'ERR|'.$L->get('content.err.invalid_request');
 		break;
 }
 ?>

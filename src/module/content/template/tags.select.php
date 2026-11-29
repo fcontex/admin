@@ -2,13 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>查看页面 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('content.tags.select_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_MODULE; ?>template/images/style.css?v=<?php echo filemtime(PATH_MODULE.'template/images/style.css'); ?>" />
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system','content'); ?>
 <script type="text/javascript" src="<?php echo URL_TOOLS; ?>excolor/jquery.modcoder.excolor.js"></script>
 <script type="text/javascript">
 function content(mode, args)
@@ -19,10 +20,10 @@ function content(mode, args)
 			args = args || $$.selectval('#form_tags :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('content.common.select')});
 				return false;
 			}
-			$$.confirm({text:'确定删除[ #'+args+' ]？', ok:function()
+			$$.confirm({text:$$.lang('content.common.delete_confirm', {ids:args}), ok:function()
 			{
 				$$.post('<?php echo $ctrlurl = $R->getCtrlUrl(); ?>?mode=' + mode, {args:args}, function(){$$.redirect();});
 			}});
@@ -31,7 +32,7 @@ function content(mode, args)
 			$$.post('<?php echo $ctrlurl; ?>?mode=' + mode, $('#form_tags').serialize());
 			break;
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('content.common.action')});
 	}
 	
 	return false;
@@ -83,8 +84,8 @@ $(function()
 		}
 		?>
         	<li style="line-height:2em; text-align:center;">
-            	<a href="" onclick="content('fc.tags.update'); return false;">保存更改</a><br />
-            	<a href="" onclick="content('fc.tags.delete'); return false;">删除所选</a>
+            	<a href="" onclick="content('fc.tags.update'); return false;"><?php echo $L->get('content.tags.save'); ?></a><br />
+            	<a href="" onclick="content('fc.tags.delete'); return false;"><?php echo $L->get('content.tags.delete_selected'); ?></a>
             </li>
         </ul>
     </div>

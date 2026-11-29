@@ -182,7 +182,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('message.err.unselected');
 		}
 		else
 		{
@@ -199,7 +199,7 @@ switch ($mode = $A->strGet('mode'))
 		
 		$args = $A->strPost('args');
 		$check = intval($A->strPost('check'));
-		if (!$args) exit('ERR|请选择记录。');
+		if (!$args) exit('ERR|'.$L->get('message.err.select_record'));
 		$ids = explode(',', $args);
 		foreach ($ids as $id)
 		{
@@ -229,7 +229,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('message.err.unselected');
 		}
 		else
 		{
@@ -253,7 +253,7 @@ switch ($mode = $A->strGet('mode'))
 		
 		$args = $A->strPost('args');
 		$check = intval($A->strPost('check'));
-		if (!$args) exit('ERR|请选择记录。');
+		if (!$args) exit('ERR|'.$L->get('message.err.select_record'));
 		$ids = explode(',', $args);
 		foreach ($ids as $id)
 		{
@@ -278,7 +278,7 @@ switch ($mode = $A->strGet('mode'))
 		break;
 
 	default:
-		echo 'ERR|无效请求。';
+		echo 'ERR|'.$L->get('message.err.invalid_request');
 		break;
 }
 ?>

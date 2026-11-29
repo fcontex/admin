@@ -3,12 +3,13 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>系统控制台 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('system.shell.title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../skins/default/style.css" /><?php }else{ ?>
 <link id="style0" rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system', 'member'); ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>jquery.ui.min.js"></script>
 <script type="text/javascript">
 function naviOpen(target)
@@ -222,7 +223,7 @@ function loginLayer()
 function loginOut()
 {
 	
-	$$.confirm({text:'确定退出登录？', ok:function()
+	$$.confirm({text:$$.lang('system.shell.logout_confirm'), ok:function()
 	{
 		$$.post('<?php echo $R->getCtrlUrl('member'); ?>?mode=fc.user.loginout', {}, function()
 		{
@@ -256,7 +257,7 @@ function startLayer()
 	$$.dialogs.open
 	({
 		name: 'start',
-		title : '皮肤设置',
+		title : '<?php echo $L->get('system.shell.skin'); ?>',
 		ticon : '',
 		url: '<?php echo $R->getPageUrl('system/fc.config.skins'); ?>',
 		width: 520,
@@ -305,7 +306,7 @@ function editUser(uid)
 	(
 		{
 			name: 'fc.user.update',
-			title : '编辑用户',
+			title : '<?php echo $L->get('system.shell.edit_user'); ?>',
 			ticon : '',
 			url: '<?php echo $R->getPageUrl('member/fc.user.update/'); ?>'+uid,
 			model: true,
@@ -433,18 +434,18 @@ $(function()
 		</div>
 		<?php /* 游客也输出，登录后由 loginStatus() 显示，避免首次登录不刷新页面时缺失 */ ?>
 		<div class="ft"<?php if (!$U->hasRights('system.login')) echo ' style="display:none;"'; ?>>
-			<a href="<?php echo URL_SITE; ?>" target="_blank"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.2 L14 7.4 H12.2 V13.6 H9.2 V9.6 H6.8 V13.6 H3.8 V7.4 H2 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>访问前端</a>
-			<a href="javascript:void(0);" class="skin"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="5.6" cy="6" r="1.1" fill="currentColor" /><circle cx="9.2" cy="5.2" r="1.1" fill="currentColor" /><circle cx="10.4" cy="8.6" r="1.1" fill="currentColor" /></svg>皮肤设置</a>
-			<a href="javascript:void(0);" class="loginout"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.4 V7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /><path d="M4.4 4.8 A4.8 4.8 0 1 0 11.6 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>退出登录</a>
+			<a href="<?php echo URL_SITE; ?>" target="_blank"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.2 L14 7.4 H12.2 V13.6 H9.2 V9.6 H6.8 V13.6 H3.8 V7.4 H2 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg><?php echo $L->get('system.shell.visit_site'); ?></a>
+			<a href="javascript:void(0);" class="skin"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="5.6" cy="6" r="1.1" fill="currentColor" /><circle cx="9.2" cy="5.2" r="1.1" fill="currentColor" /><circle cx="10.4" cy="8.6" r="1.1" fill="currentColor" /></svg><?php echo $L->get('system.shell.skin'); ?></a>
+			<a href="javascript:void(0);" class="loginout"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.4 V7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /><path d="M4.4 4.8 A4.8 4.8 0 1 0 11.6 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg><?php echo $L->get('system.shell.logout'); ?></a>
 		</div>
 	</div>
 	
 	<div id="tasks">
 		<div class="back"></div>
-		<div class="start" title="开始" onclick="startToggle();"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#FFFFFF" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1" /><g class="q"><rect x="11" y="11" width="10" height="10" rx="2" fill="#398DFD" /><rect x="23" y="11" width="10" height="10" rx="2" fill="#F48423" /><rect x="11" y="23" width="10" height="10" rx="2" fill="#4BC48A" /><rect x="23" y="23" width="10" height="10" rx="2" fill="#8C7BFF" /></g></svg></div>
+		<div class="start" title="<?php echo $L->get('system.shell.start'); ?>" onclick="startToggle();"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#FFFFFF" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1" /><g class="q"><rect x="11" y="11" width="10" height="10" rx="2" fill="#398DFD" /><rect x="23" y="11" width="10" height="10" rx="2" fill="#F48423" /><rect x="11" y="23" width="10" height="10" rx="2" fill="#4BC48A" /><rect x="23" y="23" width="10" height="10" rx="2" fill="#8C7BFF" /></g></svg></div>
 		<ul class="tasks"></ul>
         <div class="tasks_right">
-        	<div class="tasks_Desktop" title="显示桌面"></div>
+        	<div class="tasks_Desktop" title="<?php echo $L->get('system.shell.show_desktop'); ?>"></div>
         </div>
 	</div>
 

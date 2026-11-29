@@ -486,10 +486,12 @@ body.page_list .table_list tr:first-child > th { position: sticky; top: 0; z-ind
 	#tasks .tasks li { flex: 0 0 auto; float: none; }
 	#tasks .tasks_right .tasks_Desktop { width: 45px; }
 
-	/* 开始菜单：两端保持同一套两级布局，仅收窄外框、留出边距 */
+	/* 开始菜单：两端保持同一套两级布局，仅收窄外框、留出边距
+	   一级菜单收窄到 112（桌面 120）：左内边距 10 + 图标 26 + 间距 9 + 四字标签 56 = 101，
+	   右侧仍余约 10px；再窄（原 104）标签会顶到右边框 */
 	#startmenu { left: 8px; right: 8px; width: auto; height: auto; top: 40px; bottom: 58px; }
-	#startmenu .rail { width: 104px; }
-	#startmenu .panes { left: 104px; }
+	#startmenu .rail { width: 112px; }
+	#startmenu .panes { left: 112px; }
 
 	/* 窗口：手机端改 fixed 定位，外观规则与桌面共用，只覆盖定位方式 */
 	.dialog { position: fixed; }

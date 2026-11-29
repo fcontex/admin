@@ -210,11 +210,15 @@ final class FCApplication
 	private static function connectionError()
 	{
 		$p = self::errorPalette();
+		//语言对象此时尚未由启动文件创建，按库方式取同一实例
+		$L = self::loadLibrary('language');
+		$title = is_object($L) ? $L->get('system.err.db_title') : '数据库连接失败';
+		$text  = is_object($L) ? $L->get('system.err.db_fail') : '数据库连接失败，请检查 store/config/system.database.php 中的连接参数。';
 		header('Content-Type: text/html; charset=utf-8');
-		exit('<!DOCTYPE html><html><head><meta charset="utf-8"><title>数据库连接失败</title></head>'
+		exit('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'.$title.'</title></head>'
 			.'<body style="margin:0;background:'.$p['bg'].';font:14px/1.8 Arial,\'Microsoft YaHei\';">'
 			.'<div style="margin:80px auto;width:560px;padding:20px 24px;border:1px solid '.$p['border'].';border-radius:8px;background:'.$p['card'].';color:'.$p['danger'].';">'
-			.'数据库连接失败，请检查 store/config/system.database.php 中的连接参数。</div>'
+			.$text.'</div>'
 			.'</body></html>');
 	}
 	
@@ -406,6 +410,8 @@ final class FCApplication
 	
 	public function pageError($tips='')
 	{
+		//错误页在方法作用域内渲染，单独取语言对象
+		$L = FCApplication::loadLibrary('language');
 		include PATH_MODULES.'system/template/error.php';
 	}
 	
@@ -817,7 +823,9 @@ final class FCApplication
 		$csrf = isset($_SERVER['HTTP_X_CSRF_TOKEN']) ? $_SERVER['HTTP_X_CSRF_TOKEN'] : '';
 		if ($csrf === '' || hash('sha256', $csrf) !== hash('sha256', $_SESSION['csrf_token']))
 		{
-			echo 'ERR|会话校验失败，请刷新页面后重试。';
+			//语言对象此时可能尚未由启动文件创建，按库方式取同一实例
+			$L = self::loadLibrary('language');
+			echo 'ERR|'.(is_object($L) ? $L->get('system.err.csrf') : '会话校验失败，请刷新页面后重试。');
 			exit;
 		}
 	}
@@ -904,25 +912,33 @@ final class FCApplication
 		return $filesize;
 	}
 	
-	//格式化时间为天， 超过3天显示日期
+	//格式化时间为天， 超过3天显示日期（相对日文案走语言包，日期格式与存储格式保持不变）
 	public function transDate($date, $format='Y-m-d H:i:s')
 	{
+		$time = date('(H:i)', $date);
+		$key  = '';
 		if ($date >= strtotime(date("Y-m-d")))
 		{
-			return '今天 '.date('(H:i)', $date);
+			$key = 'system.date.today';
 		}
 		elseif ($date >= strtotime('-2 day'))
 		{
-			return '昨天 '.date('(H:i)', $date);
+			$key = 'system.date.yesterday';
 		}
 		elseif ($date >= strtotime('-3 day'))
 		{
-			return '前天 '.date('(H:i)', $date);
+			$key = 'system.date.before_yesterday';
 		}
-		else 
+		
+		if ($key != '')
 		{
-			return date($format, $date);	
+			$L = self::loadLibrary('language');
+			if (is_object($L)) return $L->get($key, array('time'=>$time));
+			if ($key == 'system.date.today') return '今天 '.$time;
+			if ($key == 'system.date.yesterday') return '昨天 '.$time;
+			return '前天 '.$time;
 		}
+		return date($format, $date);
 	}
 	
 	//添加操作日志

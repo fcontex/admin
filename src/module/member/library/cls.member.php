@@ -78,7 +78,8 @@ final class member
 		}
 		if ($control)
 		{
-			echo 'ERR|'.ERROR_NO_RIGHTS;
+			$L = FCApplication::loadLibrary('language');
+			echo 'ERR|'.$L->get('system.common.no_rights');
 		}
 		else
 		{

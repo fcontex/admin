@@ -6,6 +6,8 @@
 	foreach ($A->loadconfig('system.modules') as $name => $module)
 	{
 		$menus = (array)$module['menus'];
+		//模块显示名：语言包覆盖，缺省用 module.php 原文
+		$moduleTitle = $L->moduleName($name, $module['name']);
 		//运行时副本尚未再生（仍为旧扁平结构 无分组 items 键）时按"单组"对待 保证仍能进入模块管理点"更新"
 		$grouped = FALSE;
 		foreach ($menus as $g)
@@ -19,12 +21,14 @@
 			$items = isset($groupData['items']) && is_array($groupData['items']) ? $groupData['items'] : array();
 			//组图标缺省回落模块图标（均走 moduleIcon 皮肤覆盖解析）
 			$groupIcon = isset($groupData['icon']) && $groupData['icon'] != '' ? $groupData['icon'] : '';
+			//单组模块的组名与模块名一致时随模块名一起翻译，其余按组序号覆盖
+			$groupTitle = $groupName === $module['name'] ? $moduleTitle : $L->menuLabel($name, 'group'.$groupIndex, $groupName);
 			ob_start();
 			$n = 0;
 	?>
-	<li module="<?php echo $name; ?>" group="<?php echo $groupIndex; ?>" title="<?php echo $groupName; ?>" onmouseover="$(this).addClass('hover');" onmouseout="$(this).removeClass('hover');" onclick="naviClick(this);">
+	<li module="<?php echo $name; ?>" group="<?php echo $groupIndex; ?>" title="<?php echo htmlspecialchars($groupTitle, ENT_QUOTES, 'UTF-8'); ?>" onmouseover="$(this).addClass('hover');" onmouseout="$(this).removeClass('hover');" onclick="naviClick(this);">
 		<img src="<?php echo $groupIcon == '' ? (isset($module['icon']) ? $A->moduleIcon($name, $module['icon']) : $iconDefault) : $A->moduleIcon($name, $groupIcon); ?>" />
-		<span class="name"><?php echo $groupName; ?></span>
+		<span class="name"><?php echo $groupTitle; ?></span>
 		<dl>
 			<?php
 			//菜单项（二级图标）
@@ -43,7 +47,7 @@
 			<dd navigate="<?php echo $name.'/'.$value['url']; ?>" onmouseover="$(this).addClass('hover');" onmouseout="$(this).removeClass('hover');" onclick="menuClick(this);">
 				<img src="<?php echo $icon; ?>" />
 				<div class="icon"><img src="<?php echo $icon; ?>" /></div>
-				<div class="text"><span class="L"><?php echo $text; ?></span><span class="R"></span><span class="T"><?php echo $R->getPageUrl($name.'/'.$value['url']); ?></span></div>
+				<div class="text"><span class="L"><?php echo $L->menuLabel($name, $value['url'], $text); ?></span><span class="R"></span><span class="T"><?php echo $R->getPageUrl($name.'/'.$value['url']); ?></span></div>
 			</dd>
 			<?php
 				$n++;

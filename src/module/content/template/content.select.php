@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>查看内容 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('content.content.select_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system','content'); ?>
 <script type="text/javascript">
 function content(mode, args)
 {
@@ -22,12 +23,12 @@ function content(mode, args)
 			args = args || $$.selectval('#table_list :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('content.common.select')});
 				return false;
 			}
 			if (mode == 'fc.content.delete')
 			{
-				$$.confirm({text:'确定删除[ #'+args+' ]？', ok:function()
+				$$.confirm({text:$$.lang('content.common.delete_confirm', {ids:args}), ok:function()
 				{
 					$$.post('<?php echo $R->getCtrlUrl(); ?>?mode=' + mode, {args:args}, function(){$$.redirect();});
 				}});	
@@ -39,7 +40,7 @@ function content(mode, args)
 			break;
 
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('content.common.action')});
 	}
 	
 	return false;
@@ -79,16 +80,16 @@ $items = $Q->page($pager);
 ?>
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
 <div class="table_tools tools_bar">
-		<select class="bnt"><option value="">批量操作</option>
-            <option value="fc.content.delete">删除</option>
-            <option value="fc.content.check_0">草稿</option>
-            <option value="fc.content.check_1">发布</option>
-            <option value="fc.content.fixed_1">置顶</option>
-            <option value="fc.content.fixed_0">取消置顶</option>
+		<select class="bnt"><option value=""><?php echo $L->get('content.common.batch'); ?></option>
+            <option value="fc.content.delete"><?php echo $L->get('content.common.delete'); ?></option>
+            <option value="fc.content.check_0"><?php echo $L->get('content.content.draft'); ?></option>
+            <option value="fc.content.check_1"><?php echo $L->get('content.content.published'); ?></option>
+            <option value="fc.content.fixed_1"><?php echo $L->get('content.content.fixed'); ?></option>
+            <option value="fc.content.fixed_0"><?php echo $L->get('content.content.unfixed'); ?></option>
         </select>
-        <input type="button" value="应用" class="button" onclick="content($(this).parent().find('.bnt').val());" />
+        <input type="button" value="<?php echo $L->get('content.common.apply'); ?>" class="button" onclick="content($(this).parent().find('.bnt').val());" />
 		<select name="cate">
-        	<option>全部分类</option>
+        	<option><?php echo $L->get('content.content.all_categories'); ?></option>
 			<?php
 			foreach (DB::table('category')->field(array('cg_id', 'cg_title'))->where('cg_pid=?', array(0))->order('cg_order', 'asc')->order('cg_id', 'asc')->rows() as $rstP)
 			{
@@ -105,13 +106,13 @@ $items = $Q->page($pager);
             ?>
 		</select>
         <select name="stat">
-        	<option value="0">全部状态</option>
-        	<option value="1"<?php if ($stat == 1)echo ' selected="selected"'; ?>>草稿</option>
-            <option value="2"<?php if ($stat == 2)echo ' selected="selected"'; ?>>置顶</option>
+        	<option value="0"><?php echo $L->get('content.content.all_status'); ?></option>
+        	<option value="1"<?php if ($stat == 1)echo ' selected="selected"'; ?>><?php echo $L->get('content.content.draft'); ?></option>
+            <option value="2"<?php if ($stat == 2)echo ' selected="selected"'; ?>><?php echo $L->get('content.content.fixed'); ?></option>
         </select>
         <input type="text" class="text" name="keyw" id="search_key" size="20" value="<?php echo htmlspecialchars($keyw, ENT_QUOTES, 'UTF-8'); ?>" />
-        <input type="submit" value="筛选" class="button" />
-		<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>&cate=&stat=&keyw=&page=1');" />
+        <input type="submit" value="<?php echo $L->get('content.common.filter'); ?>" class="button" />
+		<input type="button" value="<?php echo $L->get('content.common.reset'); ?>" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>&cate=&stat=&keyw=&page=1');" />
 </div>
 </form>
 
@@ -120,10 +121,10 @@ $items = $Q->page($pager);
 	<tr id="list_caption">
 		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
 		<th width="6%">#</th>
-		<th>标题</th>
-		<th width="21%">所属分类</th>
-		<th width="21%">状态</th>
-		<th width="17%">最后更新</th>
+		<th><?php echo $L->get('content.content.col_title'); ?></th>
+		<th width="21%"><?php echo $L->get('content.content.col_category'); ?></th>
+		<th width="21%"><?php echo $L->get('content.content.col_status'); ?></th>
+		<th width="17%"><?php echo $L->get('content.content.col_updated'); ?></th>
 	</tr>
 	<?php
 	$n = 0;
@@ -137,14 +138,14 @@ $items = $Q->page($pager);
 		<td>
 			<a class="update" href="<?php echo $R->getPageUrl('content/fc.content.update/'.$rst['ct_id']); ?>"><?php echo $rst['ct_title']; ?></a>
 			<div class="operate">
-				<a class="update" href="<?php echo $R->getPageUrl('content/fc.content.update/'.$rst['ct_id']); ?>">修改</a><span>|</span>
-				<a class="update" href="javascript:void(0);" onclick="content('fc.content.refresh', <?php echo $rst['ct_id']; ?>);">刷新</a><span>|</span>
-				<a class="delete" href="javascript:void(0);" onclick="content('fc.content.delete', <?php echo $rst['ct_id']; ?>);">删除</a>
+				<a class="update" href="<?php echo $R->getPageUrl('content/fc.content.update/'.$rst['ct_id']); ?>"><?php echo $L->get('content.common.edit'); ?></a><span>|</span>
+				<a class="update" href="javascript:void(0);" onclick="content('fc.content.refresh', <?php echo $rst['ct_id']; ?>);"><?php echo $L->get('content.common.refresh'); ?></a><span>|</span>
+				<a class="delete" href="javascript:void(0);" onclick="content('fc.content.delete', <?php echo $rst['ct_id']; ?>);"><?php echo $L->get('content.common.delete'); ?></a>
 			</div>
         </td>
-		<td><?php echo $rstT['cg_title'] ? $rstT['cg_title'] : '无'; ?></td>
+		<td><?php echo $rstT['cg_title'] ? $rstT['cg_title'] : $L->get('content.content.uncategorized'); ?></td>
 		<td class="status">
-			<?php echo $rst['ct_check'] ? '<span class="status_y">已发布</span>' : '<span class="status_f">草稿</span>'; if ($rst['ct_fixed']) echo '<span class="status_f">置顶</span>'; ?>
+			<?php echo $rst['ct_check'] ? '<span class="status_y">'.$L->get('content.content.published').'</span>' : '<span class="status_f">'.$L->get('content.content.draft').'</span>'; if ($rst['ct_fixed']) echo '<span class="status_f">'.$L->get('content.content.fixed').'</span>'; ?>
 		</td>
 		<td><?php echo $A->transDate($rst['ct_updatetime']); ?>
 		</td>
@@ -156,7 +157,7 @@ $items = $Q->page($pager);
 	{
 	?>
 	<tr>
-		<td colspan="6" align="center">暂无记录。</td>
+		<td colspan="6" align="center"><?php echo $L->get('content.common.empty'); ?></td>
 	</tr>
 	<?php
 	}
@@ -166,14 +167,14 @@ $items = $Q->page($pager);
 
 <div class="table_tools tools_bar">
 	<div class="tools_left">
-			<select class="bnt"><option value="">批量操作</option>
-				<option value="fc.content.delete">删除</option>
-				<option value="fc.content.check_0">草稿</option>
-				<option value="fc.content.check_1">发布</option>
-				<option value="fc.content.fixed_1">置顶</option>
-				<option value="fc.content.fixed_0">取消置顶</option>
+			<select class="bnt"><option value=""><?php echo $L->get('content.common.batch'); ?></option>
+				<option value="fc.content.delete"><?php echo $L->get('content.common.delete'); ?></option>
+				<option value="fc.content.check_0"><?php echo $L->get('content.content.draft'); ?></option>
+				<option value="fc.content.check_1"><?php echo $L->get('content.content.published'); ?></option>
+				<option value="fc.content.fixed_1"><?php echo $L->get('content.content.fixed'); ?></option>
+				<option value="fc.content.fixed_0"><?php echo $L->get('content.content.unfixed'); ?></option>
 			</select>
-			<input type="button" value="应用" class="button" onclick="content($(this).parent().find('.bnt').val());" />
+			<input type="button" value="<?php echo $L->get('content.common.apply'); ?>" class="button" onclick="content($(this).parent().find('.bnt').val());" />
 	</div>
 	<div class="tools_right"><?php echo $pager->turnner; ?></div>
 </div>

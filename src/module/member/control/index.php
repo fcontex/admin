@@ -18,7 +18,7 @@ switch ($mode = $A->strGet('mode'))
 		$gr_name = trim($A->strPost('gr_name'));
 		if ( $gr_name == '' )
 		{
-			echo 'ERR|请输入组名称。|gr_name';
+			echo 'ERR|'.$L->get('member.err.group_name').'|gr_name';
 		}
 		else
 		{
@@ -49,11 +49,11 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!is_numeric($args))
 		{
-			echo 'ERR|错误的参数[ '.$args.' ]。';
+			echo 'ERR|'.$L->get('member.err.bad_param', array('arg'=>$args));
 		}
 		elseif ( $gr_name == '' )
 		{
-			echo 'ERR|请输入组名称。|gr_name';
+			echo 'ERR|'.$L->get('member.err.group_name').'|gr_name';
 		}
 		else
 		{
@@ -82,7 +82,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('member.err.unselected');
 		}
 		else
 		{			
@@ -103,27 +103,27 @@ switch ($mode = $A->strGet('mode'))
 		$us_name = trim($A->strPost('us_name'));
 		if ( $us_group == 0 )
 		{
-			echo 'ERR|请选择用户分组。|us_group';
+			echo 'ERR|'.$L->get('member.err.select_group').'|us_group';
 		}
 		elseif ( $us_username == '' )
 		{
-			echo 'ERR|请输入登录帐户。|us_username';
+			echo 'ERR|'.$L->get('member.err.account').'|us_username';
 		}
 		elseif ( $us_password == '' )
 		{
-			echo 'ERR|请输入登录密码。|us_password_';
+			echo 'ERR|'.$L->get('member.err.password').'|us_password_';
 		}
 		elseif ( $us_password != $us_password2 )
 		{
-			echo 'ERR|两次输入密码不一致。|us_password2_';
+			echo 'ERR|'.$L->get('member.err.password_mismatch').'|us_password2_';
 		}
 		elseif ( $us_group == '0' )
 		{
-			echo 'ERR|请选择所属分组。|us_group';
+			echo 'ERR|'.$L->get('member.err.select_group').'|us_group';
 		}
 		elseif ( $us_name == '' )
 		{
-			echo 'ERR|请输入用户姓名。|us_name';
+			echo 'ERR|'.$L->get('member.err.name').'|us_name';
 		}
 		else
 		{
@@ -152,7 +152,7 @@ switch ($mode = $A->strGet('mode'))
 		$hasRights = $U->hasRights('user.update');
 		if (!$hasRights && $uid != $args)
 		{
-			exit('ERR|'.ERROR_NO_RIGHTS);
+			exit('ERR|'.$L->get('system.common.no_rights'));
 		}
 		
 		$us_group = trim($A->strPost('us_group'));
@@ -163,26 +163,29 @@ switch ($mode = $A->strGet('mode'))
 		
 		if ($us_group == 0 && $hasRights)
 		{
-			echo 'ERR|请选择用户分组。|us_group';
+			echo 'ERR|'.$L->get('member.err.select_group').'|us_group';
 		}
 		elseif ($us_username == '' && $hasRights)
 		{
-			echo 'ERR|请输入登录帐户。|us_username';
+			echo 'ERR|'.$L->get('member.err.account').'|us_username';
 		}
 		elseif ($us_password != '' && $us_password != $us_password2)
 		{
-			echo 'ERR|两次输入密码不一致。|us_password2_';
+			echo 'ERR|'.$L->get('member.err.password_mismatch').'|us_password2_';
 		}
 		elseif ($us_name == '')
 		{
-			echo 'ERR|请输入用户姓名。|us_name';
+			echo 'ERR|'.$L->get('member.err.name').'|us_name';
 		}
 		elseif ($U->isSystemUser($args) && !$U->isSystemUser())
 		{
-			echo 'ERR|没有权限编辑该用户。';
+			echo 'ERR|'.$L->get('member.err.edit_denied');
 		}
 		else
 		{
+			$us_lang = language::normalize($A->strPost('us_lang'));
+			if ($us_lang != '' && !in_array($us_lang, $L->available())) $us_lang = '';
+
 			$updatearr = array
 			(
 				'us_name'		=> $us_name,
@@ -190,7 +193,8 @@ switch ($mode = $A->strGet('mode'))
 				'us_phone'		=> trim($A->strPost('us_phone')),
 				'us_address'	=> $A->strPost('us_address'),
 				'us_desc'		=> trim($A->strPost('us_desc')),
-				'us_face'		=> $A->strPost('us_face')
+				'us_face'		=> $A->strPost('us_face'),
+				'us_lang'		=> $us_lang
 			);
 			if ($hasRights)
 			{
@@ -208,6 +212,10 @@ switch ($mode = $A->strGet('mode'))
 				$_SESSION['userInfo']['us_phone']	= trim($A->strPost('us_phone'));
 				$_SESSION['userInfo']['us_desc']	= trim($A->strPost('us_desc'));
 				$_SESSION['userInfo']['us_face']	= $A->strPost('us_face');
+				$_SESSION['userInfo']['us_lang']	= $us_lang;
+				//同步Cookie：未登录页面（如登录页）也跟随最近选择的语言
+				$cookieLang = $us_lang != '' ? $us_lang : (isset($A->site['site_language']) ? $A->site['site_language'] : 'zh-cn');
+				$A->setCookie('lang', $cookieLang, time() + 86400 * 365);
 			}
 			
 			$A->logInsert('编辑了用户 #'.$args);
@@ -221,7 +229,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (!preg_match('/^[0-9]+?(,[0-9]+?)*$/', $args))
 		{
-			echo 'ERR|未选中任何项。';
+			echo 'ERR|'.$L->get('member.err.unselected');
 		}
 		else
 		{
@@ -246,11 +254,11 @@ switch ($mode = $A->strGet('mode'))
 		$password = $A->strPost('password');
 		if (trim($username) == '')
 		{
-			echo 'ERR|请输入用户名。';
+			echo 'ERR|'.$L->get('member.err.username');
 		}
 		elseif (trim($password) == '')
 		{
-			echo 'ERR|请输入密码。';
+			echo 'ERR|'.$L->get('member.err.passwd');
 		}
 		else 
 		{
@@ -260,7 +268,7 @@ switch ($mode = $A->strGet('mode'))
 			$wait = loginlimit::locked($userip, $username, $A->system);
 			if ($wait > 0)
 			{
-				exit('ERR|重复次数过多，请'.$wait.'分钟后再试。');
+				exit('ERR|'.$L->get('member.err.locked', array('wait'=>$wait)));
 			}
 			
 			$r = DB::table('user')->field('us_id,us_password')->where('us_username = ?', array($username))->row();
@@ -270,9 +278,9 @@ switch ($mode = $A->strGet('mode'))
 				if ($left < 1)
 				{
 					$wait = loginlimit::locked($userip, $username, $A->system);
-					exit('ERR|重复次数过多，请'.($wait > 0 ? $wait : 1).'分钟后再试。');
+					exit('ERR|'.$L->get('member.err.locked', array('wait'=>($wait > 0 ? $wait : 1))));
 				}
-				echo 'ERR|用户名或密码不正确，还可以试'.$left.'次。';
+				echo 'ERR|'.$L->get('member.err.login_failed', array('left'=>$left));
 			}
 			else 
 			{
@@ -302,11 +310,15 @@ switch ($mode = $A->strGet('mode'))
 				
 				if (!$U->hasRights('system.login'))
 				{
-					exit('ERR|没有后台登录权限。');
+					exit('ERR|'.$L->get('member.err.no_console'));
 				}
 				$skin = $U->getSkin();
 				//Cookie 记忆上次显示皮肤 供登录页回落（与 fc.config.skin 切换时写入配对 30天滚动续写）
 				$A->setCookie('skin', basename(rtrim($skin, '/')), time() + 2592000);
+				//语言Cookie：登录后未登录页面（如登录页）跟随该用户选择的语言
+				$loginLang = isset($_SESSION['userInfo']['us_lang']) ? language::normalize($_SESSION['userInfo']['us_lang']) : '';
+				if ($loginLang == '') $loginLang = isset($A->site['site_language']) ? $A->site['site_language'] : 'zh-cn';
+				$A->setCookie('lang', $loginLang, time() + 86400 * 365);
 				loginlimit::clear($userip, $username);
 				
 				$A->logInsert('登录了系统 #'.$username);
@@ -336,33 +348,41 @@ switch ($mode = $A->strGet('mode'))
 		$email = trim($A->strPost('email'));
 		if ($username == '')
 		{
-			echo 'ERR|请填写账号。|username';
+			echo 'ERR|'.$L->get('member.err.account_fill').'|username';
 		}
 		elseif (!preg_match("/^[-a-zA-Z0-9_\.]+\@([0-9A-Za-z][0-9A-Za-z-]+\.)+[A-Za-z]{2,5}$/", $email))
 		{
-			echo 'ERR|请填写正确的邮箱地址。||email';
+			echo 'ERR|'.$L->get('member.err.email_invalid').'||email';
 		}
 		else
 		{
 			if (DB::table('user')->where('us_username = ? and us_email = ?', array($username, $email))->count() < 1)
 			{
-				echo 'ERR|账号或邮箱不匹配。';
+				echo 'ERR|'.$L->get('member.err.account_email');
 			}
 			else 
 			{
 				$M = $A->loadLibrary('email');
-				$M->sendName = 'Fcontex 官方邮件';
+				//邮件语言跟随收件人设置，未设置时用站点默认语言
+				$backupLocale = $L->locale();
+				$mailUser = DB::table('user')->field('us_lang')->where('us_username = ? and us_email = ?', array($username, $email))->row();
+				$mailLocale = !empty($mailUser['us_lang']) ? $mailUser['us_lang'] : (isset($A->site['site_language']) ? $A->site['site_language'] : '');
+				if ($mailLocale != '') $L->setLocale($mailLocale);
+				
+				$M->sendName = $L->get('member.mail.sender');
 				$M->sendEmail = $A->site['site_email'];
 				$M->sendUser = $A->site['site_email'];
 				$M->sendHost = $A->site['site_emailserver'];
 				$M->sendPass = $A->strDeCode($A->site['site_emailpassword']);
-				$body = '您好，这是来自<a href="http://www.fcontex.com" target="_blank">Fcontex</a>一封找回密码邮件。<br /><br />';
 				$time = time();
 				$code = $A->strEnCode($username.'|'.$email.'|'.$time);
 				$url = 'http://'.$A->site['site_domain'].$R->getPageUrl('member/fc.user.resetcode&code='.$code);
-				$body .= '点击此链接设置新密码：<a href="'.$url.'" target="_blank">'.$url.'</a>';
-				$body .= '<br />15分钟内有效，请尽快修改您的密码。';
-				if ($M->mailTo($email, 'Fcontex 系统密码找回服务', $body, $username))
+				$body = $L->get('member.mail.intro');
+				$body .= $L->get('member.mail.link', array('url'=>$url));
+				$body .= $L->get('member.mail.expire');
+				$sent = $M->mailTo($email, $L->get('member.mail.subject'), $body, $username);
+				$L->setLocale($backupLocale);
+				if ($sent)
 				{
 					$D->update('user', array('us_resetcodetime' => $time), array('us_username' => $username));
 					echo 'YES';
@@ -381,31 +401,31 @@ switch ($mode = $A->strGet('mode'))
 		$code = explode('|', $A->strDeCode($code));
 		if (count($code) != 3)
 		{
-			exit('ERR|参数错误。');
+			exit('ERR|'.$L->get('member.err.param'));
 		}
 		if (trim($code[0]) == '' || trim($code[1]) == '' || trim($code[2]) == '')
 		{
-			exit('ERR|参数错误。');
+			exit('ERR|'.$L->get('member.err.param'));
 		}
 		if ($code[0] != $username)
 		{
-			exit('ERR|用户名不正确。');
+			exit('ERR|'.$L->get('member.err.username_wrong'));
 		}
 		if (DB::table('user')->where('us_resetcodetime = ? and us_username = ? and us_email = ?', array($code[2], $code[0], $code[1]))->count() < 1)
 		{
-			exit('ERR|获取用户失败。');
+			exit('ERR|'.$L->get('member.err.user_not_found'));
 		}
 		if (((time() - $code[2]) / 60) > 15)
 		{
-			exit('ERR|链接已经过期。');
+			exit('ERR|'.$L->get('member.err.link_expired'));
 		}
 		if ($password_1 == '')
 		{
-			echo 'ERR|请填写新的密码。';
+			echo 'ERR|'.$L->get('member.err.new_password');
 		}
 		elseif ($password_2 != $password_1)
 		{
-			echo 'ERR|两次输入密码不一致。';
+			echo 'ERR|'.$L->get('member.err.password_mismatch');
 		}
 		else 
 		{
@@ -417,7 +437,7 @@ switch ($mode = $A->strGet('mode'))
 		break;
 	
 	default:
-		echo 'ERR|无效请求。';
+		echo 'ERR|'.$L->get('member.err.invalid_request');
 		break;
 }
 ?>

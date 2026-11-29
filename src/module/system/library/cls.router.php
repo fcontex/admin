@@ -106,7 +106,7 @@ class router
 		if (!file_exists($cache_path) || ($this->cachetime>0 && time()-filemtime($cache_path)>=$this->cachetime))
 		{
 			//全局公共对象
-			global $A, $U, $D, $T, $R;
+			global $A, $U, $D, $T, $R, $L;
 
 			$output = '';
 

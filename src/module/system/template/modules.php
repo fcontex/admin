@@ -2,13 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>模块管理 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('system.modules.title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>jquery.ui.min.js"></script>
+<?php echo $L->js('system'); ?>
 <script type="text/javascript">
 function modules(mode, args)
 {
@@ -31,7 +32,7 @@ function modules(mode, args)
 			$$.post('<?php echo $ctrlurl; ?>?mode=' + mode, {args:args}, function(){top.naviUpdate();});
 			break;
 		default:
-			$$.alert({text : '无效参数 [ '+mode+' ]。'});
+			$$.alert({text : $$.lang('system.common.invalid', {arg:mode})});
 			break;
 	}
 	
@@ -91,36 +92,36 @@ $(function()
 			if ($name == $default)
 			{
 			?>
-			<a class="ins" href="javascript:void(0);" style="opacity:.5; color:var(--text-3);">设为默认</a> &nbsp;
+			<a class="ins" href="javascript:void(0);" style="opacity:.5; color:var(--text-3);"><?php echo $L->get('system.modules.set_default'); ?></a> &nbsp;
 			<?php
 			}
 			else
 			{
 			?>
-			<a class="ins" href="javascript:void(0);" onclick="return modules('fc.module.default', '<?php echo $name; ?>');">设为默认</a> &nbsp;
+			<a class="ins" href="javascript:void(0);" onclick="return modules('fc.module.default', '<?php echo $name; ?>');"><?php echo $L->get('system.modules.set_default'); ?></a> &nbsp;
 			<?php
 			}
 			?>
-			<a class="rst" href="javascript:void(0);" onclick="return modules('fc.module.update', '<?php echo $name; ?>');">更新</a> &nbsp;
+			<a class="rst" href="javascript:void(0);" onclick="return modules('fc.module.update', '<?php echo $name; ?>');"><?php echo $L->get('system.modules.update'); ?></a> &nbsp;
 			<?php
 			if (in_array(strtoupper($name), explode('|', SYSTEM_MODULE)) || $name == $default)
 			{
 			?>
-			<a class="del" href="javascript:void(0);" style="opacity:.5; color:var(--text-3);">禁用</a>
+			<a class="del" href="javascript:void(0);" style="opacity:.5; color:var(--text-3);"><?php echo $L->get('system.modules.disable'); ?></a>
 			<?php
 			}
 			else
 			{
 			?>
-			<a class="del" href="javascript:void(0);" onclick="return modules('fc.module.disable', '<?php echo $name; ?>');">禁用</a>
+			<a class="del" href="javascript:void(0);" onclick="return modules('fc.module.disable', '<?php echo $name; ?>');"><?php echo $L->get('system.modules.disable'); ?></a>
 			<?php
 			}
 			?>
 			</span>
-			<strong><?php echo ucfirst($name).' v'.$module['version'].($name == $default ? ' [默认模块]' : ''); ?></strong> &nbsp; <small>for <?php echo SYSTEM_NAME.' '.$module['for']; ?></small>
+			<strong><?php echo $L->moduleName($name, ucfirst($name)).' v'.$module['version'].($name == $default ? $L->get('system.modules.default_tag') : ''); ?></strong> &nbsp; <small>for <?php echo SYSTEM_NAME.' '.$module['for']; ?></small>
 		</dd>
-		<dd><cite>作者：</cite><?php echo $module['author']; ?> (<?php echo $module['contact']; ?>) &nbsp; <cite>官方：</cite><a href="http://<?php echo $module['support']; ?>/" target="_blank"><?php echo $module['support']; ?></a> &nbsp; <cite>更新：</cite><?php echo $module['update']; ?></dd>
-		<dd><?php echo $module['desc']; ?></dd>
+		<dd><cite><?php echo $L->get('system.modules.author'); ?></cite><?php echo $module['author']; ?> (<?php echo $module['contact']; ?>) &nbsp; <cite><?php echo $L->get('system.modules.official'); ?></cite><a href="http://<?php echo $module['support']; ?>/" target="_blank"><?php echo $module['support']; ?></a> &nbsp; <cite><?php echo $L->get('system.modules.updated'); ?></cite><?php echo $module['update']; ?></dd>
+		<dd><?php echo $L->moduleDesc($name, $module['desc']); ?></dd>
 	</dl>
 	<?php
 	}
@@ -139,11 +140,11 @@ $(function()
 	<dl class="disabled" module="<?php echo $name; ?>">
 		<dt><img src="<?php echo $A->moduleIcon($name, $module->basic['icon']); ?>" /></dt>
 		<dd>
-			<span><a class="ins" href="javascript:void(0);" onclick="return modules('fc.module.insert', '<?php echo $name; ?>');">启用</a></span>
-			<strong><?php echo ucfirst($name).' v'.$module->basic['version']; ?></strong> &nbsp; <small>for <?php echo SYSTEM_NAME.' '.$module->basic['for']; ?></small>
+			<span><a class="ins" href="javascript:void(0);" onclick="return modules('fc.module.insert', '<?php echo $name; ?>');"><?php echo $L->get('system.modules.enable'); ?></a></span>
+			<strong><?php echo $L->moduleName($name, ucfirst($name)).' v'.$module->basic['version']; ?></strong> &nbsp; <small>for <?php echo SYSTEM_NAME.' '.$module->basic['for']; ?></small>
 		</dd>
-		<dd><cite>作者：</cite><?php echo $module->basic['author']; ?> (<?php echo $module->basic['contact']; ?>) &nbsp; <cite>官方：</cite><a href="http://<?php echo $module->basic['support']; ?>/" target="_blank"><?php echo $module->basic['support']; ?></a> &nbsp; <cite>更新：</cite><?php echo $module->basic['update']; ?></dd>
-		<dd><?php echo $module->basic['desc']; ?></dd>
+		<dd><cite><?php echo $L->get('system.modules.author'); ?></cite><?php echo $module->basic['author']; ?> (<?php echo $module->basic['contact']; ?>) &nbsp; <cite><?php echo $L->get('system.modules.official'); ?></cite><a href="http://<?php echo $module->basic['support']; ?>/" target="_blank"><?php echo $module->basic['support']; ?></a> &nbsp; <cite><?php echo $L->get('system.modules.updated'); ?></cite><?php echo $module->basic['update']; ?></dd>
+		<dd><?php echo $L->moduleDesc($name, $module->basic['desc']); ?></dd>
 	</dl>
 	<?php
 	}

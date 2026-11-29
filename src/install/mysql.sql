@@ -87,6 +87,7 @@ CREATE TABLE `fc_user` (
   `us_phone` varchar(100) DEFAULT NULL,
   `us_address` varchar(300) DEFAULT NULL,
   `us_skin` varchar(100) DEFAULT NULL,
+  `us_lang` varchar(10) DEFAULT '',
   `us_face` varchar(100) DEFAULT NULL,
   `us_time` int(10) unsigned DEFAULT '0',
   `us_resetcodetime` int(10) unsigned DEFAULT '0',

@@ -2,13 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>缓存管理 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('system.cache.title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>jquery.ui.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system'); ?>
 <script type="text/javascript">
 function cache(mode, args)
 {
@@ -18,10 +19,10 @@ function cache(mode, args)
 			args = args || $$.selectval('#cache :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择目录。'});
+				$$.alert({text:$$.lang('system.cache.select_dir')});
 				return false;
 			}
-			$$.confirm({text:'确定清理所选目录？', ok:function()
+			$$.confirm({text:$$.lang('system.cache.clean_confirm'), ok:function()
 			{
 				$$.post('<?php echo $ctrlurl = $R->getCtrlUrl(); ?>?mode=' + mode, {args:args});
 			}});
@@ -30,7 +31,7 @@ function cache(mode, args)
 			$$.post('<?php echo $ctrlurl; ?>?mode=' + mode, {args:args});
 			break;
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('system.common.action')});
 	}
 	
 	return false;
@@ -50,8 +51,8 @@ function cache(mode, args)
 		?>
     	<li>
             <span>
-            	<input type="checkbox" name="select" id="<?php echo $name; ?>" value="<?php echo $name; ?>" class="checkbox" /> <label for="<?php echo $name; ?>">选择</label> &nbsp; &nbsp;
-            	<a href="#" onclick="cache('fc.cache.clean', '<?php echo $name; ?>'); return false;" class="clean">清理</a>
+            	<input type="checkbox" name="select" id="<?php echo $name; ?>" value="<?php echo $name; ?>" class="checkbox" /> <label for="<?php echo $name; ?>"><?php echo $L->get('system.cache.select'); ?></label> &nbsp; &nbsp;
+            	<a href="#" onclick="cache('fc.cache.clean', '<?php echo $name; ?>'); return false;" class="clean"><?php echo $L->get('system.cache.clean'); ?></a>
             </span>
 			<b class="<?php echo is_dir($dir) ? 'folder' : 'file'; ?>"><?php echo $name; ?></b>
         </li>
@@ -59,14 +60,14 @@ function cache(mode, args)
 			$i++;
 		}
 		closedir($handle);
-		if ($i == 0) echo '<li>没有找到缓存。</li>';
+		if ($i == 0) echo '<li>'.$L->get('system.cache.empty').'</li>';
 		?> 
 		<li>
 			<span>
-				<input type="checkbox" name="check" id="selectall" class="checkbox" onchange="$('#cache :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /> <label for="selectall">全选</label> &nbsp; &nbsp;
-				<input type="button" value="清理所选" class="button" onclick="cache('fc.cache.clean');" />
+				<input type="checkbox" name="check" id="selectall" class="checkbox" onchange="$('#cache :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /> <label for="selectall"><?php echo $L->get('system.cache.select_all'); ?></label> &nbsp; &nbsp;
+				<input type="button" value="<?php echo $L->get('system.cache.clean_selected'); ?>" class="button" onclick="cache('fc.cache.clean');" />
 			</span>
-			<label for="site_cachetime">前端缓存更新周期（秒）</label> <input type="text" id="site_cachetime" style="width:4em;" value="<?php echo $A->site['site_cachetime']; ?>" class="text" />&nbsp; <input type="button" value="保存" class="button" onclick="cache('fc.cache.time', $('#site_cachetime').val());" />
+			<label for="site_cachetime"><?php echo $L->get('system.cache.cachetime'); ?></label> <input type="text" id="site_cachetime" style="width:4em;" value="<?php echo $A->site['site_cachetime']; ?>" class="text" />&nbsp; <input type="button" value="<?php echo $L->get('system.cache.save'); ?>" class="button" onclick="cache('fc.cache.time', $('#site_cachetime').val());" />
 		</li>       
     </ul>
 	

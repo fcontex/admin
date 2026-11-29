@@ -71,6 +71,16 @@ class fileupload
     }
     
     /**
+     * 界面文案：上传提示统一走语言包（语言类未加载时回退键名）
+     */
+    private function text($key, $vars = array())
+    {
+        if (!class_exists('FCApplication')) return $key;
+        $L = FCApplication::loadLibrary('language');
+        return is_object($L) ? $L->get($key, $vars) : $key;
+    }
+    
+    /**
      * 处理上传
      * 
      * @access upload
@@ -96,36 +106,36 @@ class fileupload
         );
         if (!isset($_FILES[$this->fileInput]))
         {
-            $message['error'] = '没有选择文件';
+            $message['error'] = $this->text('system.upload.no_file');
         }
         elseif (!file_exists($this->fileNewPath))
         {
-            $message['error'] = '保存文件路径错误，PATH：'.$this->fileNewPath;
+            $message['error'] = $this->text('system.upload.bad_path', array('path'=>$this->fileNewPath));
         }
         elseif (!in_array($this->fileSuffix, explode(',', $this->fileLimitSuffix)))
         {
-            $message['error'] = '文件类型不正确';
+            $message['error'] = $this->text('system.upload.bad_suffix');
         }
         elseif (($this->fileSize/1024/1024) > $this->fileLimitSzie)
         {
-            $message['error'] = '上传文件大小超出限制，最大支持：'.$this->fileLimitSzie.'M';
+            $message['error'] = $this->text('system.upload.size_limit', array('size'=>$this->fileLimitSzie));
         }
         elseif ($_FILES[$this->fileInput]['error'] != 0)
         {
             // PHP 上传错误代码转换
             $errorCodes = array(
-                1 => '文件大小超过服务器限制 (upload_max_filesize)，请联系管理员',
-                2 => '文件大小超过表单限制 (MAX_FILE_SIZE)',
-                3 => '文件只有部分被上传',
-                4 => '没有文件被上传',
-                6 => '找不到临时文件夹',
-                7 => '文件写入失败，请检查目录权限',
-                8 => '上传被 PHP 扩展阻止'
+                1 => $this->text('system.upload.err_ini'),
+                2 => $this->text('system.upload.err_form'),
+                3 => $this->text('system.upload.err_partial'),
+                4 => $this->text('system.upload.err_nofile'),
+                6 => $this->text('system.upload.err_tmp'),
+                7 => $this->text('system.upload.err_write'),
+                8 => $this->text('system.upload.err_ext')
             );
             $errorCode = $_FILES[$this->fileInput]['error'];
             $message['error'] = isset($errorCodes[$errorCode]) 
                 ? $errorCodes[$errorCode] 
-                : '上传文件出错，代号：'.$errorCode;
+                : $this->text('system.upload.err_code', array('code'=>$errorCode));
         }
         else 
         {
@@ -151,7 +161,7 @@ class fileupload
 			//目录创建失败即时报错 避免延迟到move_uploaded_file才报"检查权限"
 			if (!is_dir($this->fileNewPath))
 			{
-				$message['error'] = '创建上传目录失败，请检查 store 目录权限。';
+				$message['error'] = $this->text('system.upload.mkdir');
 				return $message;
 			}
             //组成完整文件路径
@@ -162,7 +172,7 @@ class fileupload
 			}
 			else
 			{
-				$message['error'] = '上传文件失败，检查是否有权限。';
+				$message['error'] = $this->text('system.upload.move');
 			}
             //如果是图片文件
             if ($message['isImage'])

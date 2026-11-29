@@ -17,23 +17,24 @@ $pageUrl = $R->getPageUrl('system/fc.files.server');
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>已上传到服务器的文件 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('system.files.server_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system'); ?>
 </head>
 <body style="padding:0;">
 <div class="tabs">
 	<div></div>
-	<a href="<?php echo $R->getPageUrl('system/fc.files.upload'); ?>&callback=<?php echo htmlspecialchars($callback, ENT_QUOTES, 'UTF-8'); ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&dir=<?php echo htmlspecialchars($fileDir, ENT_QUOTES, 'UTF-8'); ?>&label=<?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>">本地</a>
-	<a href="<?php echo $R->getPageUrl('system/fc.files.server'); ?>&callback=<?php echo htmlspecialchars($callback, ENT_QUOTES, 'UTF-8'); ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&dir=<?php echo htmlspecialchars($fileDir, ENT_QUOTES, 'UTF-8'); ?>&label=<?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>" class="C">已上传</a>
+	<a href="<?php echo $R->getPageUrl('system/fc.files.upload'); ?>&callback=<?php echo htmlspecialchars($callback, ENT_QUOTES, 'UTF-8'); ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&dir=<?php echo htmlspecialchars($fileDir, ENT_QUOTES, 'UTF-8'); ?>&label=<?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>"><?php echo $L->get('system.files.local'); ?></a>
+	<a href="<?php echo $R->getPageUrl('system/fc.files.server'); ?>&callback=<?php echo htmlspecialchars($callback, ENT_QUOTES, 'UTF-8'); ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&dir=<?php echo htmlspecialchars($fileDir, ENT_QUOTES, 'UTF-8'); ?>&label=<?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>" class="C"><?php echo $L->get('system.files.server'); ?></a>
 	<!--<a href="<?php echo $R->getPageUrl('system/fc.files.url'); ?>&callback=<?php echo htmlspecialchars($callback, ENT_QUOTES, 'UTF-8'); ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&dir=<?php echo htmlspecialchars($fileDir, ENT_QUOTES, 'UTF-8'); ?>&label=<?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>">网络</a>-->
 </div>
 <div class="files_upload_main">
-	<div class="files_search"><input name="keyw" id="keyw" type="text" value="<?php echo htmlspecialchars($keyw, ENT_QUOTES, 'UTF-8'); ?>" class="text" /> <input type="button" class="button" value="搜索" onclick="$$.redirect('<?php echo $pageUrl; ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&show=<?php echo htmlspecialchars($show, ENT_QUOTES, 'UTF-8'); ?>&keyw='+$('#keyw').val());" /></div>
-	<h1>已上传到服务器的文件</h1>
+	<div class="files_search"><input name="keyw" id="keyw" type="text" value="<?php echo htmlspecialchars($keyw, ENT_QUOTES, 'UTF-8'); ?>" class="text" /> <input type="button" class="button" value="<?php echo $L->get('system.files.search'); ?>" onclick="$$.redirect('<?php echo $pageUrl; ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&show=<?php echo htmlspecialchars($show, ENT_QUOTES, 'UTF-8'); ?>&keyw='+$('#keyw').val());" /></div>
+	<h1><?php echo $L->get('system.files.server_title'); ?></h1>
 	<div class="files_server_main" style="clear:both;">
 		<?php
 		$pager = FCApplication::sharedPageTurnner();
@@ -50,8 +51,8 @@ $pageUrl = $R->getPageUrl('system/fc.files.server');
 		?>
 		<div class="file_page"><?php echo $pager->turnner; ?></div>
 		<h2 class="files_server_title">
-			<a href="<?php echo $pageUrl; ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&show=all"<?php if ($show == 'all' || trim($show) == '') echo ' class="current"'; ?>>所有文件</a>&nbsp;&nbsp;|&nbsp;&nbsp;
-			<a href="<?php echo $pageUrl; ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&show=image"<?php if ($show == 'image') echo ' class="current"'; ?>>图像 (<?php echo DB::table('attached')->where('at_isimage = 1')->count(); ?>)</a>
+			<a href="<?php echo $pageUrl; ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&show=all"<?php if ($show == 'all' || trim($show) == '') echo ' class="current"'; ?>><?php echo $L->get('system.files.all_files'); ?></a>&nbsp;&nbsp;|&nbsp;&nbsp;
+			<a href="<?php echo $pageUrl; ?>&type=<?php echo htmlspecialchars($fileType, ENT_QUOTES, 'UTF-8'); ?>&show=image"<?php if ($show == 'image') echo ' class="current"'; ?>><?php echo $L->get('system.files.image_count', array('count'=>DB::table('attached')->where('at_isimage = 1')->count())); ?></a>
 		</h2>
 		<div style="clear:both;"></div>
 		<ul>
@@ -75,7 +76,7 @@ $pageUrl = $R->getPageUrl('system/fc.files.server');
 			<li>
 				<span><a href="#" onclick="$$.filesUploadLayer.opener.<?php echo $callback; ?>({id:<?php echo $r['at_id']; ?>,image:<?php echo $r['at_isimage'] ? 'true' : 'false'; ?>,http:false,name:<?php echo $jsName; ?>,title:<?php echo $jsTitle; ?>,dir:<?php echo $jsDir; ?>,url:<?php echo $jsLink; ?>,pipe:<?php echo $jsPipe; ?>,size:<?php echo $r['at_size']; ?>});return false;"><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></a></span>
 				<a target="_blank" href="<?php echo htmlspecialchars($r['at_url'], ENT_QUOTES, 'UTF-8'); ?>"><img src="<?php echo $A->fileIcon($A->fileSuffix($r['at_filenewname'])); ?>" height="40" alt="<?php echo $txtTitle; ?>" title="<?php echo $txtTitle; ?>" /></a> 
-				<strong><?php echo $txtTitle; ?></strong>&nbsp; |&nbsp; 远程文件
+				<strong><?php echo $txtTitle; ?></strong>&nbsp; |&nbsp; <?php echo $L->get('system.files.remote'); ?>
 			</li>
 			<?php
 			}
@@ -91,7 +92,7 @@ $pageUrl = $R->getPageUrl('system/fc.files.server');
 			}
 			$n++;
 		}
-		if ($n == 0) echo '<li>&nbsp; &nbsp; 暂无记录。</li>';
+		if ($n == 0) echo '<li>&nbsp; &nbsp; '.$L->get('system.common.empty').'</li>';
 		?>
 		</ul>
 	</div>

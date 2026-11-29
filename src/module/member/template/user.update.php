@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>用户编辑 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('member.user.update_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system','member'); ?>
 <script src="<?php echo URL_SCRIPTS; ?>jquery.md5.js" type="text/javascript"></script>
 <script type="text/javascript">
 function user(mode, args)
@@ -35,7 +36,7 @@ function user(mode, args)
 			});
 			break;
 		default:
-			$$.alert({text:'无效参数 [ '+mode+' ]。'});
+			$$.alert({text:$$.lang('member.common.invalid', {arg:mode})});
 			break;
 	}
 	
@@ -66,7 +67,7 @@ function headerClear()
 	?>
 	<tr>
 		<th>&nbsp;</th>
-		<td>无效参数[ <?php echo $args; ?> ]。</td>
+		<td><?php echo $L->get('member.common.invalid', array('arg'=>$args)); ?></td>
 	</tr>
 	<?php
 	}
@@ -76,10 +77,10 @@ function headerClear()
 		{
 	?>
     <tr>
-		<th>所属分组</th>
+		<th><?php echo $L->get('member.user.group'); ?></th>
 		<td>
         <select name="us_group"<?php if (!$U->hasRights('user.update')) echo ' disabled="disabled"'; ?>>
-        	<option>=选择用户组=</option>
+        	<option><?php echo $L->get('member.user.group_placeholder'); ?></option>
         	<?php
 			$items = DB::table('group')->field('gr_id, gr_name')->order('gr_id', 'asc')->rows();
 			foreach ($items as $rstG)
@@ -90,63 +91,79 @@ function headerClear()
 			}
 			?>
         </select>
-		<span><cite>*</cite> 必填</span>
+		<span><cite>*</cite> <?php echo $L->get('member.common.required'); ?></span>
 		</td>
 	</tr>
     <tr>
-		<th>头像</th>
+		<th><?php echo $L->get('member.user.face'); ?></th>
 		<td>
 			<div class="thumb">
             	<div class="thumb_img" id="thumb_img"><a target="_blank" href="<?php echo $A->getThumb($rst['us_face']); ?>"><img src="<?php echo $A->getThumb($rst['us_face'], 200, 200); ?>" /></a></div>
-                <h1><a href="#" onclick="$$.filesUploadLayer.open({dir:'member',url:'<?php echo $R->getPageUrl('system/fc.files.upload'); ?>',callback:'headerUploadCallback',opener:window});return false;">设置头像</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#" onclick="headerClear();return false;">清除</a></h1>
+                <h1><a href="#" onclick="$$.filesUploadLayer.open({dir:'member',url:'<?php echo $R->getPageUrl('system/fc.files.upload'); ?>',callback:'headerUploadCallback',opener:window});return false;"><?php echo $L->get('member.user.set_face'); ?></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#" onclick="headerClear();return false;"><?php echo $L->get('member.user.clear'); ?></a></h1>
             </div>
             <input type="hidden" name="us_face" id="us_face" value="<?php echo $rst['us_face']; ?>">
 		</td>
 	</tr>
 	<tr>
-		<th>登录帐户</th>
+		<th><?php echo $L->get('member.user.username'); ?></th>
 		<td>
-			<input class="text" type="text" name="us_username" id="us_username" autocomplete="off" value="<?php echo $rst['us_username']; ?>"<?php if (!$U->hasRights('user.update')) echo ' disabled="disabled"'; ?> /> <span><cite>*</cite> 必填</span>
+			<input class="text" type="text" name="us_username" id="us_username" autocomplete="off" value="<?php echo $rst['us_username']; ?>"<?php if (!$U->hasRights('user.update')) echo ' disabled="disabled"'; ?> /> <span><cite>*</cite> <?php echo $L->get('member.common.required'); ?></span>
 			<script type="text/javascript">$(function(){setTimeout(function(){$('#us_username').val('<?php echo $rst['us_username']; ?>');},200)});</script>
 		</td>
 	</tr>
 	<tr>
-		<th>登录密码</th>
+		<th><?php echo $L->get('member.user.password'); ?></th>
 		<td>
 			<input class="text" type="password" id="us_password_" autocomplete="off" />
 			<input type="hidden" name="us_password" id="us_password" /> 
-			<span>不修改请留空</span>
+			<span><?php echo $L->get('member.user.password_tip'); ?></span>
 			<script type="text/javascript">$(function(){setTimeout(function(){$('#us_password').val('');},200)});</script>
 		</td>
 	</tr>
 	<tr>
-		<th>确认密码</th>
+		<th><?php echo $L->get('member.user.password2'); ?></th>
 		<td>
 			<input class="text" type="password" id="us_password2_" autocomplete="off" />
 			<input type="hidden" name="us_password2" id="us_password2" />
 		</td>
 	</tr>
 	<tr>
-		<th>用户姓名</th>
-		<td><input class="text" type="text" name="us_name" id="us_name" value="<?php echo $rst['us_name']; ?>" /> <span><cite>*</cite> 必填</span></td>
+		<th><?php echo $L->get('member.user.name'); ?></th>
+		<td><input class="text" type="text" name="us_name" id="us_name" value="<?php echo $rst['us_name']; ?>" /> <span><cite>*</cite> <?php echo $L->get('member.common.required'); ?></span></td>
 	</tr>
 	<tr>
-		<th>邮件地址</th>
+		<th><?php echo $L->get('member.user.lang'); ?></th>
+		<td>
+			<select name="us_lang">
+				<option value=""><?php echo $L->get('member.user.lang_follow'); ?></option>
+				<?php
+				foreach ($L->available() as $locale)
+				{
+				?>
+				<option value="<?php echo $locale; ?>"<?php if (isset($rst['us_lang']) && $rst['us_lang'] == $locale) echo ' selected="selected"'; ?>><?php echo language::name($locale); ?></option>
+				<?php
+				}
+				?>
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<th><?php echo $L->get('member.user.email'); ?></th>
 		<td><input class="text" type="text" name="us_email" id="us_email" value="<?php echo $rst['us_email']; ?>" /></td>
 	</tr>
 	<tr>
-		<th>电话号码</th>
+		<th><?php echo $L->get('member.user.phone'); ?></th>
 		<td><input class="text" type="text" name="us_phone" id="us_phone" value="<?php echo $rst['us_phone']; ?>" /></td>
 	</tr>
 	<tr>
-		<th>联系地址</th>
+		<th><?php echo $L->get('member.user.address'); ?></th>
 		<td><input class="text" type="text" name="us_address" id="us_address" value="<?php echo $rst['us_address']; ?>" /></td>
 	</tr>
 	<tr>
-		<th>用户描述</th>
+		<th><?php echo $L->get('member.user.desc'); ?></th>
 		<td><textarea name="gr_desc" id="gr_desc" cols="45" rows="5"><?php echo $rst['us_desc']; ?></textarea></td>
 	</tr>
-	<tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="确认修改"<?php if (!$U->hasRights('user.update')) echo ' disabled="disabled"'; ?> /><input type="button" class="button cancle" value="放弃修改" onclick="<?php if ($U->hasRights('user.select')) { ?>$$.redirect('<?php echo $R->getPageUrl('member/fc.user.select'); ?>');<?php }else{ ?>top.naviShut('fc.user.update');<?php } ?>" /></td></tr>
+	<tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="<?php echo $L->get('member.common.submit_update'); ?>"<?php if (!$U->hasRights('user.update')) echo ' disabled="disabled"'; ?> /><input type="button" class="button cancle" value="<?php echo $L->get('member.common.cancel_update'); ?>" onclick="<?php if ($U->hasRights('user.select')) { ?>$$.redirect('<?php echo $R->getPageUrl('member/fc.user.select'); ?>');<?php }else{ ?>top.naviShut('fc.user.update');<?php } ?>" /></td></tr>
 	<?php
 		}
 		else
@@ -154,7 +171,7 @@ function headerClear()
 	?>
 	<tr>
 		<th>&nbsp;</th>
-		<td>无效参数[ <?php echo $args; ?> ]。</td>
+		<td><?php echo $L->get('member.common.invalid', array('arg'=>$args)); ?></td>
 	</tr>
 	<?php
 		}

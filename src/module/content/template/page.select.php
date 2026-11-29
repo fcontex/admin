@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>查看页面 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('content.page.select_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system','content'); ?>
 <script type="text/javascript">
 function content(mode, args)
 {
@@ -17,16 +18,16 @@ function content(mode, args)
 			args = args || $$.selectval('#table_list :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('content.common.select')});
 				return false;
 			}
-			$$.confirm({text:'确定删除[ #'+args+' ]？', ok:function()
+			$$.confirm({text:$$.lang('content.common.delete_confirm', {ids:args}), ok:function()
 			{
 				$$.post('<?php echo $R->getCtrlUrl(); ?>?mode=' + mode, {args:args}, function(){$$.redirect();});
 			}});
 			break;
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('content.common.action')});
 	}
 	
 	return false;
@@ -41,9 +42,9 @@ function content(mode, args)
 	<tr id="list_caption">
 		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
 		<th width="6%">#</th>
-		<th>标题</th>
-		<th width="21%">所属分类</th>
-		<th width="17%">最后更新</th>
+		<th><?php echo $L->get('content.content.col_title'); ?></th>
+		<th width="21%"><?php echo $L->get('content.content.col_category'); ?></th>
+		<th width="17%"><?php echo $L->get('content.content.col_updated'); ?></th>
 	</tr>
 	<?php
 	$n = 0;
@@ -56,9 +57,9 @@ function content(mode, args)
 		<td><?php echo $rst['ct_id']; ?></td>
 		<td>
 			<a class="update" href="<?php echo $R->getPageUrl('content/fc.page.update/'.$rst['ct_id']); ?>"><?php echo $rst['ct_title']; ?></a>
-			<div class="operate"><a class="update" href="<?php echo $R->getPageUrl('content/fc.page.update/'.$rst['ct_id']); ?>">修改</a><span>|</span><a class="delete" href="javascript:void(0);" onclick="content('fc.content.delete', <?php echo $rst['ct_id']; ?>);">删除</a></div>
+			<div class="operate"><a class="update" href="<?php echo $R->getPageUrl('content/fc.page.update/'.$rst['ct_id']); ?>"><?php echo $L->get('content.common.edit'); ?></a><span>|</span><a class="delete" href="javascript:void(0);" onclick="content('fc.content.delete', <?php echo $rst['ct_id']; ?>);"><?php echo $L->get('content.common.delete'); ?></a></div>
         </td>
-		<td><?php echo $rstT['cg_title'] ? $rstT['cg_title'] : '未分类'; ?></td>
+		<td><?php echo $rstT['cg_title'] ? $rstT['cg_title'] : $L->get('content.page.uncategorized'); ?></td>
 		<td><?php echo $A->transDate($rst['ct_updatetime']); ?>
 		</td>
 	</tr>
@@ -69,7 +70,7 @@ function content(mode, args)
 	{
 	?>
 	<tr>
-		<td colspan="5" align="center">暂无记录。</td>
+		<td colspan="5" align="center"><?php echo $L->get('content.common.empty'); ?></td>
 	</tr>
 	<?php
 	}
@@ -80,10 +81,10 @@ function content(mode, args)
 <table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
 	<tr>
 		<th>
-            <select class="bnt"><option value="">批量操作</option>
-            	<option value="fc.content.delete">删除</option>
+            <select class="bnt"><option value=""><?php echo $L->get('content.common.batch'); ?></option>
+            	<option value="fc.content.delete"><?php echo $L->get('content.common.delete'); ?></option>
             </select>
-            <input type="button" value="应用" class="button" onclick="content($(this).parent().find('.bnt').val());" />
+            <input type="button" value="<?php echo $L->get('content.common.apply'); ?>" class="button" onclick="content($(this).parent().find('.bnt').val());" />
 		</th>
 	</tr>
 </table>

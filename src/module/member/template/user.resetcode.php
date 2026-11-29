@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>用户重置密码 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('member.resetcode.title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
@@ -10,6 +10,7 @@
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>jquery.ui.min.js"></script>
 <script src="<?php echo URL_SCRIPTS; ?>jquery.md5.js" type="text/javascript"></script>
+<?php echo $L->js('system', 'member'); ?>
 <script type="text/javascript">
 function resetcode(mode, args)
 {
@@ -41,24 +42,24 @@ html, body{height:100%;}
 <input type="hidden" name="code" value="<?php echo $A->strGet('code'); ?>" />
 <table class="table_form" width="520" border="0" cellspacing="0" cellpadding="0" style="position:absolute; top:50%; margin-top:-160px; left:50%; margin-left:-260px;">
 	<tr>
-		<th>用户名</th>
-		<td><input class="text" type="text" name="username" id="username" style="width:300px;" /><span> <cite>*</cite> <br />为了验证用户名和邮箱一致性，请填写用户名</span></td>
+		<th><?php echo $L->get('member.resetcode.username'); ?></th>
+		<td><input class="text" type="text" name="username" id="username" style="width:300px;" /><span> <cite>*</cite> <br /><?php echo $L->get('member.resetcode.username_tip'); ?></span></td>
 	</tr>
 	<tr>
-		<th>新密码</th>
+		<th><?php echo $L->get('member.resetcode.new_password'); ?></th>
 		<td>
 			<input class="text" type="password" id="password_1_" style="width:300px;" />
 			<input type="hidden" name="password_1" id="password_1" /> <span><cite>*</cite></span>
 		</td>
 	</tr>
 	<tr>
-		<th>确认新密码</th>
+		<th><?php echo $L->get('member.resetcode.confirm_password'); ?></th>
 		<td>
 			<input class="text" type="password" id="password_2_" style="width:300px;" />
 			<input type="hidden" name="password_2" id="password_2" /> <span><cite>*</cite></span>
 		</td>
 	</tr>
-	<tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="确认" /><a href="<?php echo $R->getPageUrl('system'); ?>" target="_blank">系统主页</a></td></tr>
+	<tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="<?php echo $L->get('member.resetcode.submit'); ?>" /><a href="<?php echo $R->getPageUrl('system'); ?>" target="_blank"><?php echo $L->get('member.resetcode.home'); ?></a></td></tr>
 </table>
 </form>
 

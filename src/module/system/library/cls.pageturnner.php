@@ -84,6 +84,16 @@ final class pageturnner
 		if (isset($_GET['page'])) $this->page = intval($_GET['page']);
 	}
 	
+	/***
+	 * 界面文案：后台与前台共用翻页条，统一走语言包
+	 * 语言类由启动文件加载，此处按库方式取同一实例
+	*/
+	private function text($key, $vars = array())
+	{
+		$L = FCApplication::loadLibrary('language');
+		return is_object($L) ? $L->get($key, $vars) : $key;
+	}
+	
 	//默认翻页条模板
 	private function styleDefault()
 	{
@@ -93,19 +103,19 @@ final class pageturnner
 		//首页
 		if ($this->pageStart > 1)
 		{
-			$this->turnner .= '<a title="首页" href="'. str_replace("{p}","1",$this->linker) .'">1..</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.first').'" href="'. str_replace("{p}","1",$this->linker) .'">1..</a>';
 		}
 		
 		//上一页
 		if ($this->page <= 1)
 		{
 			$this->prev = '';
-			$this->turnner .= '<a title="上一页" href="javascript:void(0)">«</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.prev').'" href="javascript:void(0)">«</a>';
 		}
 		else
 		{
 			$this->prev = str_replace("{p}",($this->page-1),$this->linker);
-			$this->turnner .= '<a title="上一页" href="'. $this->prev .'">«</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.prev').'" href="'. $this->prev .'">«</a>';
 		}
 		
 		//第_页
@@ -113,11 +123,11 @@ final class pageturnner
 		{
 			if ($p == $this->page)
 			{
-				$this->turnner .= '<a title="第'. $p .'页" class="c">'. $p .'</a>';
+				$this->turnner .= '<a title="'.$this->text('system.page.number', array('page'=>$p)).'" class="c">'. $p .'</a>';
 			}
 			else
 			{
-				$this->turnner .= '<a title="第'. $p .'页" href="'. str_replace('{p}',$p,$this->linker) .'">'. $p .'</a>';
+				$this->turnner .= '<a title="'.$this->text('system.page.number', array('page'=>$p)).'" href="'. str_replace('{p}',$p,$this->linker) .'">'. $p .'</a>';
 			}
 		}
 				
@@ -125,21 +135,21 @@ final class pageturnner
 		if ($this->page >= $this->pages)
 		{
 			$this->next = '';
-			$this->turnner .= '<a title="下一页" href="javascript:void(0)">»</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.next').'" href="javascript:void(0)">»</a>';
 		}
 		else
 		{
 			$this->next = str_replace("{p}",($this->page+1),$this->linker);
-			$this->turnner .= '<a title="下一页" href="'. $this->next .'">»</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.next').'" href="'. $this->next .'">»</a>';
 		}
 		
 		//末页
 		if ($this->pageStop < $this->pages)
 		{
-			$this->turnner .= '<a title="末页" href="'. str_replace('{p}',$this->pages,$this->linker) .'">..'. $this->pages .'</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.last').'" href="'. str_replace('{p}',$this->pages,$this->linker) .'">..'. $this->pages .'</a>';
 		}
 		//统计
-		$this->turnner .= '<span><label class="total">'.$this->size.'条/页</label> 共<label class="total">'. $this->total .'条</label></span>';
+		$this->turnner .= '<span><label class="total">'.$this->text('system.page.size', array('size'=>$this->size)).'</label> <label class="total">'.$this->text('system.page.total', array('total'=>$this->total)).'</label></span>';
 		
 		//翻页条结束
 		$this->turnner .= '</div></div>';
@@ -154,7 +164,7 @@ final class pageturnner
 		//首页
 		if ($this->pageStart > 1)
 		{
-			$this->turnner .= '<a title="首页" href="'. str_replace("{p}","1",$this->linker) .'">1..</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.first').'" href="'. str_replace("{p}","1",$this->linker) .'">1..</a>';
 		}
 		
 		//第_页
@@ -162,18 +172,18 @@ final class pageturnner
 		{
 			if ($p == $this->page)
 			{
-				$this->turnner .= '<a title="第'. $p .'页" class="c">'. $p .'</a>';
+				$this->turnner .= '<a title="'.$this->text('system.page.number', array('page'=>$p)).'" class="c">'. $p .'</a>';
 			}
 			else
 			{
-				$this->turnner .= '<a title="第'. $p .'页" href="'. str_replace('{p}',$p,$this->linker) .'">'. $p .'</a>';
+				$this->turnner .= '<a title="'.$this->text('system.page.number', array('page'=>$p)).'" href="'. str_replace('{p}',$p,$this->linker) .'">'. $p .'</a>';
 			}
 		}		
 		
 		//末页
 		if ($this->pageStop < $this->pages)
 		{
-			$this->turnner .= '<a title="末页" href="'. str_replace('{p}',$this->pages,$this->linker) .'">..'. $this->pages .'</a>';
+			$this->turnner .= '<a title="'.$this->text('system.page.last').'" href="'. str_replace('{p}',$this->pages,$this->linker) .'">..'. $this->pages .'</a>';
 		}
 
 		//翻页条结束

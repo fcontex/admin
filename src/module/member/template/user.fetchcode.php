@@ -3,10 +3,11 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>找回密码 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('member.fetchcode.title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" />
 <script src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js" type="text/javascript"></script>
 <script src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>" type="text/javascript"></script>
+<?php echo $L->js('system', 'member'); ?>
 <script type="text/javascript">
 function fetchCode()
 {
@@ -20,22 +21,22 @@ function fetchCode()
 </head>
 <body>
 <div class="login_box">
-	<h1>找回密码</h1>
+	<h1><?php echo $L->get('member.fetchcode.title'); ?></h1>
     <form onsubmit="fetchCode(); return false;" id="form_fetchCode">
     <table width="100%" border="0" class="table_form">
         <tr>
-          <td class="login_user"><span>登录账号</span><input type="text" class="text" name="username" id="username" autocomplete="off" onkeydown="if (this.value == '') $('.login_user span').show(); else $('.login_user span').hide();" onkeyup="if (this.value == '') $('.login_user span').show(); else $('.login_user span').hide();" /></td>
+          <td class="login_user"><span><?php echo $L->get('member.fetchcode.account'); ?></span><input type="text" class="text" name="username" id="username" autocomplete="off" onkeydown="if (this.value == '') $('.login_user span').show(); else $('.login_user span').hide();" onkeyup="if (this.value == '') $('.login_user span').show(); else $('.login_user span').hide();" /></td>
         </tr>
         <tr>
-          <td class="login_pass"><span>邮箱地址</span><input type="text" class="text" name="email" id="email" autocomplete="off" onkeydown="if (this.value == '') $('.login_pass span').show(); else $('.login_pass span').hide();" onkeyup="if (this.value == '') $('.login_pass span').show(); else $('.login_pass span').hide();" /></td>
+          <td class="login_pass"><span><?php echo $L->get('member.fetchcode.email'); ?></span><input type="text" class="text" name="email" id="email" autocomplete="off" onkeydown="if (this.value == '') $('.login_pass span').show(); else $('.login_pass span').hide();" onkeyup="if (this.value == '') $('.login_pass span').show(); else $('.login_pass span').hide();" /></td>
         </tr>
         <tr>
-          <td><div id="loginMessage"></div><input type="submit" class="button" value="确定" /><input type="button" class="button cancle" value="取消" onclick="window.top.$$.dialogs.close(window.top.fetchCodeLayer);" /></td>
+          <td><div id="loginMessage"></div><input type="submit" class="button" value="<?php echo $L->get('member.fetchcode.submit'); ?>" /><input type="button" class="button cancle" value="<?php echo $L->get('member.fetchcode.cancel'); ?>" onclick="window.top.$$.dialogs.close(window.top.fetchCodeLayer);" /></td>
         </tr>
     </table>
     </form>
     <div class="login_right">
-    	<span>忘记邮箱账号？联系管理员吧！</span>
+    	<span><?php echo $L->get('member.fetchcode.no_email'); ?></span>
         <a class="button yellow" href="mailto:<?php echo $A->site['site_email']; ?>" onfocus="this.blur();"><?php echo $A->site['site_email']; ?></a>
     </div>
     <div class="clear"></div>

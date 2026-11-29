@@ -2,10 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>附件管理</title>
+<title><?php echo $L->get('system.files.title'); ?></title>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN ?>style.css?v=<?php echo ASSET_VERSION; ?>" />
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system'); ?>
 <script type="text/javascript" src="<?php echo URL_TOOLS; ?>datepicker/WdatePicker.js"></script>
 <script type="text/javascript">
 function attacheds(mode, args)
@@ -27,16 +28,16 @@ function attacheds(mode, args)
 			args = args || $$.selectval('#table_list :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('system.common.select')});
 				return false;
 			}
-			$$.confirm({text:'确定删除[ #'+args+' ]？', ok:function()
+			$$.confirm({text:$$.lang('system.common.delete_confirm', {ids:args}), ok:function()
 			{
 				$$.post('<?php echo $R->getCtrlUrl(); ?>?mode=' + mode, {args:args}, function(){$$.redirect();});
 			}});
 			break;
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('system.common.action')});
 	}
 	
 	return false;
@@ -81,21 +82,21 @@ $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
 <div class="table_tools tools_bar">
         	<input type="hidden" name="mode" value="file" />
-            <select id="bnt"><option value="">批量操作</option>
-            	<option value="fc.file.delete">删除</option>
+            <select id="bnt"><option value=""><?php echo $L->get('system.files.batch'); ?></option>
+            	<option value="fc.file.delete"><?php echo $L->get('system.files.delete'); ?></option>
             </select>
-            <input type="button" value="应用" class="button" onclick="attacheds($(this).parent().find('select').val());" />
+            <input type="button" value="<?php echo $L->get('system.files.apply'); ?>" class="button" onclick="attacheds($(this).parent().find('select').val());" />
 			<select name="type">
-            	<option value="">全部类型</option>
-                <option value="<?php echo $typeImage; ?>"<?php if ($type==$typeImage)echo ' selected="selected"'; ?>>图像</option>
-                <option value="<?php echo $typeVideo; ?>"<?php if ($type==$typeVideo)echo ' selected="selected"'; ?>>视频</option>
-                <option value="<?php echo $typeAudio; ?>"<?php if ($type==$typeAudio)echo ' selected="selected"'; ?>>音频</option>
-                <option value="<?php echo $typeFile; ?>"<?php if ($type==$typeFile)echo ' selected="selected"'; ?>>文档</option>
-                <option value="<?php echo $typeArchive; ?>"<?php if ($type==$typeArchive)echo ' selected="selected"'; ?>>压缩文件</option>
+            	<option value=""><?php echo $L->get('system.files.all_types'); ?></option>
+                <option value="<?php echo $typeImage; ?>"<?php if ($type==$typeImage)echo ' selected="selected"'; ?>><?php echo $L->get('system.files.image'); ?></option>
+                <option value="<?php echo $typeVideo; ?>"<?php if ($type==$typeVideo)echo ' selected="selected"'; ?>><?php echo $L->get('system.files.video'); ?></option>
+                <option value="<?php echo $typeAudio; ?>"<?php if ($type==$typeAudio)echo ' selected="selected"'; ?>><?php echo $L->get('system.files.audio'); ?></option>
+                <option value="<?php echo $typeFile; ?>"<?php if ($type==$typeFile)echo ' selected="selected"'; ?>><?php echo $L->get('system.files.document'); ?></option>
+                <option value="<?php echo $typeArchive; ?>"<?php if ($type==$typeArchive)echo ' selected="selected"'; ?>><?php echo $L->get('system.files.archive'); ?></option>
             </select>
             <input name="starttime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($starttime, ENT_QUOTES, 'UTF-8'); ?>" />-<input name="stoptime" type="text" class="text date" style="width:80px;" onClick="WdatePicker({skin:'<?php echo DATE_SKIN; ?>'})" value="<?php echo htmlspecialchars($stoptime, ENT_QUOTES, 'UTF-8'); ?>" />
-            <input type="submit" value="筛选" class="button" />
-			<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
+            <input type="submit" value="<?php echo $L->get('system.files.filter'); ?>" class="button" />
+			<input type="button" value="<?php echo $L->get('system.files.reset'); ?>" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
 </div>
 </form>
 <div class="table_scroll">
@@ -104,11 +105,11 @@ $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
 		<th width="2%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
 		<th width="4%">#</th>
 		<th width="13%">&nbsp;</th>
-		<th width="22%" style="text-align:left;">文件</th>
-		<th width="10%">大小</th>
-		<th width="19%">链接</th>
-		<th width="8%">下载</th>
-		<th width="22%">日期</th>
+		<th width="22%" style="text-align:left;"><?php echo $L->get('system.files.col_file'); ?></th>
+		<th width="10%"><?php echo $L->get('system.files.col_size'); ?></th>
+		<th width="19%"><?php echo $L->get('system.files.col_url'); ?></th>
+		<th width="8%"><?php echo $L->get('system.files.col_hits'); ?></th>
+		<th width="22%"><?php echo $L->get('system.files.col_date'); ?></th>
 	</tr>
 	<?php
 	$hasData = false;
@@ -125,15 +126,15 @@ $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
 			if ($rst['at_remote'])
 			{
 			?>
-			<a href="<?php echo $rst['at_url']; ?>" target="_blank"><b><?php echo $rst['at_title']; ?></b></a><br /><span class="status_y">远程文件</span>
-			<div class="operate"><a href="<?php echo $rst['at_url']; ?>" target="_blank">查看</a><span>|</span><a href="#" class="delete" onclick="attacheds('fc.file.delete', <?php echo $rst['at_id']; ?>); return false;">删除</a></div>
+			<a href="<?php echo $rst['at_url']; ?>" target="_blank"><b><?php echo $rst['at_title']; ?></b></a><br /><span class="status_y"><?php echo $L->get('system.files.remote'); ?></span>
+			<div class="operate"><a href="<?php echo $rst['at_url']; ?>" target="_blank"><?php echo $L->get('system.files.view'); ?></a><span>|</span><a href="#" class="delete" onclick="attacheds('fc.file.delete', <?php echo $rst['at_id']; ?>); return false;"><?php echo $L->get('system.files.delete'); ?></a></div>
 			<?php
 			}
 			else
 			{
 			?>
 			<input type="text" class="text" value="<?php echo $rst['at_filename']; ?>" value2="<?php echo $rst['at_filename']; ?>" id="at_filename_<?php echo $rst['at_id']; ?>" onfocus="$(this).addClass('c');" onblur="attacheds('fc.file.update', <?php echo $rst['at_id']; ?>);" /><br /><?php echo strtoupper($rst['at_suffix']); ?>
-			<div class="operate"><a href="<?php echo $A->getThumb($rst['at_dir'].$rst['at_filenewname']); ?>" target="_blank">查看</a><span>|</span><a href="#" class="delete" onclick="attacheds('fc.file.delete', <?php echo $rst['at_id']; ?>); return false;">删除</a></div>
+			<div class="operate"><a href="<?php echo $A->getThumb($rst['at_dir'].$rst['at_filenewname']); ?>" target="_blank"><?php echo $L->get('system.files.view'); ?></a><span>|</span><a href="#" class="delete" onclick="attacheds('fc.file.delete', <?php echo $rst['at_id']; ?>); return false;"><?php echo $L->get('system.files.delete'); ?></a></div>
 			<?php
 			}
 			?>		</td>
@@ -148,7 +149,7 @@ $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
 	{
 	?>
     <tr>
-		<td colspan="8" align="center">暂无记录。</td>
+		<td colspan="8" align="center"><?php echo $L->get('system.common.empty'); ?></td>
 	</tr>
     <?php
 	}
@@ -158,11 +159,11 @@ $typeArchive = isset($suffixGroups['archive']) ? $suffixGroups['archive'] : '';
 
 <div class="table_tools tools_bar">
 	<div class="tools_left">
-            <select><option value="">批量操作</option>
-            	<option value="fc.file.delete">删除</option>
+            <select><option value=""><?php echo $L->get('system.files.batch'); ?></option>
+            	<option value="fc.file.delete"><?php echo $L->get('system.files.delete'); ?></option>
             </select>
-			<input type="button" value="应用" class="button" onclick="attacheds($(this).parent().find('select').val());" />
-			<input type="button" value="上传新文件" class="button" onclick="$$.filesUploadLayer.open({url:'<?php echo $R->getPageUrl('system/fc.files.upload'); ?>',callback:'newUploadCallback',opener:window,close:newUploadCallback,label:'',type:'all'});" />
+			<input type="button" value="<?php echo $L->get('system.files.apply'); ?>" class="button" onclick="attacheds($(this).parent().find('select').val());" />
+			<input type="button" value="<?php echo $L->get('system.files.upload_new'); ?>" class="button" onclick="$$.filesUploadLayer.open({url:'<?php echo $R->getPageUrl('system/fc.files.upload'); ?>',callback:'newUploadCallback',opener:window,close:newUploadCallback,label:'',type:'all'});" />
 	</div>
 	<div class="tools_right"><?php echo $pager->turnner; ?></div>
 </div>

@@ -65,25 +65,25 @@ switch ($R->action)
 		$code = explode('|', $A->strDeCode($code));
 		if (count($code) != 3)
 		{
-			$A->pageError('参数错误。');
+			$A->pageError($L->get('member.err.param'));
 		}
 		if (trim($code[0]) == '' || trim($code[1]) == '' || trim($code[2]) == '')
 		{
-			exit('ERR|参数错误。');
+			exit('ERR|'.$L->get('member.err.param'));
 		}
 		if (DB::table('user')->where('us_resetcodetime = ? and us_username = ? and us_email = ?', array($code[2], $code[0], $code[1]))->count() < 1)
 		{
-			$A->pageError('错误：没有找到用户，可能链接已经被使用。');
+			$A->pageError($L->get('member.err.reset_user_missing'));
 		}
 		if (((time() - $code[2]) / 60) > 15)
 		{
-			$A->pageError('错误：链接已经过期，请重新找回密码以获取新的地址。');
+			$A->pageError($L->get('member.err.reset_link_expired'));
 		}
 		$T->show('user.resetcode');
 		break;
 	
 	default:
-		$A->pageError('无效请求。');
+		$A->pageError($L->get('member.err.invalid_request'));
 		break;
 }
 ?>

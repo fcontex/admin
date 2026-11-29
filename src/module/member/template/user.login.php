@@ -3,10 +3,11 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>系统登录</title>
+<title><?php echo $L->get('member.login.title'); ?></title>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" />
 <script src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js" type="text/javascript"></script>
 <script src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>" type="text/javascript"></script>
+<?php echo $L->js('system', 'member'); ?>
 <script src="<?php echo URL_SCRIPTS; ?>jquery.md5.js" type="text/javascript"></script>
 <script type="text/javascript">
 function login()
@@ -18,13 +19,13 @@ function login()
 	if (username.val() == '')
 	{
 		username.focus();
-		message.html('请输入登录帐户。');
+		message.html($$.lang('member.login.account_required'));
 		message.fadeIn(100);
 	}
 	else if (password_.val() == '')
 	{
 		password_.focus();
-		message.html('请输入登录密码。');
+		message.html($$.lang('member.login.password_required'));
 		message.fadeIn(100);
 	}
 	else 
@@ -49,7 +50,7 @@ function login()
 				var arr = data.split('|');
 				if (arr[0] == 'YES')
 				{
-					message.html('验证通过，加载控制台...');
+					message.html($$.lang('member.login.checking'));
 					message.fadeIn(100);
 					window.setTimeout(function()
 					{
@@ -79,7 +80,7 @@ function login()
 			},
 			error : function(XMLHttpRequest, textStatus, errorThrown)
 			{
-				message.html('未知错误，请重试。');
+				message.html($$.lang('member.login.unknown_error'));
 				ready();
 			}
 			
@@ -89,7 +90,7 @@ function login()
 	function ready()
 	{
 		subbutton.removeClass('loginLoad');
-		subbutton.attr({'value' : '登录'});
+		subbutton.attr({'value' : $$.lang('member.login.submit')});
 		subbutton.removeAttr('disabled');
 	}
 }
@@ -121,26 +122,26 @@ $(function()
 </head>
 <body>
 <div class="login_box">
-	<h1><?php echo SYSTEM_NAME; ?> 登录</h1>
+	<h1><?php echo $L->get('member.login.brand', array('name'=>SYSTEM_NAME)); ?></h1>
 	<form onsubmit="login(); return false;" id="form_login">
 	<table width="100%" border="0" class="table_form">
 		<tr>
-			<td class="login_user"><span>账号</span><input type="text" class="text" name="username" id="username" autocomplete="off" onkeyup="tipTool('#form_login .login_user');" /></td>
+			<td class="login_user"><span><?php echo $L->get('member.login.account'); ?></span><input type="text" class="text" name="username" id="username" autocomplete="off" onkeyup="tipTool('#form_login .login_user');" /></td>
 		</tr>
 		<tr>
 			<td class="login_pass">
-				<span>密码</span><input type="password" class="text" id="password_" onkeyup="tipTool('#form_login .login_pass');" />
+				<span><?php echo $L->get('member.login.password'); ?></span><input type="password" class="text" id="password_" onkeyup="tipTool('#form_login .login_pass');" />
 				<input type="hidden" name="password" id="password" />
 			</td>
 		</tr>
 		<tr>
-		  <td><div id="loginMessage"></div><input type="submit" class="button" value="登录" /><a href="#" onclick="window.top.fetchCode(); return false;">忘记密码？</a>&nbsp;&nbsp;<a href="<?php echo URL_SITE; ?>" target="_blank">返回首页</a></td>
+		  <td><div id="loginMessage"></div><input type="submit" class="button" value="<?php echo $L->get('member.login.submit'); ?>" /><a href="#" onclick="window.top.fetchCode(); return false;"><?php echo $L->get('member.login.forgot'); ?></a>&nbsp;&nbsp;<a href="<?php echo URL_SITE; ?>" target="_blank"><?php echo $L->get('member.login.back_home'); ?></a></td>
 		</tr>
 	</table>
 	</form>
     <div class="login_right">
-    	<span>获取 <?php echo SYSTEM_NAME; ?> 使用帮助以及二次开发资源：</span>
-        <a class="login_link" href="http://www.fcontex.com/" target="_blank" id="go">查找在线资源</a>
+    	<span><?php echo $L->get('member.login.help', array('name'=>SYSTEM_NAME)); ?></span>
+        <a class="login_link" href="http://www.fcontex.com/" target="_blank" id="go"><?php echo $L->get('member.login.resources'); ?></a>
     </div>
     <div class="clear"></div>
 </div>

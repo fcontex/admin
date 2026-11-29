@@ -15,7 +15,7 @@ ini_set('display_errors', 1);
 define('SYSTEM_INCLUDE', 'YES');
 define('SYSTEM_NAME', 'FContex Admin');
 define('SYSTEM_VERSION', '1.1.10');
-//系统模块（不可禁用） content/plugin等内容型模块已可拆卸
+//系统模块
 define('SYSTEM_MODULE', 'SYSTEM|MEMBER');
 define('ERROR_NO_RIGHTS', '没有操作权限。');
 
@@ -73,14 +73,13 @@ $U = FCApplication::sharedMember();
 $D = $dbReady ? FCApplication::sharedDataBase() : NULL;
 $T = FCApplication::sharedTemplate();
 $R = FCApplication::sharedRouter();
-//内容对象$C由content模块及主题自行加载（FCApplication::loadLibrary('content')）
+$L = FCApplication::loadLibrary('language');
 
 //网站根目录
 define('DIR_SITE', $A->getRootDirectory());
 //当前模块
 define('DIR_MODULE', $R->module);
 define('PATH_MODULE', PATH_ROOT.DIR_MODULES.'/'.DIR_MODULE.'/');
-//主题目录及当前主题常量随 cls.content.php 加载（主题是content模块的展示定制能力）
 
 //网站根URL
 define('URL_SITE', DIR_SITE);

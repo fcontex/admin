@@ -19,6 +19,8 @@ switch ($mode = $A->strGet('mode'))
 		
 		$data['site_name'] 		= $A->strPost('site_name');
 		$data['site_domain'] 		= str_replace('http://', '', $A->strPost('site_domain'));
+		$site_language = language::normalize($A->strPost('site_language'));
+		$data['site_language']		= in_array($site_language, $L->available()) ? $site_language : 'zh-cn';
 		$data['site_domainlock']	= intval($A->strPost('site_domainlock')) ? TRUE : FALSE;
 		//$data['site_rooturl'] 		= 'http://'.preg_replace(array('/^http:\/\//i', '/\/$/i'), '', $A->strPost('site_rooturl'));
 		$data['site_title'] 		= $A->strPost('site_title');
@@ -49,7 +51,7 @@ switch ($mode = $A->strGet('mode'))
 		$class = 'FCModule'.ucfirst($args);
 		if (!class_exists($class))
 		{
-			echo '参数错误 [ '.$args.' ] 。';
+			echo $L->get('system.err.bad_param_arg', array('arg'=>$args));
 		}
 		else
 		{
@@ -70,7 +72,7 @@ switch ($mode = $A->strGet('mode'))
 			}
 			if (!empty($invalid))
 			{
-				echo 'ERR|菜单权限未声明：'.implode('；', $invalid).'。';
+				echo 'ERR|'.$L->get('system.err.menu_rights', array('list'=>implode('; ', $invalid)));
 				break;
 			}
 			
@@ -97,11 +99,11 @@ switch ($mode = $A->strGet('mode'))
 		$default = isset($A->site['site_defaultmodule']) ? $A->site['site_defaultmodule'] : '';
 		if (in_array(strtoupper($args), explode('|', SYSTEM_MODULE)))
 		{
-			echo 'ERR|核心模块不允许禁用。';
+			echo 'ERR|'.$L->get('system.err.core_disable');
 		}
 		elseif ($args != '' && $args == $default)
 		{
-			echo 'ERR|默认模块不允许禁用，请先将其他模块设为默认。';
+			echo 'ERR|'.$L->get('system.err.default_disable');
 		}
 		else
 		{
@@ -110,7 +112,7 @@ switch ($mode = $A->strGet('mode'))
 			$class = 'FCModule'.ucfirst($args);
 			if (!class_exists($class))
 			{
-				echo '参数错误 [ '.$args.' ] 。';
+				echo $L->get('system.err.bad_param_arg', array('arg'=>$args));
 			}
 			else
 			{
@@ -152,7 +154,7 @@ switch ($mode = $A->strGet('mode'))
 		$modules = $A->loadConfig('system.modules');
 		if (!isset($modules[$args]))
 		{
-			echo 'ERR|模块 [ '.$args.' ] 未安装。';
+			echo 'ERR|'.$L->get('system.err.module_missing', array('name'=>$args));
 		}
 		else
 		{
@@ -173,7 +175,7 @@ switch ($mode = $A->strGet('mode'))
 		//注意用 PATH_MODULES 定位 system 模块：control 请求路由下 DIR_MODULE 解析为默认模块，PATH_MODULE 不可靠
 		if ($args == '' || !preg_match('/^[a-z0-9_-]+$/i', $args) || !is_dir(PATH_MODULES.'system/skins/'.$args))
 		{
-			echo 'ERR|皮肤设置失败。';
+			echo 'ERR|'.$L->get('system.err.skin_failed');
 		}
 		else
 		{
@@ -193,7 +195,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (trim($args) == '')
 		{
-			echo 'ERR|请选择记录。';
+			echo 'ERR|'.$L->get('system.common.select');
 		}
 		else 
 		{
@@ -207,7 +209,7 @@ switch ($mode = $A->strGet('mode'))
 			}
 			else
 			{
-				echo 'ERR|错误的参数。';
+				echo 'ERR|'.$L->get('system.err.bad_param');
 				break;
 			}
 			
@@ -224,11 +226,11 @@ switch ($mode = $A->strGet('mode'))
 		$at_filename = trim($A->strPost('at_filename'));
 		if (!is_numeric($args))
 		{
-			echo 'ERR|错误的参数[ '.$args.' ]。';
+			echo 'ERR|'.$L->get('system.err.bad_param_arg', array('arg'=>$args));
 		}
 		elseif ($at_filename == '')
 		{
-			echo 'ERR|请输入文件名。|at_filename_'.$args;
+			echo 'ERR|'.$L->get('system.err.empty_filename').'|at_filename_'.$args;
 		}
 		else
 		{
@@ -248,7 +250,7 @@ switch ($mode = $A->strGet('mode'))
 		$args = $A->strPost('args');
 		if (trim($args) == '')
 		{
-			echo 'ERR|请选择记录。';
+			echo 'ERR|'.$L->get('system.common.select');
 		}
 		else 
 		{
@@ -275,7 +277,7 @@ switch ($mode = $A->strGet('mode'))
 			}
 			catch (Exception $e)
 			{
-				echo 'ERR|删除附件失败。';
+				echo 'ERR|'.$L->get('system.err.delete_failed');
 				break;
 			}
 			
@@ -421,7 +423,7 @@ switch ($mode = $A->strGet('mode'))
 		break;
 		
 	default:
-		echo 'ERR|无效请求。';
+		echo 'ERR|'.$L->get('system.err.invalid_request');
 		break;
 }
 ?>

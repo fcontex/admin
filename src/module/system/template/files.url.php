@@ -12,27 +12,27 @@ $fileType = $A->strGet('type');
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>网络远程文件 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('system.files.network_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?> 
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
-
+<?php echo $L->js('system'); ?>
 </head>
 <body style="padding:0;">
 <div class="tabs">
 	<div></div>
-	<a href="<?php echo $R->getPageUrl('system/fc.files.upload'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>">本地</a>
-	<a href="<?php echo $R->getPageUrl('system/fc.files.server'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>">已上传</a>
-	<a href="<?php echo $R->getPageUrl('system/fc.files.url'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>" class="C">网络</a>
+	<a href="<?php echo $R->getPageUrl('system/fc.files.upload'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>"><?php echo $L->get('system.files.local'); ?></a>
+	<a href="<?php echo $R->getPageUrl('system/fc.files.server'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>"><?php echo $L->get('system.files.server'); ?></a>
+	<a href="<?php echo $R->getPageUrl('system/fc.files.url'); ?>&callback=<?php echo $callback; ?>&type=<?php echo $fileType; ?>&dir=<?php echo $fileDir; ?>&label=<?php echo $label; ?>" class="C"><?php echo $L->get('system.files.network'); ?></a>
 </div>
 <div class="files_upload_main">
-    <h1>网络远程文件</h1>
+    <h1><?php echo $L->get('system.files.network_title'); ?></h1>
     <div class="files_url_main">
     	<h2 class="files_url_title" id="files_url_title" style="display:none;">
-        	<input type="radio" name="file_type" id="file_1" value="image" checked="checked" class="checkbox" /> <label for="file_1">图像</label>
-            <input type="radio" name="file_type" id="file_2" value="file" class="checkbox" /> <label for="file_2">文件</label>
+        	<input type="radio" name="file_type" id="file_1" value="image" checked="checked" class="checkbox" /> <label for="file_1"><?php echo $L->get('system.files.image'); ?></label>
+            <input type="radio" name="file_type" id="file_2" value="file" class="checkbox" /> <label for="file_2"><?php echo $L->get('system.files.col_file'); ?></label>
             <input type="hidden" id="fileType" />
             <div style="clear:both;"></div>
         </h2>
@@ -44,19 +44,19 @@ $fileType = $A->strGet('type');
                     <td><input class="text" type="text" name="url" id="url_1" pattern="^http:\/\/.+\..+$" /> <span><cite>*</cite></span></td>
                 </tr>
                 <tr style="display:none;">
-                    <th>标题</th>
+                    <th><?php echo $L->get('system.files.file_title'); ?></th>
                     <td><input class="text" type="text" name="title" id="title_1" /></td>
                 </tr>
                 <tr style="display:none;">
-                    <th>对齐</th>
+                    <th><?php echo $L->get('system.files.align'); ?></th>
                     <td>
-                    	<input type="radio" class="checkbox" name="align" id="align_1_0" value="" checked="checked" /> <label for="align_1_0">无</label>&nbsp;&nbsp;&nbsp;
-                    	<input type="radio" class="checkbox" name="align" id="align_1_1" value="left" /> <label for="align_1_1">左</label>&nbsp;&nbsp;&nbsp;
-                        <input type="radio" class="checkbox" name="align" id="align_1_2" value="center" /> <label for="align_1_2">中</label>&nbsp;&nbsp;&nbsp;
-                        <input type="radio" class="checkbox" name="align" id="align_1_3" value="right" /> <label for="align_1_3">右</label>&nbsp;&nbsp;&nbsp;
+                    	<input type="radio" class="checkbox" name="align" id="align_1_0" value="" checked="checked" /> <label for="align_1_0"><?php echo $L->get('system.files.align_none'); ?></label>&nbsp;&nbsp;&nbsp;
+                    	<input type="radio" class="checkbox" name="align" id="align_1_1" value="left" /> <label for="align_1_1"><?php echo $L->get('system.files.align_left'); ?></label>&nbsp;&nbsp;&nbsp;
+                        <input type="radio" class="checkbox" name="align" id="align_1_2" value="center" /> <label for="align_1_2"><?php echo $L->get('system.files.align_center'); ?></label>&nbsp;&nbsp;&nbsp;
+                        <input type="radio" class="checkbox" name="align" id="align_1_3" value="right" /> <label for="align_1_3"><?php echo $L->get('system.files.align_right'); ?></label>&nbsp;&nbsp;&nbsp;
                     </td>
                 </tr>
-                <tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="确定" /></td></tr>
+                <tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="<?php echo $L->get('system.common.yes'); ?>" /></td></tr>
             </table>
         </form>
         <form id="form_detail_2" style="display:none;" onsubmit="formSubmit(this); return false;">
@@ -67,10 +67,10 @@ $fileType = $A->strGet('type');
                     <td><input class="text" type="text" name="url" id="url_2" pattern="^http:\/\/.+\..+$" /> <span><cite>*</cite></span></td>
                 </tr>
                 <tr>
-                    <th>名称</th>
+                    <th><?php echo $L->get('system.files.name'); ?></th>
                     <td><input class="text" type="text" name="title" id="title_2" pattern="^.+$" /> <span><cite>*</cite></span></td>
                 </tr>
-                <tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="确定" /></td></tr>
+                <tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="<?php echo $L->get('system.common.yes'); ?>" /></td></tr>
             </table>
         </form>
   </div>

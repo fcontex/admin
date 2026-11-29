@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>用户查看 - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
+<title><?php echo $L->get('member.user.select_title'); ?> - <?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?></title>
 <meta name="robots" content="nofollow">
 <?php if (0) { ?><link rel="stylesheet" type="text/css" href="../../system/skins/default/style.css" /><?php }else{ ?>
 <link rel="stylesheet" type="text/css" href="<?php echo URL_SKIN; ?>style.css?v=<?php echo ASSET_VERSION; ?>" /><?php } ?>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.jquery.min.js"></script>
 <script type="text/javascript" src="<?php echo URL_SCRIPTS; ?>lib.system.js?v=<?php echo ASSET_VERSION; ?>"></script>
+<?php echo $L->js('system','member'); ?>
 <script type="text/javascript">
 function user(mode, args)
 {
@@ -17,16 +18,16 @@ function user(mode, args)
 			args = args || $$.selectval('#table_list :checked:enabled[name=select]');
 			if (args == '')
 			{
-				$$.alert({text:'请选择记录。'});
+				$$.alert({text:$$.lang('member.common.select')});
 				return false;
 			}
-			$$.confirm({text:'确定删除[ #'+args+' ]？', ok:function()
+			$$.confirm({text:$$.lang('member.common.delete_confirm', {ids:args}), ok:function()
 			{
 				$$.post('<?php echo $R->getCtrlUrl(); ?>?mode=' + mode, {args:args}, function(){$$.redirect();});
 			}});
 			break;
 		default:
-			$$.alert({text:'请选择操作。'});
+			$$.alert({text:$$.lang('member.common.action')});
 	}
 	
 	return false;
@@ -53,17 +54,17 @@ $n = 0;
 ?>
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
 <div class="table_tools tools_bar">
-            <select class="bnt"><option value="">批量操作</option>
-           	  <option value="fc.user.delete">删除</option>
-            </select> <input type="button" value="应用" class="button" onclick="user($(this).parent().find('.bnt').val());" />
+            <select class="bnt"><option value=""><?php echo $L->get('member.common.batch'); ?></option>
+           	  <option value="fc.user.delete"><?php echo $L->get('member.common.delete'); ?></option>
+            </select> <input type="button" value="<?php echo $L->get('member.common.apply'); ?>" class="button" onclick="user($(this).parent().find('.bnt').val());" />
             
             <select name="by">
-                <option value="us_username"<?php if ($by == 'us_username')echo ' selected="selected"'; ?>>用户名</option>
-                <option value="us_name"<?php if ($by == 'us_name')echo ' selected="selected"'; ?>>姓名</option>
+                <option value="us_username"<?php if ($by == 'us_username')echo ' selected="selected"'; ?>><?php echo $L->get('member.user.filter_username'); ?></option>
+                <option value="us_name"<?php if ($by == 'us_name')echo ' selected="selected"'; ?>><?php echo $L->get('member.user.filter_name'); ?></option>
             </select>
             <input type="text" class="text" name="key" id="search_key" size="20" value="<?php echo htmlspecialchars($key, ENT_QUOTES, 'UTF-8'); ?>" />
-            <input type="submit" value="筛选" class="button" />
-			<input type="button" value="重置" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
+            <input type="submit" value="<?php echo $L->get('member.common.filter'); ?>" class="button" />
+			<input type="button" value="<?php echo $L->get('member.common.reset'); ?>" class="button" onclick="$$.redirect('<?php echo $R->getPageUrl(); ?>');" />
 </div>
 </form>
 <div class="table_scroll">
@@ -71,11 +72,11 @@ $n = 0;
 	<tr id="list_caption">
 		<th width="4%"><input type="checkbox" class="checkbox" id="selectall" onchange="$('#table_list :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /></th>
 		<th width="6%">#</th>
-		<th width="16%">用户名</th>
-		<th width="16%">用户组</th>
-		<th width="20%">姓名</th>
-		<th width="21%">邮箱</th>
-		<th width="17%">电话</th>
+		<th width="16%"><?php echo $L->get('member.user.col_username'); ?></th>
+		<th width="16%"><?php echo $L->get('member.user.col_group'); ?></th>
+		<th width="20%"><?php echo $L->get('member.user.col_name'); ?></th>
+		<th width="21%"><?php echo $L->get('member.user.col_email'); ?></th>
+		<th width="17%"><?php echo $L->get('member.user.col_phone'); ?></th>
 	</tr>
 	<?php
 	foreach ($items as $rst)
@@ -88,18 +89,18 @@ $n = 0;
 		<td>
 			<a href="<?php if ($U->isSystemUser($rst['us_id']) && !$U->isSystemUser()){ ?>#<?php } else { echo $R->getPageUrl('member/fc.user.update/'.$rst['us_id']); } ?>"><?php echo $rst['us_username']; ?></a>
 			<div class="operate">
-				<a class="update" href="<?php if ($U->isSystemUser($rst['us_id']) && !$U->isSystemUser()){ ?>#<?php } else { echo $R->getPageUrl('member/fc.user.update/'.$rst['us_id']); } ?>">修改</a><span>|</span>
+				<a class="update" href="<?php if ($U->isSystemUser($rst['us_id']) && !$U->isSystemUser()){ ?>#<?php } else { echo $R->getPageUrl('member/fc.user.update/'.$rst['us_id']); } ?>"><?php echo $L->get('member.common.edit'); ?></a><span>|</span>
 				<?php
 				if ($U->isSystemUser($rst['us_id']) && !$U->isSystemUser())
 				{
 				?>
-				<a class="delete" href="javascript:void(0);" style="opacity:0.3; filter:alpha(opacity=30);">删除</a>
+				<a class="delete" href="javascript:void(0);" style="opacity:0.3; filter:alpha(opacity=30);"><?php echo $L->get('member.common.delete'); ?></a>
 				<?php
 				}
 				else
 				{
 				?>
-				<a class="delete" href="javascript:void(0);" onclick="user('fc.user.delete', <?php echo $rst['us_id']; ?>);">删除</a>
+				<a class="delete" href="javascript:void(0);" onclick="user('fc.user.delete', <?php echo $rst['us_id']; ?>);"><?php echo $L->get('member.common.delete'); ?></a>
 				<?php
 				}
 				?>
@@ -118,7 +119,7 @@ $n = 0;
 	{
 	?>
 	<tr>
-		<td colspan="7" align="center">暂无记录。</td>
+		<td colspan="7" align="center"><?php echo $L->get('member.common.empty'); ?></td>
 	</tr>
 	<?php
 	}
@@ -128,9 +129,9 @@ $n = 0;
 
 <div class="table_tools tools_bar">
 	<div class="tools_left">
-            <select class="bnt"><option value="">批量操作</option>
-           	  <option value="fc.user.delete">删除</option>
-            </select> <input type="button" value="应用" class="button" onclick="user($(this).parent().find('select').val());" />
+            <select class="bnt"><option value=""><?php echo $L->get('member.common.batch'); ?></option>
+           	  <option value="fc.user.delete"><?php echo $L->get('member.common.delete'); ?></option>
+            </select> <input type="button" value="<?php echo $L->get('member.common.apply'); ?>" class="button" onclick="user($(this).parent().find('select').val());" />
 	</div>
 	<div class="tools_right"><?php echo $pager->turnner; ?></div>
 </div>
