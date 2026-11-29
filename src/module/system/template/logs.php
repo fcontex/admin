@@ -51,6 +51,8 @@ if ($stoptime) $Q->where('lg_time <= ?', array(intval(strtotime($stoptime) + 60*
 if ($user) $Q->where('lg_uid >= ?', array(intval($user)));
 $Q->order('lg_id', 'desc');
 $items = $Q->page($pager);
+//无 system.logs.ip 权限时 IP 中间两段脱敏 并隐藏查询链接
+$canViewIP = $U->hasRights('system.logs.ip');
 ?>
 <form method="get" action="###" onsubmit="$$.redirect('<?php echo $R->getPageUrl(); ?>&'+$(this).serialize());return false;">
 <table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
@@ -108,7 +110,13 @@ $items = $Q->page($pager);
 		$logUserName = $rstu['us_name'] != '' ? $rstu['us_name'] : $rstu['us_username'];
 		echo $logUserName != '' ? $logUserName : '-';
 		?></td>
-		<td colspan="2"><?php echo $rst['lg_ip']; ?> <a href="http://www.baidu.com/s?wd=<?php echo $rst['lg_ip']; ?>" target="_blank" class="link">&nbsp;</a></td>
+		<td colspan="2"><?php
+		echo htmlspecialchars($canViewIP ? $rst['lg_ip'] : $A->maskIP($rst['lg_ip']), ENT_QUOTES, 'UTF-8');
+		if ($canViewIP)
+		{
+		?> <a href="http://www.baidu.com/s?wd=<?php echo urlencode($rst['lg_ip']); ?>" target="_blank" class="link">&nbsp;</a><?php
+		}
+		?></td>
 		<td><?php echo $A->transDate($rst['lg_time']); ?></td>
 	</tr>
 	<?php

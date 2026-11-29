@@ -41,6 +41,7 @@ final class FCModuleSystem
 		'system.modules.delete'  => '模块卸载',
 		'system.logs.select'     => '日志查看',
 		'system.logs.delete'     => '日志清理',
+		'system.logs.ip'         => '日志IP查看',
 		'system.file.select'	 => '附件查看',
 		'system.file.update'	 => '附件更新',
 		'system.file.delete'	 => '附件删除',

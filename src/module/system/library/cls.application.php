@@ -765,6 +765,24 @@ final class FCApplication
 		return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '';
 	}
 	
+	//IP脱敏（中间两段显示为*）：IPv4 保留首尾段 192.168.1.20 → 192.*.*.20
+	//IPv6 保留首尾组 2001:db8::8a2e:370:7334 → 2001:*:*:7334
+	public function maskIP($ip)
+	{
+		$ip = trim((string)$ip);
+		if ($ip === '') return $ip;
+		if (preg_match('/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/', $ip, $m))
+		{
+			return $m[1].'.*.*.'.$m[4];
+		}
+		if (strpos($ip, ':') !== FALSE)
+		{
+			$part = array_values(array_filter(explode(':', $ip), 'strlen'));
+			if (count($part) >= 4) return $part[0].':*:*:'.$part[count($part) - 1];
+		}
+		return $ip;
+	}
+	
 	//cookie设置
 	public function setCookie($var, $value, $life=0, $httponly=TRUE) 
 	{
