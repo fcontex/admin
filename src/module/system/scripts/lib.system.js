@@ -15,10 +15,16 @@
 	//当前是否为无悬停能力的触屏（宽屏平板同样成立）
 	$$.isTouch = function(){ return !!(window.matchMedia && window.matchMedia('(hover: none)').matches); };
 	
-	//界面语言取值：文案由页面通过 $L->js() 注入 window.FC_LANG，未注入时返回键名
+	//界面语言取值：文案由页面通过 $L->js() 注入 window.FC_LANG
+	//旧模块页面未注入时回退外壳窗口的 FC_LANG，最后回退键名
 	$$.lang = function(key, vars)
 	{
-		var text = (window.FC_LANG && window.FC_LANG[key] !== undefined) ? window.FC_LANG[key] : key;
+		var pack = window.FC_LANG, text;
+		if (pack === undefined && window.top !== window)
+		{
+			try { pack = window.top.FC_LANG; } catch (e) { pack = undefined; }
+		}
+		text = (pack && pack[key] !== undefined) ? pack[key] : key;
 		if (vars)
 		{
 			for (var k in vars)

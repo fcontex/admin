@@ -14,7 +14,7 @@ ini_set('display_errors', 1);
 //全局属性
 define('SYSTEM_INCLUDE', 'YES');
 define('SYSTEM_NAME', 'FContex Admin');
-define('SYSTEM_VERSION', '1.1.10');
+define('SYSTEM_VERSION', '1.1.11');
 //系统模块
 define('SYSTEM_MODULE', 'SYSTEM|MEMBER');
 define('ERROR_NO_RIGHTS', '没有操作权限。');

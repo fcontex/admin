@@ -482,7 +482,7 @@ body.page_list .table_list tr:first-child > th { position: sticky; top: 0; z-ind
 	#mobile_mark { display: block; }
 
 	/* 任务栏：高度与窗口卡片保持桌面样式（层级已在桌面规则统一为 10000），卡片区可横向滚动 */
-	#tasks .tasks { left: 76px; right: 54px; top: -12px; height: 42px; margin-left: 0; display: flex; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+	#tasks .tasks { left: 76px; right: 54px; height: 42px; margin-left: 0; display: flex; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
 	#tasks .tasks li { flex: 0 0 auto; float: none; }
 	#tasks .tasks_right .tasks_Desktop { width: 45px; }
 
@@ -558,8 +558,9 @@ body.page_list .table_list tr:first-child > th { position: sticky; top: 0; z-ind
 	.files_search { float: none; display: block; margin-bottom: 10px; }
 	.files_search .text { width: calc(100% - 60px); box-sizing: border-box; }
 
-	/* 翻页：加大触控面积 */
-	.turnner a, .turnner span { min-width: 34px; height: 34px; line-height: 34px; padding: 0 6px; text-align: center; box-sizing: border-box; }
+	/* 翻页：加大触控面积；换行时上下留 4px，统计项（页大小/总记录数）不与上一行贴边 */
+	.turnner a, .turnner span { min-width: 34px; height: 34px; line-height: 34px; padding: 0 6px; text-align: center; box-sizing: border-box; margin: 4px 2px; }
+	.file_page .turnner a, .file_page .turnner span { margin: 4px 3px; }
 
 	/* 登录：单列 */
 	.login_box { padding: 16px; }
