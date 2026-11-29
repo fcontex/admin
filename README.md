@@ -11,7 +11,7 @@ FContex Admin 是一个轻量级管理后台开发框架，用于快速构建各
 - 官网：https://fcontex.com
 - 同类框架对比：https://fcontex.com/compare.html
 - 常见问题：https://fcontex.com/faq.html
-- 在线演示：https://demo.fcontex.com/system（只读，账号 demo / demo 已预填）
+- 在线演示：https://demo.fcontex.com/system
 - 协议：MIT（见 [LICENSE](LICENSE)）
 
 ## 亮点
