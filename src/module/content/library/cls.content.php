@@ -35,9 +35,13 @@ final class content
 {
 	public $app;
 	
+	//站点展示配置（content.settings.php） 前台模板与动态标题统一从这里取值
+	public $site = array();
+	
 	public function __construct()
 	{
 		$this->app = FCApplication::sharedApplication();
+		$this->site = $this->app->loadConfig('content.settings');
 	}
 	
 	//调用内容列表（不含单页）

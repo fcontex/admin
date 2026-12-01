@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title><?php echo $SITE['site_title']; ?></title>
+<title><?php echo $C->site['html_title']; ?></title>
 <meta name="generator" content="<?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?>" />
 <meta name="viewport" content="width=1024" />
-<meta name="description" content="<?php echo $SITE['site_description']; ?>" />
-<meta name="keywords" content="<?php echo $SITE['site_keywords']; ?>" />
+<meta name="description" content="<?php echo $C->site['html_description']; ?>" />
+<meta name="keywords" content="<?php echo $C->site['html_keywords']; ?>" />
 <link href="<?php echo URL_THEME; ?>images/style.css" rel="stylesheet" type="text/css" />
 <script type="text/javascript" src="<?php echo URL_THEME; ?>images/jquery.min.js"></script>
 <!--highlight_js-->
@@ -124,7 +124,7 @@ $(function()
 </head>
 <body>
 <?php include 'inc.header.php'; ?>
-<div class="container banner"><img src="<?php echo URL_THEME; ?>images/<?php echo $banner; ?>" alt="<?php echo $SITE['site_keywords']; ?>" width="980" height="265" /></div>
+<div class="container banner"><img src="<?php echo URL_THEME; ?>images/<?php echo $banner; ?>" alt="<?php echo $C->site['html_keywords']; ?>" width="980" height="265" /></div>
 <div class="container content">
 	<div class="position">
 		当前位置：<a href="<?php echo URL_SITE; ?>">首页</a> &#8250; <?php echo $page['ct_title']; ?>

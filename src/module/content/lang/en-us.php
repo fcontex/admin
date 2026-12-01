@@ -131,6 +131,17 @@ return array
 		'delete_confirm' => 'Delete this navigation item?',
 		'url_tip' => 'e.g. http://www.fcontex.com'
 	),
+	'settings' => array
+	(
+		'site_info' => 'Site information',
+		'html_title' => 'Page title',
+		'html_keywords' => 'Page keywords',
+		'html_description' => 'Page description',
+		'html_counter' => 'Analytics code',
+		'copyright' => 'Copyright',
+		'page_size' => 'List page size',
+		'page_size_tip' => 'Items per page on front-end list, search and tag pages'
+	),
 	'theme' => array
 	(
 		'settings_title' => 'Settings',
@@ -144,6 +155,7 @@ return array
 	'err' => array
 	(
 		'theme_failed' => 'Failed to apply the theme.',
+		'settings_title' => 'Please enter the page title.',
 		'category_name' => 'Please enter the category name.',
 		'bad_param' => 'Invalid parameter [ {arg} ].',
 		'title' => 'Please enter a title.',

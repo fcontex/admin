@@ -67,7 +67,7 @@ function cache(mode, args)
 				<input type="checkbox" name="check" id="selectall" class="checkbox" onchange="$('#cache :checkbox:enabled[name=select]').prop('checked', !$(this).prop('checked')).click();" /> <label for="selectall"><?php echo $L->get('system.cache.select_all'); ?></label> &nbsp; &nbsp;
 				<input type="button" value="<?php echo $L->get('system.cache.clean_selected'); ?>" class="button" onclick="cache('fc.cache.clean');" />
 			</span>
-			<label for="site_cachetime"><?php echo $L->get('system.cache.cachetime'); ?></label> <input type="text" id="site_cachetime" style="width:4em;" value="<?php echo $A->site['site_cachetime']; ?>" class="text" />&nbsp; <input type="button" value="<?php echo $L->get('system.cache.save'); ?>" class="button" onclick="cache('fc.cache.time', $('#site_cachetime').val());" />
+			<label for="cache_time"><?php echo $L->get('system.cache.cachetime'); ?></label> <input type="text" id="cache_time" style="width:4em;" value="<?php echo $A->settings['cache_time']; ?>" class="text" />&nbsp; <input type="button" value="<?php echo $L->get('system.cache.save'); ?>" class="button" onclick="cache('fc.cache.time', $('#cache_time').val());" />
 		</li>       
     </ul>
 	

@@ -13,29 +13,22 @@ switch ($mode = $A->strGet('mode'))
 	
 	////后端请求////
 	case 'fc.settings':
-		$U->checkRights('system.site.update', TRUE);
+		$U->checkRights('system.settings.update', TRUE);
 		
-		$data = $A->site;
+		$data = $A->settings;
 		
-		$data['site_name'] 		= $A->strPost('site_name');
-		$data['site_domain'] 		= str_replace('http://', '', $A->strPost('site_domain'));
-		$site_language = language::normalize($A->strPost('site_language'));
-		$data['site_language']		= in_array($site_language, $L->available()) ? $site_language : 'zh-cn';
-		$data['site_domainlock']	= intval($A->strPost('site_domainlock')) ? TRUE : FALSE;
-		//$data['site_rooturl'] 		= 'http://'.preg_replace(array('/^http:\/\//i', '/\/$/i'), '', $A->strPost('site_rooturl'));
-		$data['site_title'] 		= $A->strPost('site_title');
-		$data['site_keywords'] 		= $A->strPost('site_keywords');
-		$data['site_description'] 	= $A->strPost('site_description');
-		$data['site_rewrite'] 		= intval($A->strPost('site_rewrite')) ? TRUE : FALSE;
-		$data['site_pagesize'] 		= intval($A->strPost('site_pagesize'));
-		$data['site_email'] 		= $A->strPost('site_email');
-		$data['site_counter'] 		= $A->strPost('site_counter');
-		$data['site_copyright'] 	= $A->strPost('site_copyright');
-		$data['site_emailserver'] 	= $A->strPost('site_emailserver');
-		$site_emailpassword = $A->strPost('site_emailpassword');
-		$data['site_emailpassword'] = $site_emailpassword==$data['site_emailpassword'] ? $site_emailpassword : $A->strEnCode($site_emailpassword);
+		$data['platform_name'] 		= $A->strPost('platform_name');
+		$data['domain'] 		= str_replace('http://', '', $A->strPost('domain'));
+		$languageValue = language::normalize($A->strPost('language'));
+		$data['language']		= in_array($languageValue, $L->available()) ? $languageValue : 'zh-cn';
+		$data['domain_lock']	= intval($A->strPost('domain_lock')) ? TRUE : FALSE;
+		$data['rewrite'] 		= intval($A->strPost('rewrite')) ? TRUE : FALSE;
+		$data['email'] 		= $A->strPost('email');
+		$data['email_server'] 	= $A->strPost('email_server');
+		$emailPassword = $A->strPost('email_password');
+		$data['email_password'] = $emailPassword==$data['email_password'] ? $emailPassword : $A->strEnCode($emailPassword);
 		
-		$A->saveConfig('system.site', $data);
+		$A->saveConfig('system.settings', $data);
 		$A->logInsert('更新了站点配置#system');
 		echo 'YES';
 		break;
@@ -96,7 +89,7 @@ switch ($mode = $A->strGet('mode'))
 		$U->checkRights('system.modules.delete', TRUE);
 		
 		$args = $A->strPost('args');
-		$default = isset($A->site['site_defaultmodule']) ? $A->site['site_defaultmodule'] : '';
+		$default = isset($A->settings['module_default']) ? $A->settings['module_default'] : '';
 		if (in_array(strtoupper($args), explode('|', SYSTEM_MODULE)))
 		{
 			echo 'ERR|'.$L->get('system.err.core_disable');
@@ -159,9 +152,9 @@ switch ($mode = $A->strGet('mode'))
 		else
 		{
 			//默认模块名保存到站点配置 路由引擎自动读取
-			$data = $A->site;
-			$data['site_defaultmodule'] = $args;
-			$A->saveConfig('system.site', $data);
+			$data = $A->settings;
+			$data['module_default'] = $args;
+			$A->saveConfig('system.settings', $data);
 			$A->logInsert('设置默认模块 #'.$args);
 			echo 'YES';
 		}
@@ -255,7 +248,7 @@ switch ($mode = $A->strGet('mode'))
 		else 
 		{
 			$arr = explode(',', $args);
-			$uploadPath = PATH_STORE.$A->system['uploadDir'].'/';
+			$uploadPath = PATH_STORE.$A->config['uploadDir'].'/';
 			$files = array();
 			try
 			{
@@ -282,7 +275,7 @@ switch ($mode = $A->strGet('mode'))
 			}
 			
 			//记录删除成功后清理物理文件 并自底向上清理空目录链（非空目录rmdir必然失败 静默跳过即为并发安全）
-			$rootReal = rtrim(str_replace('\\', '/', realpath(PATH_STORE.$A->system['uploadDir'].'/')), '/');
+			$rootReal = rtrim(str_replace('\\', '/', realpath(PATH_STORE.$A->config['uploadDir'].'/')), '/');
 			$dirs = array();
 			foreach ($files as $path)
 			{
@@ -314,7 +307,7 @@ switch ($mode = $A->strGet('mode'))
 		//目录名白名单 防止../穿越写
 		if (!preg_match('/^[a-z0-9_-]+$/i', $fileDir)) $fileDir = 'content';
 		$fileType = $A->strPost('type');
-		$suffix = $A->system['uploadSuffix'];
+		$suffix = $A->config['uploadSuffix'];
 		if (isset($suffix[$fileType]))
 		{
 			$suffix = $suffix[$fileType];
@@ -354,7 +347,7 @@ switch ($mode = $A->strGet('mode'))
 			
 			$A->logInsert('上传了附件 # '.$data['fileID'], $_SESSION['userInfo']['us_id']);
 		}
-		$data['fileUrl'] = DIR_SITE.DIR_STORE.'/'.$A->system['uploadDir'].'/'.$data['fileDir'].$data['fileNewName'];
+		$data['fileUrl'] = DIR_SITE.DIR_STORE.'/'.$A->config['uploadDir'].'/'.$data['fileDir'].$data['fileNewName'];
 		$data['fileIcon'] = $A->fileIcon($A->fileSuffix($data['fileName']));
 		echo json_encode($data);
 		break;
@@ -414,9 +407,9 @@ switch ($mode = $A->strGet('mode'))
 		$U->checkRights('system.cache', TRUE);
 		
 		$args = $A->strPost('args');
-		$data = $A->site;
-		$data['site_cachetime'] = intval($args);
-		$A->saveConfig('system.site', $data);
+		$data = $A->settings;
+		$data['cache_time'] = intval($args);
+		$A->saveConfig('system.settings', $data);
 		
 		$A->logInsert('更新了缓存时间 #'.$args);
 		echo 'YES';

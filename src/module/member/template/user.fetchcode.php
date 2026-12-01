@@ -37,7 +37,7 @@ function fetchCode()
     </form>
     <div class="login_right">
     	<span><?php echo $L->get('member.fetchcode.no_email'); ?></span>
-        <a class="button yellow" href="mailto:<?php echo $A->site['site_email']; ?>" onfocus="this.blur();"><?php echo $A->site['site_email']; ?></a>
+        <a class="button yellow" href="mailto:<?php echo $A->settings['email']; ?>" onfocus="this.blur();"><?php echo $A->settings['email']; ?></a>
     </div>
     <div class="clear"></div>
 </div>

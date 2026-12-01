@@ -53,7 +53,7 @@ class fileupload
         //原始文件路径
         $this->filePath    = isset($_FILES[$this->fileInput]) ? $_FILES[$this->fileInput]['tmp_name'] : '';
         //新的文件路径
-        $this->fileNewPath = PATH_STORE.$A->system['uploadDir'].'/';
+        $this->fileNewPath = PATH_STORE.$A->config['uploadDir'].'/';
 		//新文件目录
 		$this->fileNewDir = 'content';
         //新的文件名称
@@ -63,9 +63,9 @@ class fileupload
         //原始文件后辍
         $this->fileSuffix  = isset($_FILES[$this->fileInput]) ? $A->fileSuffix($_FILES[$this->fileInput]['name']) : '';
         //上传文件大小限制 M
-        $this->fileLimitSzie = $A->system['uploadSize'];
+        $this->fileLimitSzie = $A->config['uploadSize'];
         //上传文件类型限制
-        $this->fileLimitSuffix = $A->system['uploadSuffix']['image'];
+        $this->fileLimitSuffix = $A->config['uploadSuffix']['image'];
         //上传文件是否为图片
         $this->isImage = $A->isImage($this->fileSuffix) ? 1 : 0;
     }

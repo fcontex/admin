@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title><?php echo $SITE['site_title']; ?></title>
+<title><?php echo $C->site['html_title']; ?></title>
 <meta name="generator" content="<?php echo SYSTEM_NAME.' '.SYSTEM_VERSION; ?>" />
 <meta name="viewport" content="width=1136" />
-<meta name="description" content="<?php echo $SITE['site_description']; ?>" />
-<meta name="keywords" content="<?php echo $SITE['site_keywords']; ?>" />
+<meta name="description" content="<?php echo $C->site['html_description']; ?>" />
+<meta name="keywords" content="<?php echo $C->site['html_keywords']; ?>" />
 <link rel="stylesheet" type="text/css" href="<?php echo URL_THEME; ?>images/style.css" />
 <script type="text/javascript" src="<?php echo URL_THEME; ?>images/jquery.js"></script>
 <!--scrolltop_js--><script type="text/javascript" src="<?php echo URL_THEME; ?>images/scrolltop.js"></script><!--scrolltop_js-->

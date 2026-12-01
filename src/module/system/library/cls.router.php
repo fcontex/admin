@@ -36,7 +36,7 @@ class router
 		$this->app = FCApplication::sharedApplication();
 		
 		$this->cacheopen = FALSE;
-		$this->cachetime = $this->app->site['site_cachetime'];
+		$this->cachetime = $this->app->settings['cache_time'];
 		$this->query = isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '';
 		$this->in404 = FALSE;
 		
@@ -85,7 +85,7 @@ class router
 	{
 		global $A;
 
-		$default = isset($A->site['site_defaultmodule']) ? trim($A->site['site_defaultmodule']) : '';
+		$default = isset($A->settings['module_default']) ? trim($A->settings['module_default']) : '';
 		$modules = $A->loadConfig('system.modules');
 		if ($default == '' || !isset($modules[$default])) $default = 'system';
 
@@ -154,7 +154,7 @@ class router
 	
 	public function getUrlPrefix()
 	{
-		return $this->app->site['site_rewrite'] ? '' : '?';
+		return $this->app->settings['rewrite'] ? '' : '?';
 	}
 	
 	//返回URL路径

@@ -547,7 +547,7 @@ body.page_list .table_list tr:first-child > th { position: sticky; top: 0; z-ind
 
 	/* 缓存管理：右侧操作区收窄；更新周期标签独立成行 */
 	.cache li span { width: 160px; }
-	.cache li label[for=site_cachetime] { display: block; margin-bottom: 6px; }
+	.cache li label[for=cache_time] { display: block; margin-bottom: 6px; }
 
 	/* 皮肤：保持左图右文，缩略图缩小、行高放开，避免文字重叠 */
 	.skins a { height: auto; }

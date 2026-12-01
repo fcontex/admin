@@ -71,8 +71,8 @@ if ($starttime) $Q->where('at_time >= ?', array(intval(strtotime($starttime))));
 if ($stoptime) $Q->where('at_time <= ?', array(intval(strtotime($stoptime) + 60*60*24)));
 $Q->order('at_id', 'desc');
 $items = $Q->page($pager);
-//筛选下拉的类型串读自 system.settings.php 的 uploadSuffix 分组 勿再硬编码
-$suffixGroups = $A->system['uploadSuffix'];
+//筛选下拉的类型串读自 system.config.php 的 uploadSuffix 分组 勿再硬编码
+$suffixGroups = $A->config['uploadSuffix'];
 $typeImage = isset($suffixGroups['image']) ? $suffixGroups['image'] : '';
 $typeVideo = isset($suffixGroups['video']) ? $suffixGroups['video'] : '';
 $typeAudio = isset($suffixGroups['audio']) ? $suffixGroups['audio'] : '';

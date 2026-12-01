@@ -29,100 +29,63 @@ function settings(mode, args)
 </head>
 <body>
 <?php
-$site = $A->site;
+$site = $A->settings;
 ?>
 <form autocomplete="off" id="form_detail" name="form_detail" method="post" action="###" onsubmit="return settings('fc.settings');">
 <table class="table_form" width="100%" border="0" cellspacing="0" cellpadding="0">
 	<tr>
-		<th><?php echo $L->get('system.settings.site_language'); ?></th>
+		<th><?php echo $L->get('system.settings.language'); ?></th>
 		<td>
-			<select name="site_language">
+			<select name="language">
 				<?php
 				foreach ($L->available() as $locale)
 				{
 				?>
-				<option value="<?php echo $locale; ?>"<?php if (isset($site['site_language']) ? $site['site_language'] == $locale : $locale == 'zh-cn') echo ' selected="selected"'; ?>><?php echo language::name($locale); ?></option>
+				<option value="<?php echo $locale; ?>"<?php if (isset($site['language']) ? $site['language'] == $locale : $locale == 'zh-cn') echo ' selected="selected"'; ?>><?php echo language::name($locale); ?></option>
 				<?php
 				}
 				?>
-			</select><br /><span><?php echo $L->get('system.settings.site_language_tip'); ?></span>
+			</select><br /><span><?php echo $L->get('system.settings.language_tip'); ?></span>
 		</td>
 	</tr>	
 	<tr>
-		<th><?php echo $L->get('system.settings.site_name'); ?></th>
-		<td><input class="text" type="text" name="site_name" id="site_name" value="<?php echo isset($site['site_name']) ? $site['site_name'] : ''; ?>" /></td>
+		<th><?php echo $L->get('system.settings.platform_name'); ?></th>
+		<td><input class="text" type="text" name="platform_name" id="platform_name" value="<?php echo isset($site['platform_name']) ? $site['platform_name'] : ''; ?>" /></td>
 	</tr>
 	<tr>
-		<th><?php echo $L->get('system.settings.site_domain'); ?></th>
-		<td><input class="text" type="text" name="site_domain" id="site_domain" value="<?php echo isset($site['site_domain']) ? $site['site_domain'] : ''; ?>" /></td>
+		<th><?php echo $L->get('system.settings.domain'); ?></th>
+		<td><input class="text" type="text" name="domain" id="domain" value="<?php echo isset($site['domain']) ? $site['domain'] : ''; ?>" /></td>
 	</tr>
 	<tr>
 		<th><?php echo $L->get('system.settings.domainlock'); ?></th>
 		<td>
-			<input type="checkbox" class="checkbox" value="1" name="site_domainlock" id="site_domainlock"<?php if(isset($site['site_domainlock']) && $site['site_domainlock'])echo ' checked="checked"'; ?> /> <label for="site_domainlock"><?php echo $L->get('system.settings.domainlock_tip'); ?></label>
+			<input type="checkbox" class="checkbox" value="1" name="domain_lock" id="domain_lock"<?php if(isset($site['domain_lock']) && $site['domain_lock'])echo ' checked="checked"'; ?> /> <label for="domain_lock"><?php echo $L->get('system.settings.domainlock_tip'); ?></label>
 		</td>
 	</tr>
 	<tr>
 		<th><?php echo $L->get('system.settings.rewrite'); ?></th>
 		<td>
-			<input type="checkbox" class="checkbox" value="1" name="site_rewrite" id="site_rewrite"<?php if(isset($site['site_rewrite']) && $site['site_rewrite'])echo ' checked="checked"'; ?> /> <label for="site_rewrite"><?php echo $L->get('system.settings.rewrite_tip'); ?></label>
-		</td>
-	</tr>
-	<tr>
-		<th><?php echo $L->get('system.settings.page_title'); ?></th>
-		<td>
-			<input type="text" value="<?php echo isset($site['site_title']) ? $site['site_title'] : ''; ?>" class="text" name="site_title" id="site_title" />
-		</td>
-	</tr>
-	<tr>
-		<th><?php echo $L->get('system.settings.keywords'); ?></th>
-		<td>
-			<textarea name="site_keywords" id="site_keywords"><?php echo isset($site['site_keywords']) ? $site['site_keywords'] : ''; ?></textarea>
-		</td>
-	</tr>
-	<tr>
-		<th><?php echo $L->get('system.settings.description'); ?></th>
-		<td>
-			<textarea name="site_description" id="site_description"><?php echo isset($site['site_description']) ? $site['site_description'] : ''; ?></textarea>
-		</td>
-	</tr>
-	<tr>
-		<th><?php echo $L->get('system.settings.counter'); ?></th>
-		<td>
-			<textarea name="site_counter" id="site_counter"><?php echo isset($site['site_counter']) ? $site['site_counter'] : ''; ?></textarea>
-		</td>
-	</tr>
-	<tr>
-		<th><?php echo $L->get('system.settings.copyright'); ?></th>
-		<td>
-			<textarea name="site_copyright" id="site_copyright"><?php echo isset($site['site_copyright']) ? $site['site_copyright'] : ''; ?></textarea>
-		</td>
-	</tr>
-	<tr>
-		<th><?php echo $L->get('system.settings.pagesize'); ?></th>
-		<td>
-			<input type="text" class="text" name="site_pagesize" value="<?php echo isset($site['site_pagesize']) ? $site['site_pagesize'] : ''; ?>" /><br />
-			<span><?php echo $L->get('system.settings.pagesize_tip'); ?></span>
+			<input type="checkbox" class="checkbox" value="1" name="rewrite" id="rewrite"<?php if(isset($site['rewrite']) && $site['rewrite'])echo ' checked="checked"'; ?> /> <label for="rewrite"><?php echo $L->get('system.settings.rewrite_tip'); ?></label>
 		</td>
 	</tr>
 	<tr>
 		<th><?php echo $L->get('system.settings.email'); ?></th>
 		<td>
-			<input type="text" value="<?php echo isset($site['site_email']) ? $site['site_email'] : ''; ?>" class="text" name="site_email" /><br /><span><?php echo $L->get('system.settings.email_tip'); ?></span>
+			<input type="text" autocomplete="off" value="<?php echo isset($site['email']) ? $site['email'] : ''; ?>" class="text" name="email" /><br /><span><?php echo $L->get('system.settings.email_tip'); ?></span>
 		</td>
 	</tr>
 	<tr>
 		<th><?php echo $L->get('system.settings.emailserver'); ?></th>
 		<td>
-			<input type="text" autocomplete="off" value="" class="text" name="site_emailserver" id="site_emailserver" /><br /><span><?php echo $L->get('system.settings.emailserver_tip'); ?></span>
-			<script type="text/javascript">$(function(){setTimeout(function(){$('#site_emailserver').val('<?php echo isset($site['site_emailserver']) ? $site['site_emailserver'] : ''; ?>');},200)});</script>
+			<input type="text" autocomplete="off" value="" class="text" name="email_server" id="email_server" /><br /><span><?php echo $L->get('system.settings.emailserver_tip'); ?></span>
+			<script type="text/javascript">$(function(){setTimeout(function(){$('#email_server').val('<?php echo isset($site['email_server']) ? $site['email_server'] : ''; ?>');},200)});</script>
 		</td>
 	</tr>
 	<tr>
 		<th><?php echo $L->get('system.settings.emailpassword'); ?></th>
 		<td>
-			<input type="password" autocomplete="off" value="" class="text" name="site_emailpassword" id="site_emailpassword" /><br /><span><?php echo $L->get('system.settings.emailpassword_tip'); ?></span>
-			<script type="text/javascript">$(function(){setTimeout(function(){$('#site_emailpassword').val('<?php echo isset($site['site_emailpassword']) ? $site['site_emailpassword'] : ''; ?>');},200)});</script>
+			<input type="password" autocomplete="new-password" value="" class="text" name="email_password" id="email_password" /><br /><span><?php echo $L->get('system.settings.emailpassword_tip'); ?></span>
+			<script type="text/javascript">$(function(){setTimeout(function(){$('#email_password').val('<?php echo isset($site['email_password']) ? $site['email_password'] : ''; ?>');},200)});</script>
 		</td>
 	</tr>
 	<tr class="action"><th>&nbsp;</th><td><input type="submit" class="button" value="<?php echo $L->get('system.common.save'); ?>" /><input type="button" class="button cancle" value="<?php echo $L->get('system.common.discard'); ?>" onclick="$$.confirm({text:$$.lang('system.common.discard_confirm'), ok:function(){top.naviShut('system/fc.settings');}, icon:'WAR'});" /></td></tr>

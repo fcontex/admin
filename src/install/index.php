@@ -125,10 +125,10 @@ if (!empty($mode))
 		), array('us_id' => 1));
 		
 		//保存站点默认界面语言（站点配置为自动化配置，合并写入不覆盖其它项）
-		$site = $A->loadConfig('system.site');
+		$site = $A->loadConfig('system.settings');
 		if (!is_array($site)) $site = array();
-		$site['site_language'] = $installLang;
-		$A->saveConfig('system.site', $site);
+		$site['language'] = $installLang;
+		$A->saveConfig('system.settings', $site);
 		
 		//重置共享数据对象以使用新的数据库配置
 		FCApplication::resetDataBase();

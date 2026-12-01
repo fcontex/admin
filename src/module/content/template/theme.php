@@ -12,14 +12,15 @@
 <script type="text/javascript">
 function themeActive(dir)
 {
-	$$.post('<?php echo $R->getCtrlUrl(); ?>?mode=fc.settings', {args:dir});
+	$$.post('<?php echo $R->getCtrlUrl(); ?>?mode=fc.settings.theme', {args:dir});
 }
 </script>
 </head>
 <body style="padding:0;">
 	<div class="tabs">
 		<div></div>
-		<a href="<?php echo $R->getPageUrl('content/fc.settings'); ?>" class="C"><?php echo $L->get('content.theme.frontend_theme'); ?></a>
+		<a href="<?php echo $R->getPageUrl('content/fc.settings'); ?>"><?php echo $L->get('content.settings.site_info'); ?></a>
+		<a href="<?php echo $R->getPageUrl('content/fc.settings.theme'); ?>" class="C"><?php echo $L->get('content.theme.frontend_theme'); ?></a>
 	</div>
 	<div class="skins" id="skins">
 		<?php

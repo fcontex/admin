@@ -22,9 +22,6 @@ final class template
 		//全局公共对象
 		global $A, $U, $D, $T, $R, $L;
 
-		//站点配置信息
-		$SITE = $A->site;
-
 		//模板变量绑定
 		foreach ($this->vars as $key=>$value)
 		{

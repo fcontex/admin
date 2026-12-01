@@ -11,7 +11,7 @@ $label = htmlspecialchars($A->strGet('label'), ENT_QUOTES, 'UTF-8');
 $fileType = $A->strGet('type');
 if (!preg_match('/^[a-z]+$/i', $fileType)) $fileType = 'image';
 //文件后缀
-$suffix = $A->system['uploadSuffix'];
+$suffix = $A->config['uploadSuffix'];
 if (isset($suffix[$fileType]))
 {
 	$suffix = $suffix[$fileType];
@@ -77,7 +77,7 @@ $(function()
 	var filesList = $('.files_list');
 	var uploadUrl = '<?php echo $R->getCtrlUrl(); ?>?mode=fc.file.upload';
 	var uploadData = {'type':'<?php echo $fileType; ?>', 'dir':'<?php echo $fileDir; ?>'};
-	var maxFileSize = <?php echo $A->system['uploadSize'] * 1024 * 1024; ?>;
+	var maxFileSize = <?php echo $A->config['uploadSize'] * 1024 * 1024; ?>;
 	
 	//HTML/属性转义（原始文件名等用户可控内容）
 	function escHtml(s)
@@ -257,7 +257,7 @@ $(function()
     	<div class="files_upload_zone">
         	<p>
             	<?php echo $L->get('system.files.max_files'); ?><br />
-            	<?php echo $L->get('system.files.size_limit', array('size'=>$A->system['uploadSize'])); ?><br />
+            	<?php echo $L->get('system.files.size_limit', array('size'=>$A->config['uploadSize'])); ?><br />
 				<?php echo $L->get('system.files.allow_types', array('types'=>str_replace(',', ', ', $suffix))); ?>
             </p>
     		<input type="file" name="fileInput" id="fileInput" multiple="multiple" />

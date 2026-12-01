@@ -44,6 +44,30 @@ switch ($mode = $A->strGet('mode'))
 	case 'fc.settings':
 		$U->checkRights('content.settings', TRUE);
 
+		$html_title = trim($A->strPost('html_title'));
+		if ($html_title == '')
+		{
+			echo 'ERR|'.$L->get('content.err.settings_title').'|html_title';
+		}
+		else
+		{
+			//saveConfig为整文件覆盖 必须读-改-写 避免清掉主题等其它键
+			$data = $A->loadConfig('content.settings');
+			$data['html_title']		= $html_title;
+			$data['html_keywords']	= trim($A->strPost('html_keywords'));
+			$data['html_description']	= trim($A->strPost('html_description'));
+			$data['html_counter']	= trim($A->strPost('html_counter'));
+			$data['copyright']		= trim($A->strPost('copyright'));
+			$data['page_size']		= max(1, intval($A->strPost('page_size')));
+			$A->saveConfig('content.settings', $data);
+			$A->logInsert('更新了站点信息 #content');
+			echo 'YES';
+		}
+		break;
+
+	case 'fc.settings.theme':
+		$U->checkRights('content.settings', TRUE);
+
 		$args = trim($A->strPost('args'));
 		if ($args == '' || !is_dir(PATH_THEMES.$args))
 		{
@@ -51,8 +75,10 @@ switch ($mode = $A->strGet('mode'))
 		}
 		else
 		{
-			//单字段配置文件 整写即可 无需读改写
-			$A->saveConfig('content.settings', array('theme' => $args));
+			//读-改-写 只更新主题键 保留站点信息字段
+			$data = $A->loadConfig('content.settings');
+			$data['theme'] = $args;
+			$A->saveConfig('content.settings', $data);
 			$A->logInsert('更换了主题 # '.$args);
 			echo 'YES';
 		}

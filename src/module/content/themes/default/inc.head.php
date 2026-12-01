@@ -1,7 +1,7 @@
 <!--头部导航-->
 <div class="header">
 <!--header-->
-	<div class="logo"><!--logo--><a href="<?php echo URL_SITE; ?>"><strong><?php echo $SITE['site_name']; ?></strong></a><!--logo--></div>
+	<div class="logo"><!--logo--><a href="<?php echo URL_SITE; ?>"><strong><?php echo $A->settings['platform_name']; ?></strong></a><!--logo--></div>
 	<div class="search">
 	<!--search-->
 		<form method="get" title="内容检索" onsubmit="var key=$('#keyw').val().replace('内容检索','');if(key!='')location.href='<?php echo $R->getPageUrl('content/search/', ''); ?>'+encodeURIComponent(key);return false;">

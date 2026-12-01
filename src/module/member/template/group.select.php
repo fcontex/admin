@@ -75,16 +75,13 @@ function group (mode, args)
 </table>
 </div>
 
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-	<tr>
-		<th>
+<div class="table_tools tools_bar">
+	<div class="tools_left">
 			<select><option value=""><?php echo $L->get('member.common.batch'); ?></option>
 			<option value="fc.group.delete"><?php echo $L->get('member.common.delete'); ?></option>
 			</select> <input type="button" value="<?php echo $L->get('member.common.apply'); ?>" class="button" onclick="group($(this).parent().find('select').val());" />
-		</th>
-		<td align="right"></td>
-	</tr>
-</table>
+	</div>
+</div>
 
 
 </body>

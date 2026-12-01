@@ -4,7 +4,7 @@ return array (
   'system' => 
   array (
     'for' => '1.0.1+',
-    'name' => '系统配置',
+    'name' => '系统内核',
     'icon' => 'module.png',
     'desc' => '系统核心，提供基础运行库、模块控制、全局配置、栏目管理等最核心的功能。',
     'author' => 'alan',
@@ -14,7 +14,7 @@ return array (
     'support' => 'www.fcontex.com',
     'menus' => 
     array (
-      '系统配置' => 
+      '系统内核' => 
       array (
         'items' => 
         array (
@@ -22,7 +22,7 @@ return array (
           array (
             'url' => 'fc.settings',
             'icon' => 'settings.png',
-            'rights' => 'system.site.select',
+            'rights' => 'system.settings.select',
           ),
           '模块管理' => 
           array (
@@ -54,8 +54,8 @@ return array (
     'rights' => 
     array (
       'system.login' => '控制台登录',
-      'system.site.select' => '配置查看',
-      'system.site.update' => '配置更新',
+      'system.settings.select' => '配置查看',
+      'system.settings.update' => '配置更新',
       'system.modules.select' => '模块查看',
       'system.modules.insert' => '模块安装',
       'system.modules.update' => '模块更新',

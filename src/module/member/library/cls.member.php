@@ -110,7 +110,7 @@ final class member
 		if ($skin && preg_match('/^[a-z0-9_-]+$/i', $skin) && is_dir(PATH_MODULES.'system/skins/'.$skin)) return $dir.$skin.'/';
 		$skin = $this->app->getCookie('skin');
 		if ($skin && preg_match('/^[a-z0-9_-]+$/i', $skin) && is_dir(PATH_MODULES.'system/skins/'.$skin)) return $dir.$skin.'/';
-		$skin = isset($this->app->system['skin_default']) ? $this->app->system['skin_default'] : '';
+		$skin = isset($this->app->config['skin_default']) ? $this->app->config['skin_default'] : '';
 		if ($skin && preg_match('/^[a-z0-9_-]+$/i', $skin) && is_dir(PATH_MODULES.'system/skins/'.$skin)) return $dir.$skin.'/';
 		return $dir.'default/';
 	}
@@ -119,11 +119,11 @@ final class member
 	public function getFace($files='')
 	{
 		$name = substr(strrchr($files, '/'), 1);
-		if ($files == '' || !file_exists(PATH_STORE.$this->app->system['uploadDir'].'/'.str_replace($name, '', $files).$name))
+		if ($files == '' || !file_exists(PATH_STORE.$this->app->config['uploadDir'].'/'.str_replace($name, '', $files).$name))
 		{
 			return URL_SKIN.'error_no_rights.png';
 		}
-		else return DIR_SITE.DIR_STORE.'/'.$this->app->system['uploadDir'].'/'.str_replace($name, '', $files).$name;
+		else return DIR_SITE.DIR_STORE.'/'.$this->app->config['uploadDir'].'/'.str_replace($name, '', $files).$name;
 	}
 	
 	//是否为系统管理员
@@ -134,7 +134,7 @@ final class member
 			return false;
 		}
 		$uid = $uid ? $uid : $_SESSION['userInfo']['us_id'];
-		return in_array($uid, explode(',', $this->app->system['system_user']));
+		return in_array($uid, explode(',', $this->app->config['system_user']));
 	}
 }
 ?>

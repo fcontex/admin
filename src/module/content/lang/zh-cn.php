@@ -131,6 +131,17 @@ return array
 		'delete_confirm' => '确定删除导航？',
 		'url_tip' => '如：http://www.fcontex.com'
 	),
+	'settings' => array
+	(
+		'site_info' => '站点信息',
+		'html_title' => '页面标题',
+		'html_keywords' => '页面关键字',
+		'html_description' => '页面描述',
+		'html_counter' => '统计代码',
+		'copyright' => '版权信息',
+		'page_size' => '列表分页大小',
+		'page_size_tip' => '前台列表、搜索、标签页每页显示的条数'
+	),
 	'theme' => array
 	(
 		'settings_title' => '参数配置',
@@ -144,6 +155,7 @@ return array
 	'err' => array
 	(
 		'theme_failed' => '主题设置失败。',
+		'settings_title' => '请输入页面标题。',
 		'category_name' => '请输入栏目名称。',
 		'bad_param' => '错误的参数[ {arg} ]。',
 		'title' => '请输入标题。',

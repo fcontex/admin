@@ -4,7 +4,7 @@
  * Alan, 2026.11
  * http://www.fcontex.com/
  *
- * 语言判定：登录用户 us_lang → Cookie lang → 站点配置 site_language → zh-cn
+ * 语言判定：登录用户 us_lang → Cookie lang → 站点配置 language → zh-cn
  * 语言包：module/<模块>/lang/<locale>.php，嵌套数组，取值用点号
  * 缺失键回退：当前语言 → zh-cn → 键名
 */
@@ -264,7 +264,7 @@ final class language
 
 		if (isset($_SESSION['userInfo']['us_lang'])) $candidates[] = $_SESSION['userInfo']['us_lang'];
 		$candidates[] = $this->app->getCookie('lang');
-		if (isset($this->app->site['site_language'])) $candidates[] = $this->app->site['site_language'];
+		if (isset($this->app->settings['language'])) $candidates[] = $this->app->settings['language'];
 
 		foreach ($candidates as $code)
 		{

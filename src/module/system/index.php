@@ -52,7 +52,7 @@ switch ($R->action)
 			exit;
 		}
 		
-		$fname = PATH_STORE.$A->system['uploadDir'].'/'.$rst['at_dir'].$rst['at_filenewname'];
+		$fname = PATH_STORE.$A->config['uploadDir'].'/'.$rst['at_dir'].$rst['at_filenewname'];
 		if (!is_file($fname))
 		{
 			$R->print404();
@@ -129,7 +129,7 @@ switch ($R->action)
 	
 	////后端请求////
 	case 'fc.settings':
-		$U->checkRights('system.site.select');
+		$U->checkRights('system.settings.select');
 		$T->show('config.site');
 		break;
 	

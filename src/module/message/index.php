@@ -71,7 +71,7 @@ switch ($this->action)
 			'link' => $R->getPageUrl('message/gbook')
 		);
 		$T->bind('position', $position);
-		$A->site['site_title'] = $position[0]['text'].' _ '.$A->site['site_title'];
+		$C->site['html_title'] = $position[0]['text'].' _ '.$C->site['html_title'];
 		$C->display('gbook');
 		break;
 	

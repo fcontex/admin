@@ -57,8 +57,8 @@ FContex Admin 是纯 PHP、零构建链、模块化的轻量管理后台开发�
 | 文件 | 性质 | 能否手改 |
 |---|---|---|
 | `system.database.php` | 安装生成 | 不入库，仓库仅提供 sample |
-| `system.settings.php` | 手工配置 | 可以，上传、Cookie、`skin_default` 等 |
-| `system.site.php` | 自动化 | 不要手改，后台保存动作写入 |
+| `system.config.php` | 手工配置 | 可以，上传、Cookie、`skin_default` 等 |
+| `system.settings.php` | 自动化 | 不要手改，后台保存动作写入 |
 | `system.modules.php` | 自动化 | 禁止手改，模块管理安装/更新时生成 |
 | 模块 `*.settings.php` | 自动化 | 由模块动作写回 |
 

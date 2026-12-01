@@ -214,7 +214,7 @@ switch ($mode = $A->strGet('mode'))
 				$_SESSION['userInfo']['us_face']	= $A->strPost('us_face');
 				$_SESSION['userInfo']['us_lang']	= $us_lang;
 				//同步Cookie：未登录页面（如登录页）也跟随最近选择的语言
-				$cookieLang = $us_lang != '' ? $us_lang : (isset($A->site['site_language']) ? $A->site['site_language'] : 'zh-cn');
+				$cookieLang = $us_lang != '' ? $us_lang : (isset($A->settings['language']) ? $A->settings['language'] : 'zh-cn');
 				$A->setCookie('lang', $cookieLang, time() + 86400 * 365);
 			}
 			
@@ -262,10 +262,10 @@ switch ($mode = $A->strGet('mode'))
 		}
 		else 
 		{
-			//登录失败限流：IP 与账号双维度，阈值见 system.settings（loginAttempts / loginWindow / loginLock）
+			//登录失败限流：IP 与账号双维度，阈值见 system.config（loginAttempts / loginWindow / loginLock）
 			FCApplication::loadLibrary('loginlimit', 'member', FALSE);
 			$userip = $A->getUserIP();
-			$wait = loginlimit::locked($userip, $username, $A->system);
+			$wait = loginlimit::locked($userip, $username, $A->config);
 			if ($wait > 0)
 			{
 				exit('ERR|'.$L->get('member.err.locked', array('wait'=>$wait)));
@@ -274,10 +274,10 @@ switch ($mode = $A->strGet('mode'))
 			$r = DB::table('user')->field('us_id,us_password')->where('us_username = ?', array($username))->row();
 			if (!$r || !password::verify($password, $r['us_password']))
 			{
-				$left = loginlimit::fail($userip, $username, $A->system);
+				$left = loginlimit::fail($userip, $username, $A->config);
 				if ($left < 1)
 				{
-					$wait = loginlimit::locked($userip, $username, $A->system);
+					$wait = loginlimit::locked($userip, $username, $A->config);
 					exit('ERR|'.$L->get('member.err.locked', array('wait'=>($wait > 0 ? $wait : 1))));
 				}
 				echo 'ERR|'.$L->get('member.err.login_failed', array('left'=>$left));
@@ -317,7 +317,7 @@ switch ($mode = $A->strGet('mode'))
 				$A->setCookie('skin', basename(rtrim($skin, '/')), time() + 2592000);
 				//语言Cookie：登录后未登录页面（如登录页）跟随该用户选择的语言
 				$loginLang = isset($_SESSION['userInfo']['us_lang']) ? language::normalize($_SESSION['userInfo']['us_lang']) : '';
-				if ($loginLang == '') $loginLang = isset($A->site['site_language']) ? $A->site['site_language'] : 'zh-cn';
+				if ($loginLang == '') $loginLang = isset($A->settings['language']) ? $A->settings['language'] : 'zh-cn';
 				$A->setCookie('lang', $loginLang, time() + 86400 * 365);
 				loginlimit::clear($userip, $username);
 				
@@ -366,17 +366,17 @@ switch ($mode = $A->strGet('mode'))
 				//邮件语言跟随收件人设置，未设置时用站点默认语言
 				$backupLocale = $L->locale();
 				$mailUser = DB::table('user')->field('us_lang')->where('us_username = ? and us_email = ?', array($username, $email))->row();
-				$mailLocale = !empty($mailUser['us_lang']) ? $mailUser['us_lang'] : (isset($A->site['site_language']) ? $A->site['site_language'] : '');
+				$mailLocale = !empty($mailUser['us_lang']) ? $mailUser['us_lang'] : (isset($A->settings['language']) ? $A->settings['language'] : '');
 				if ($mailLocale != '') $L->setLocale($mailLocale);
 				
 				$M->sendName = $L->get('member.mail.sender');
-				$M->sendEmail = $A->site['site_email'];
-				$M->sendUser = $A->site['site_email'];
-				$M->sendHost = $A->site['site_emailserver'];
-				$M->sendPass = $A->strDeCode($A->site['site_emailpassword']);
+				$M->sendEmail = $A->settings['email'];
+				$M->sendUser = $A->settings['email'];
+				$M->sendHost = $A->settings['email_server'];
+				$M->sendPass = $A->strDeCode($A->settings['email_password']);
 				$time = time();
 				$code = $A->strEnCode($username.'|'.$email.'|'.$time);
-				$url = 'http://'.$A->site['site_domain'].$R->getPageUrl('member/fc.user.resetcode&code='.$code);
+				$url = 'http://'.$A->settings['domain'].$R->getPageUrl('member/fc.user.resetcode&code='.$code);
 				$body = $L->get('member.mail.intro');
 				$body .= $L->get('member.mail.link', array('url'=>$url));
 				$body .= $L->get('member.mail.expire');

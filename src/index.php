@@ -6,10 +6,10 @@
 */
 include 'module/startup.php';
 
-if ($A->site['site_domainlock'] && $_SERVER['HTTP_HOST']!=$A->site['site_domain'])
+if ($A->settings['domain_lock'] && $_SERVER['HTTP_HOST']!=$A->settings['domain'])
 {
 	header('HTTP/1.1 301 Moved Permanently');
-	header("location: http://".$A->site['site_domain'].$R->getPageUrl('*'));
+	header("location: http://".$A->settings['domain'].$R->getPageUrl('*'));
 }
 else $R->dispatch();
 ?>

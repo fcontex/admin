@@ -78,16 +78,14 @@ function content(mode, args)
 </table>
 </div>
 
-<table class="table_tools" width="100%" border="0" cellpadding="0" cellspacing="0">
-	<tr>
-		<th>
+<div class="table_tools tools_bar">
+	<div class="tools_left">
             <select class="bnt"><option value=""><?php echo $L->get('content.common.batch'); ?></option>
             	<option value="fc.content.delete"><?php echo $L->get('content.common.delete'); ?></option>
             </select>
             <input type="button" value="<?php echo $L->get('content.common.apply'); ?>" class="button" onclick="content($(this).parent().find('.bnt').val());" />
-		</th>
-	</tr>
-</table>
+	</div>
+</div>
 
 </body>
 </html>

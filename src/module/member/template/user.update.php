@@ -59,7 +59,7 @@ function headerClear()
 </head>
 <body>
 
-<form id="form_detail" name="form_detail" method="post" action="###" onsubmit="return user('fc.user.update', <?php echo $args; ?>);">
+<form autocomplete="off" id="form_detail" name="form_detail" method="post" action="###" onsubmit="return user('fc.user.update', <?php echo $args; ?>);">
 <table class="table_form" width="100%" border="0" cellspacing="0" cellpadding="0">
 	<?php
 	if (!is_numeric($args))
@@ -114,7 +114,7 @@ function headerClear()
 	<tr>
 		<th><?php echo $L->get('member.user.password'); ?></th>
 		<td>
-			<input class="text" type="password" id="us_password_" autocomplete="off" />
+			<input class="text" type="password" id="us_password_" autocomplete="new-password" />
 			<input type="hidden" name="us_password" id="us_password" /> 
 			<span><?php echo $L->get('member.user.password_tip'); ?></span>
 			<script type="text/javascript">$(function(){setTimeout(function(){$('#us_password').val('');},200)});</script>
@@ -123,7 +123,7 @@ function headerClear()
 	<tr>
 		<th><?php echo $L->get('member.user.password2'); ?></th>
 		<td>
-			<input class="text" type="password" id="us_password2_" autocomplete="off" />
+			<input class="text" type="password" id="us_password2_" autocomplete="new-password" />
 			<input type="hidden" name="us_password2" id="us_password2" />
 		</td>
 	</tr>

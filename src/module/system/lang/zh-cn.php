@@ -35,21 +35,14 @@ return array
 	'settings' => array
 	(
 		'title' => '平台配置',
-		'site_name' => '平台名称',
-		'site_domain' => '平台域名',
-		'site_language' => '界面语言',
-		'site_language_tip' => '站点默认界面语言，用户可在个人资料中单独设置',
+		'platform_name' => '平台名称',
+		'domain' => '平台域名',
+		'language' => '界面语言',
+		'language_tip' => '站点默认界面语言，用户可在个人资料中单独设置',
 		'domainlock' => '域名锁定',
 		'domainlock_tip' => '其他域名访问时重定向到此域名',
 		'rewrite' => '路径重写',
 		'rewrite_tip' => '启用URL路径重写（伪静态）',
-		'page_title' => '页面标题',
-		'keywords' => '页面关键字',
-		'description' => '页面描述',
-		'counter' => '统计代码',
-		'copyright' => '版权信息',
-		'pagesize' => '页面大小',
-		'pagesize_tip' => '前端列表页每页显示的信息数量',
 		'email' => '发件箱地址',
 		'email_tip' => '用于发送系统邮件的发件箱地址',
 		'emailserver' => '邮件服务器',
@@ -253,7 +246,7 @@ return array
 	(
 		'basic' => array
 		(
-			'name' => '系统配置',
+			'name' => '系统内核',
 			'desc' => '系统核心，提供基础运行库、模块控制、全局配置、栏目管理等最核心的功能。'
 		),
 		'menus' => array
@@ -267,8 +260,8 @@ return array
 		'rights' => array
 		(
 			'system.login' => '控制台登录',
-			'system.site.select' => '配置查看',
-			'system.site.update' => '配置更新',
+			'system.settings.select' => '配置查看',
+			'system.settings.update' => '配置更新',
 			'system.modules.select' => '模块查看',
 			'system.modules.insert' => '模块安装',
 			'system.modules.update' => '模块更新',

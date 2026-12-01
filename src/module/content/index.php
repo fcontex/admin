@@ -36,7 +36,7 @@ switch ($R->action)
 		$pager = FCApplication::sharedPageTurnner();
 		$pager->style = 'Simple';
 		$pager->page = $page;
-		$pager->size = $A->site['site_pagesize'];
+		$pager->size = $C->site['page_size'];
 		$pager->linker = $R->getPageUrl('content/list-'.$cid.'-{p}');
 		
 		$Q = DB::table('content')
@@ -50,10 +50,6 @@ switch ($R->action)
 		
 		if ($cid == 0)
 		{
-			$A->site['site_title'] = $A->site['site_title'];
-			$A->site['site_description'] = $A->site['site_description'];
-			$A->site['site_keywords'] = $A->site['site_keywords'];
-			
 			$T->bind('category', array('id'=>$cid, 'title'=>''));
 		}
 		else
@@ -65,9 +61,9 @@ switch ($R->action)
 				'link' => $R->getPageUrl('content/list-'.$cid.'-'.$page)
 			);
 			$T->bind('position', $position);
-			$A->site['site_title'] = $category['cg_title'].' _ '.$A->site['site_title'];
-			$A->site['site_description'] = '查看'.$category['cg_title'].'相关日志。'.$A->site['site_description'];
-			$A->site['site_keywords'] = $category['cg_title'].','.$A->site['site_keywords'];
+			$C->site['html_title'] = $category['cg_title'].' _ '.$C->site['html_title'];
+			$C->site['html_description'] = '查看'.$category['cg_title'].'相关日志。'.$C->site['html_description'];
+			$C->site['html_keywords'] = $category['cg_title'].','.$C->site['html_keywords'];
 			
 			$T->bind('category', array('id'=>$cid, 'title'=>$category['cg_title']));
 		}
@@ -112,15 +108,15 @@ switch ($R->action)
 		$T->bind('position', $position);
 		if ($page['ct_seo'])
 		{
-			$A->site['site_title'] = $page['ct_pagetitle'];
-			$A->site['site_description'] = $page['ct_keywords'];
-			$A->site['site_keywords'] = $page['ct_description'];
+			$C->site['html_title'] = $page['ct_pagetitle'];
+			$C->site['html_description'] = $page['ct_keywords'];
+			$C->site['html_keywords'] = $page['ct_description'];
 		}
 		else
 		{
-			$A->site['site_title'] = $page['ct_title'].' _ '.$A->site['site_title'];
-			$A->site['site_description'] = $page['ct_title'].'，'.$A->trim($page['ct_summary'], TRUE);
-			$A->site['site_keywords'] = $page['ct_title'].','.$A->site['site_keywords'];
+			$C->site['html_title'] = $page['ct_title'].' _ '.$C->site['html_title'];
+			$C->site['html_description'] = $page['ct_title'].'，'.$A->trim($page['ct_summary'], TRUE);
+			$C->site['html_keywords'] = $page['ct_title'].','.$C->site['html_keywords'];
 		}
 		$T->bind('page', $page);
 		$C->display('read');
@@ -135,7 +131,7 @@ switch ($R->action)
 		$pager = FCApplication::sharedPageTurnner();
 		$pager->style = 'Simple';
 		$pager->page = $page;
-		$pager->size = $A->site['site_pagesize'];
+		$pager->size = $C->site['page_size'];
 		$pager->linker = $R->getPageUrl('content/search/'.$keyw.'/{p}');
 		
 		$Q = DB::table('content')
@@ -154,9 +150,9 @@ switch ($R->action)
 			'link' => ''
 		);
 		$T->bind('position', $position);
-		$A->site['site_title'] = $keyw.' _ 日志搜索 _  '.$A->site['site_title'];
-		$A->site['site_description'] = '查看'.$keyw.'相关日志。'.$A->site['site_description'];
-		$A->site['site_keywords'] = $keyw.','.$A->site['site_keywords'];
+		$C->site['html_title'] = $keyw.' _ 日志搜索 _  '.$C->site['html_title'];
+		$C->site['html_description'] = '查看'.$keyw.'相关日志。'.$C->site['html_description'];
+		$C->site['html_keywords'] = $keyw.','.$C->site['html_keywords'];
 		$C->display('list');
 		break;
 	
@@ -169,7 +165,7 @@ switch ($R->action)
 		$pager = FCApplication::sharedPageTurnner();
 		$pager->style = 'Simple';
 		$pager->page = $page;
-		$pager->size = $A->site['site_pagesize'];
+		$pager->size = $C->site['page_size'];
 		$pager->linker = $R->getPageUrl('content/tag/'.$tag.'/{p}');
 		
 		$Q = DB::table('content')
@@ -188,9 +184,9 @@ switch ($R->action)
 			'link' => ''
 		);
 		$T->bind('position', $position);
-		$A->site['site_title'] = $tag.' _ 标签检索 _  '.$A->site['site_title'];
-		$A->site['site_description'] = '查看'.$tag.'，相关日志。'.$A->site['site_description'];
-		$A->site['site_keywords'] = $tag.','.$A->site['site_keywords'];
+		$C->site['html_title'] = $tag.' _ 标签检索 _  '.$C->site['html_title'];
+		$C->site['html_description'] = '查看'.$tag.'，相关日志。'.$C->site['html_description'];
+		$C->site['html_keywords'] = $tag.','.$C->site['html_keywords'];
 		$C->display('list');
 		break;
 	
@@ -203,8 +199,8 @@ switch ($R->action)
 		$i = 0;
 		foreach ($contents as $content)
 		{
-			$item[$i]['link'] = 'http://'.$A->site['site_domain'].$R->getPageUrl('content/read-'.$content['ct_id']);
-			$item[$i]['cover'] = 'http://'.$A->site['site_domain'].$A->getThumb($content['ct_cover']);
+			$item[$i]['link'] = 'http://'.$A->settings['domain'].$R->getPageUrl('content/read-'.$content['ct_id']);
+			$item[$i]['cover'] = 'http://'.$A->settings['domain'].$A->getThumb($content['ct_cover']);
 			$item[$i]['title'] = $content['ct_title'];
 			$item[$i]['author'] = $content['ct_username'];
 			$item[$i]['category'] = $content['ct_ctitle'];
@@ -213,11 +209,11 @@ switch ($R->action)
 			
 			$i++;
 		}
-		$channel['link'] = 'http://'.$A->site['site_domain'].$R->getPageUrl('/');
-		$channel['title'] = $A->site['site_title'];
-		$channel['description'] = $A->site['site_description'];
+		$channel['link'] = 'http://'.$A->settings['domain'].$R->getPageUrl('/');
+		$channel['title'] = $C->site['html_title'];
+		$channel['description'] = $C->site['html_description'];
 		$channel['generator'] = SYSTEM_NAME.' '.SYSTEM_VERSION;
-		$channel['ttl'] = ceil($A->site['site_cachetime']/60);
+		$channel['ttl'] = ceil($A->settings['cache_time']/60);
 		$channel['item'] = $item;
 		
 		$T->bind('channel', $channel);
@@ -233,6 +229,11 @@ switch ($R->action)
 	
 	////后端请求////
 	case 'fc.settings':
+		$U->checkRights('content.settings');
+		$T->show('settings');
+		break;
+
+	case 'fc.settings.theme':
 		$U->checkRights('content.settings');
 		$T->show('theme');
 		break;

@@ -1,7 +1,7 @@
 <?php //保持utf-8无BOM文件编码 ?>
 <div class="side">
 <!--side-->
-	<div class="logo"><!--logo--><a href="<?php echo URL_SITE; ?>"><strong><?php echo $SITE['site_name']; ?></strong></a><!--logo--></div>
+	<div class="logo"><!--logo--><a href="<?php echo URL_SITE; ?>"><strong><?php echo $A->settings['platform_name']; ?></strong></a><!--logo--></div>
 	<div class="widget">
 		<ul class="category">
 		<!--category-->

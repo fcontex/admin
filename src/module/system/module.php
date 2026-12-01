@@ -14,7 +14,7 @@ final class FCModuleSystem
 	public $basic = array
 	(
 		'for'     => '1.0.1+',
-		'name'    => '系统配置',
+		'name'    => '系统内核',
 		'icon'    => 'module.png',
 		'desc'    => '系统核心，提供基础运行库、模块控制、全局配置、栏目管理等最核心的功能。',
 		'author'  => 'alan',
@@ -31,8 +31,8 @@ final class FCModuleSystem
 	public $rights = array
 	(
 		'system.login' => '控制台登录',
-		'system.site.select' => '配置查看',
-		'system.site.update' => '配置更新',
+		'system.settings.select' => '配置查看',
+		'system.settings.update' => '配置更新',
 		'system.modules.select'  => '模块查看',
 		'system.modules.insert'  => '模块安装',
 		'system.modules.update'  => '模块更新',
@@ -55,11 +55,11 @@ final class FCModuleSystem
 	public $menus = array
 	(
 		//单组模块：组名与模块名一致 不配组图标（回落模块图标） 视觉与改造前的扁平菜单一致
-		'系统配置' => array
+		'系统内核' => array
 		(
 			'items' => array
 			(
-				'平台配置' => array('url'=>'fc.settings', 'icon'=>'settings.png', 'rights'=>'system.site.select'),
+				'平台配置' => array('url'=>'fc.settings', 'icon'=>'settings.png', 'rights'=>'system.settings.select'),
 				'模块管理' => array('url'=>'fc.modules', 'icon'=>'modules.png', 'rights'=>'system.modules.select'),
 				'缓存管理' => array('url'=>'fc.cache', 'icon'=>'cache.png', 'rights'=>'system.cache'),
 				'附件管理' => array('url'=>'fc.files', 'icon'=>'files.png', 'rights'=>'system.file.select'),

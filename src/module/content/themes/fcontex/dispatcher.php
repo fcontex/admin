@@ -73,9 +73,9 @@ switch ($R->action)
 			{
 				$R->print404();
 			}
-			$A->site['site_title'] = $page['ct_title'].' _ '.$A->site['site_title'];
-			$A->site['site_description'] = $A->trim($page['ct_summary'], TRUE);
-			$A->site['site_keywords'] = $page['ct_title'].$A->site['site_keywords'];
+			$C->site['html_title'] = $page['ct_title'].' _ '.$C->site['html_title'];
+			$C->site['html_description'] = $A->trim($page['ct_summary'], TRUE);
+			$C->site['html_keywords'] = $page['ct_title'].$C->site['html_keywords'];
 			$T->bind('page', $page);
 			$C->display('product.read');
 		}
@@ -84,7 +84,7 @@ switch ($R->action)
 			$pager = FCApplication::sharedPageTurnner();
 			$pager->style = 'Simple';
 			$pager->page = $page;
-			$pager->size = $A->site['site_pagesize'];
+			$pager->size = $C->site['page_size'];
 			$pager->linker = $R->getPageUrl('product/list-'.$id.'-{p}');
 			
 			$Q = DB::table('content')
@@ -108,9 +108,9 @@ switch ($R->action)
 				$category['cg_title'] = '主营产品';
 			}
 			
-			$A->site['site_title'] = $category['cg_title'].' _ '.$A->site['site_title'];
-			$A->site['site_description'] = $category['cg_title'].'|'.$A->site['site_description'];
-			$A->site['site_keywords'] = $category['cg_title'].','.$A->site['site_keywords'];
+			$C->site['html_title'] = $category['cg_title'].' _ '.$C->site['html_title'];
+			$C->site['html_description'] = $category['cg_title'].'|'.$C->site['html_description'];
+			$C->site['html_keywords'] = $category['cg_title'].','.$C->site['html_keywords'];
 			$T->bind('turnner', $pager->turnner);
 			$T->bind('items', $items);
 			$T->bind('category', $category);
@@ -134,9 +134,9 @@ switch ($R->action)
 			{
 				$R->print404();
 			}
-			$A->site['site_title'] = $page['ct_title'].' _ '.$A->site['site_title'];
-			$A->site['site_description'] = $A->trim($page['ct_summary'], TRUE);
-			$A->site['site_keywords'] = $page['ct_title'].','.$A->site['site_keywords'];
+			$C->site['html_title'] = $page['ct_title'].' _ '.$C->site['html_title'];
+			$C->site['html_description'] = $A->trim($page['ct_summary'], TRUE);
+			$C->site['html_keywords'] = $page['ct_title'].','.$C->site['html_keywords'];
 			$T->bind('page', $page);
 			$C->display('news.read');
 		}
@@ -145,7 +145,7 @@ switch ($R->action)
 			$pager = FCApplication::sharedPageTurnner();
 			$pager->style = 'Simple';
 			$pager->page = $page;
-			$pager->size = $A->site['site_pagesize'];
+			$pager->size = $C->site['page_size'];
 			$pager->linker = $R->getPageUrl('news/list-'.$cid.'-{p}');
 			
 			$Q = DB::table('content')
@@ -170,9 +170,8 @@ switch ($R->action)
 				$category['cg_title'] = '新闻中心';
 			}
 			
-			$A->site['site_title'] = $category['cg_title'].' _ '.$A->site['site_title'];
-			$A->site['site_description'] = $A->site['site_description'];
-			$A->site['site_keywords'] = $category['cg_title'].','.$A->site['site_keywords'];
+			$C->site['html_title'] = $category['cg_title'].' _ '.$C->site['html_title'];
+			$C->site['html_keywords'] = $category['cg_title'].','.$C->site['html_keywords'];
 			$T->bind('turnner', $pager->turnner);
 			$T->bind('items', $items);
 			$T->bind('category', $category);
@@ -188,7 +187,7 @@ switch ($R->action)
 		$pager = FCApplication::sharedPageTurnner();
 		$pager->style = 'Simple';
 		$pager->page = $page;
-		$pager->size = $A->site['site_pagesize'];
+		$pager->size = $C->site['page_size'];
 		$Q = DB::table('content')
 		  ->field('ct_id, ct_username, ct_title, ct_tags, ct_summary, ct_content, ct_inserttime, ct_cover, ct_uid, ct_hits')
 		  ->where('ct_check = 1')
@@ -197,9 +196,9 @@ switch ($R->action)
 		  ->order('ct_inserttime', 'desc');
 		
 		$pager->linker = $R->getPageUrl('search/'.$keyw.'/{p}');
-		$A->site['site_title'] = $keyw.' _ 产品搜索 _  '.$A->site['site_title'];
-		$A->site['site_description'] = '专业生产'.$keyw.'，提供'.$keyw.'价格信息。'.$A->site['site_description'];
-		$A->site['site_keywords'] = $keyw.','.$keyw.'价格,'.$A->site['site_keywords'];
+		$C->site['html_title'] = $keyw.' _ 产品搜索 _  '.$C->site['html_title'];
+		$C->site['html_description'] = '专业生产'.$keyw.'，提供'.$keyw.'价格信息。'.$C->site['html_description'];
+		$C->site['html_keywords'] = $keyw.','.$keyw.'价格,'.$C->site['html_keywords'];
 		$T->bind('banner', 'page_product.jpg');
 		$T->bind('categories', $C->getCategories($p_pid));
 		
@@ -218,8 +217,8 @@ switch ($R->action)
 		{
 			$R->print404();
 		}
-		$A->site['site_title'] = $page['ct_title'].' _ '.$A->site['site_title'];
-		$A->site['site_description'] = $A->strLeft($A->trim($page['ct_content'], TRUE), 220, '...');
+		$C->site['html_title'] = $page['ct_title'].' _ '.$C->site['html_title'];
+		$C->site['html_description'] = $A->strLeft($A->trim($page['ct_content'], TRUE), 220, '...');
 		$T->bind('page', $page);
 		$T->bind('banner', 'page_'.$id.'.jpg');
 		$C->display('page');

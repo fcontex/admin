@@ -37,11 +37,11 @@ final class FCApplication
 	//免CSRF校验的接口（登录前可调用的写接口）
 	private $csrfExcept = array('fc.user.login', 'fc.user.fetchcode', 'fc.user.resetcode');
 	
-	//系统配置
-	public $system;
+	//基础配置
+	public $config;
 	
-	//站点配置
-	public $site;
+	//系统配置
+	public $settings;
 	
 	//构造
 	public function __construct()
@@ -70,8 +70,8 @@ final class FCApplication
 		$this->tableDeCode = array_combine($arrDeCode, $arrEnCode);
 		
 		//加载全局配置
-		$this->system = $this->loadConfig('system.settings');
-		$this->site   = $this->loadConfig('system.site');
+		$this->config = $this->loadConfig('system.config');
+		$this->settings   = $this->loadConfig('system.settings');
 		
 		//登记单件实例 直接 new 也无法绕过单件约束
 		self::$instance = $this;
@@ -539,7 +539,7 @@ final class FCApplication
     //是否为图片 读uploadSuffix.image组判定（组内须为GD可处理的栅格格式 svg/avif等加入前须确认缩略图支持）
     public function isImage($fileSuffix)
     {
-        $image = isset($this->system['uploadSuffix']['image']) ? $this->system['uploadSuffix']['image'] : '';
+        $image = isset($this->config['uploadSuffix']['image']) ? $this->config['uploadSuffix']['image'] : '';
         return in_array(strtolower($fileSuffix), explode(',', $image));
     }
 	
@@ -550,13 +550,13 @@ final class FCApplication
 		if (substr($pic, 0, 4) == 'http') return $pic;
 		
 		//返回原图
-		if ($w==0 && $h==0) return URL_SITE.DIR_STORE.'/'.$this->system['uploadDir'].'/'.$pic;
+		if ($w==0 && $h==0) return URL_SITE.DIR_STORE.'/'.$this->config['uploadDir'].'/'.$pic;
 		
 		//检查 GD 扩展是否可用
 		if (!extension_loaded('gd') || !function_exists('imagecreatetruecolor'))
 		{
 			// GD 不可用，返回原图
-			return URL_SITE.DIR_STORE.'/'.$this->system['uploadDir'].'/'.$pic;
+			return URL_SITE.DIR_STORE.'/'.$this->config['uploadDir'].'/'.$pic;
 		}
 		
 		//缩略图目录/路径/名称
@@ -572,7 +572,7 @@ final class FCApplication
 		if (!file_exists($thumbPath.$thumbName))
 		{
 			$clsPic = self::loadLibrary('picdeal');
-			$clsPic->picPath = PATH_STORE.$this->system['uploadDir'].'/'.$pic;
+			$clsPic->picPath = PATH_STORE.$this->config['uploadDir'].'/'.$pic;
 			$clsPic->picNewPath = $thumbPath.$thumbName;
 			if ($w && $h==0)
 			{
@@ -590,8 +590,8 @@ final class FCApplication
 	public function suffixType($fileName='')
 	{
 		$suffix = $this->fileSuffix($fileName);
-		$config = $this->system['uploadSuffix'];
-		foreach ($config as $key => $v)
+		$suffixGroups = $this->config['uploadSuffix'];
+		foreach ($suffixGroups as $key => $v)
 		{
 			if (in_array($suffix, explode(',', $v)))
 			{
@@ -709,10 +709,10 @@ final class FCApplication
 		$remote = $this->filterIP(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '');
 		
 		//仅当显式开启 trustProxy 且直连来源命中 trustProxyList 白名单时，才采纳转发头（反代部署用）
-		if ($remote !== '' && !empty($this->system['trustProxy']))
+		if ($remote !== '' && !empty($this->config['trustProxy']))
 		{
 			$trusted = FALSE;
-			$list = isset($this->system['trustProxyList']) ? explode(',', (string)$this->system['trustProxyList']) : array();
+			$list = isset($this->config['trustProxyList']) ? explode(',', (string)$this->config['trustProxyList']) : array();
 			foreach ($list as $proxy)
 			{
 				if (trim($proxy) !== '' && trim($proxy) === $remote)
@@ -792,13 +792,13 @@ final class FCApplication
 	//cookie设置
 	public function setCookie($var, $value, $life=0, $httponly=TRUE) 
 	{
-		setcookie($this->system['cookie_pre'].$var, $value, $life?$life:$this->system['cookie_ttl'], $this->system['cookie_path'], $this->system['cookie_domain'], $_SERVER['SERVER_PORT']==443?1:0, $httponly);
+		setcookie($this->config['cookie_pre'].$var, $value, $life?$life:$this->config['cookie_ttl'], $this->config['cookie_path'], $this->config['cookie_domain'], $_SERVER['SERVER_PORT']==443?1:0, $httponly);
 	}
 	
 	//cookie获取
 	public function getCookie($var) 
 	{
-		return isset($_COOKIE[$this->system['cookie_pre'].$var]) ? $_COOKIE[$this->system['cookie_pre'].$var] : '';
+		return isset($_COOKIE[$this->config['cookie_pre'].$var]) ? $_COOKIE[$this->config['cookie_pre'].$var] : '';
 	}
 	
 	//CSRF令牌初始化：令牌保存在会话中（不轮换 避免多窗口并发互踢）并下发同名可读Cookie供前端回传
